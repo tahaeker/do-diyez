@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 308" role="img" aria-labelledby="baslik aciklama">
+  <title id="baslik">Geri bildirimin dayanağı</title>
+  <desc id="aciklama">Tek kayıt yorumu, kaydın 0:24 anına götürür. Gelişim özeti, aynı çalışma hedefi için farklı denemelerdeki anlara götürür. Örnekte bu anlar ilk denemede 0:24, ikinci denemede 0:19 ve üçüncü denemede 0:22’dir.</desc>
+
+  <rect width="740" height="308" rx="16" fill="#fff"/>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#172438">
+    <text x="24" y="40" font-size="25" font-weight="700">Geri bildirimin dayanağı</text>
+
+    <rect x="24" y="60" width="692" height="97" rx="12" fill="#f5f7fa" stroke="#bdc8d5"/>
+    <text x="42" y="92" font-size="19" font-weight="700">Tek kayıt yorumu</text>
+    <text x="42" y="120" font-size="15">Yorumun dayandığı anı dinle.</text>
+    <path d="M329 108h32m-8-8 8 8-8 8" fill="none" stroke="#4a5d73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="390" y="89" width="139" height="40" rx="8" fill="#fff" stroke="#74869c"/>
+    <path d="m403 102 10 7-10 7z" fill="#203a5c"/>
+    <text x="421" y="114" font-size="15" font-weight="600">Kayıt · 0:24</text>
+
+    <rect x="24" y="170" width="692" height="114" rx="12" fill="#f5f7fa" stroke="#bdc8d5"/>
+    <text x="42" y="204" font-size="19" font-weight="700">Gelişim özeti</text>
+    <text x="42" y="231" font-size="15">Aynı çalışma hedefi için farklı</text>
+    <text x="42" y="252" font-size="15">denemelerdeki anları dinle.</text>
+    <path d="M329 227h32m-8-8 8 8-8 8" fill="none" stroke="#4a5d73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-size="14" text-anchor="middle">
+      <rect x="390" y="198" width="94" height="58" rx="8" fill="#fff" stroke="#74869c"/>
+      <text x="437" y="220">1. deneme</text>
+      <path d="m413 231 8 6-8 6z" fill="#203a5c"/>
+      <text x="445" y="242" font-weight="700">0:24</text>
+      <rect x="493" y="198" width="94" height="58" rx="8" fill="#fff" stroke="#74869c"/>
+      <text x="540" y="220">2. deneme</text>
+      <path d="m516 231 8 6-8 6z" fill="#203a5c"/>
+      <text x="548" y="242" font-weight="700">0:19</text>
+      <rect x="596" y="198" width="94" height="58" rx="8" fill="#fff" stroke="#74869c"/>
+      <text x="643" y="220">3. deneme</text>
+      <path d="m619 231 8 6-8 6z" fill="#203a5c"/>
+      <text x="651" y="242" font-weight="700">0:22</text>
+    </g>
+  </g>
+</svg>
