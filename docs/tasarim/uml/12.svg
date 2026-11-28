@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="677" viewBox="0 0 880 677" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-12 · Sıra · Bir bulgunun iki ses saatinde dinlenmesi</title>
+<desc id="aciklama">Örnek B1 bulgusunun analizi A2’dir. Uygulama bulgunun sahipliğini ve kaynak zincirini doğrular. Deneme kesiti D1’de 24000 ile 24800 ms, referans kesiti R1’de 40000 ile 40800 ms arasındadır. Örnek nota geçiş farkı +220 ms’dir. Her oynatmada erişim yeniden doğrulanır, kesitler ayrı çalınır.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="880" height="677" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-12 · SIRA</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Bir bulgunun iki ses saatinde dinlenmesi</text>
+<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="24" y="95" width="832" height="558" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="24,95 271,95 271,112 258,124 24,124" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="33" y="116" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Bulguyu aç ve kesitleri dinle</text>
+<rect x="35.0" y="132" width="142" height="39" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="106" y="158" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Tarayıcı</text>
+<polyline points="106,171 106,632" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="279.5" y="132" width="147" height="39" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="353" y="158" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Uygulama</text>
+<polyline points="353,171 353,632" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="507.0" y="132" width="156" height="39" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="585" y="158" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Kaynak modeli</text>
+<polyline points="585,171 585,632" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="695.0" y="132" width="158" height="39" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="774" y="158" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Özel ses deposu</text>
+<polyline points="774,171 774,632" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="106,198 353,198" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="229.5" y="189" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">B1 bulgusunu aç</text>
+<polyline points="353,229 585,229" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="469.0" y="220" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Sahipliği ve A2 zincirini doğrula</text>
+<polyline points="585,260 353,260" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="469.0" y="251" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">D1 ve eşlenmiş R1 aralıkları</text>
+<polyline points="353,294 106,294" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="229.5" y="285" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Ölçüm, açıklama, iki kontrol</text>
+<text x="805" y="331" font-size="17" font-weight="700" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Deneme · [24000, 24800) ms</text>
+<polyline points="106,369 353,369" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="229.5" y="360" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">D1 kesitini çal</text>
+<polyline points="353,400 774,400" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="563.5" y="391" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Erişimi denetle, D1 aralığını oku</text>
+<polyline points="353,430 106,430" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="229.5" y="421" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">D1 sesini oynat</text>
+<rect x="40" y="453" width="802" height="174" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="40,453 103,453 103,470 90,482 40,482" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="49" y="474" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">opt</text>
+<text x="118" y="475" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">[Referans erişilebilir ve eşleme geçerli]</text>
+<text x="806" y="511" font-size="17" font-weight="700" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Referans · [40000, 40800) ms</text>
+<polyline points="106,548 353,548" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="229.5" y="539" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">R1 kesitini çal</text>
+<polyline points="353,579 774,579" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="563.5" y="570" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Erişimi denetle, R1 aralığını oku</text>
+<polyline points="353,609 106,609" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="229.5" y="600" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">R1 sesini ayrı oynat</text>
+<text x="806" y="644" font-size="16" font-weight="400" text-anchor="end" fill="#192c42">Örnek nota geçiş farkı · +220 ms</text>
+</g>
+</svg>

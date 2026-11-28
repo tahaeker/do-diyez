@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="625" viewBox="0 0 880 625" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-04 · Sınıf · Bir bulgu kendi sesine nasıl bağlanır?</title>
+<desc id="aciklama">Kayıt sahibinin çok sayıda denemesi olabilir. Bir denemenin bir sesi ve sıfır veya daha çok analiz sürümü vardır. Ölçüm ve bulgu aynı analiz sürümüne ve deneme aralığına bağlıdır. Referanslı bulguda aynı bağa referans aralığı ve yarım ses cinsinden ton eklenir.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="880" height="625" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-04 · SINIF</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Bir bulgu kendi sesine nasıl bağlanır?</text>
+<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="33" y="100" width="193" height="73" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="129.5" y="126" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Kayıt Sahibi</text>
+<polyline points="33,137 226,137" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="44" y="162" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">sahip kimliği</text>
+<rect x="346" y="100" width="185" height="73" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="438.5" y="126" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Deneme</text>
+<polyline points="346,137 531,137" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="357" y="162" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">deneme kimliği</text>
+<rect x="663" y="100" width="184" height="73" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="755.0" y="126" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Özel Ses</text>
+<polyline points="663,137 847,137" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="674" y="162" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">süre (ms)</text>
+<rect x="346" y="250" width="185" height="97" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="438.5" y="276" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Analiz Sürümü</text>
+<polyline points="346,287 531,287" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="357" y="312" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">sürüm no.</text>
+<text x="357" y="336" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">yöntem, hedef, ton</text>
+<rect x="33" y="250" width="193" height="97" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="129.5" y="276" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Bulgu</text>
+<polyline points="33,287 226,287" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="44" y="312" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">açıklama</text>
+<text x="44" y="336" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">kanıt durumu</text>
+<rect x="663" y="250" width="184" height="97" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="755.0" y="276" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Ölçüm</text>
+<polyline points="663,287 847,287" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="674" y="312" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">değer ve birim</text>
+<text x="674" y="336" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">geçerlilik</text>
+<rect x="33" y="425" width="193" height="97" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="129.5" y="451" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Eşleme</text>
+<polyline points="33,462 226,462" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="44" y="487" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">referans aralığı (ms)</text>
+<text x="44" y="511" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">ton ve yerel geçiş farkı</text>
+<rect x="346" y="425" width="185" height="97" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="438.5" y="451" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Ses Aralığı</text>
+<polyline points="346,462 531,462" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="357" y="487" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">başlangıç (ms)</text>
+<text x="357" y="511" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">bitiş (ms)</text>
+<rect x="663" y="425" width="184" height="73" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="755.0" y="451" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Referans Sürümü</text>
+<polyline points="663,462 847,462" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="674" y="487" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">sürüm no.</text>
+<polyline points="226,137 346,137" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="239" y="125" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="300" y="125" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<polyline points="531,137 663,137" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="543" y="125" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="634" y="125" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<polyline points="436,173 436,250" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="446" y="195" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="447" y="240" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<polyline points="226,289 346,289" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="238" y="279" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="319" y="279" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<polyline points="531,289 663,289" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="543" y="279" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="618" y="279" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<polyline points="133,347 133,425" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="145" y="369" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="145" y="415" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..1</text>
+<polyline points="226,459 346,459" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="239" y="448" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="319" y="448" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<polyline points="226,495 289,495 289,549 616,549 616,494 663,494" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="238" y="485" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="637" y="484" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<polyline points="755,347 755,379 465,379 465,425" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="766" y="369" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="475" y="415" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<polyline points="87,347 87,396 318,396 318,478 346,478" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="98" y="380" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="328" y="470" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<polyline points="197,347 197,366 560,366 560,330 663,330" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="204" y="360" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="641" y="321" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="360" y="573" font-size="17" font-weight="400" text-anchor="start" fill="#4a5f76">ton (yarım ses) · yerel geçiş farkı (ms)</text>
+<polygon points="30,581 832,581 847,596 847,613 30,613" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="832,581 832,596 847,596" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="42" y="606" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">{ Aynı deneme ve analiz sürümünün ölçümü kullanılır. Aralık [başlangıç, bitiş) biçimindedir. }</text>
+</g>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-03 aciklama-03">
+  <title id="baslik-03">İncelemem hangi durumda?</title>
+  <desc id="aciklama-03">Kaydın inceleme için sıraya girer ve hazırlanır. Üç olası sonuç vardır. Hazırsa bulgu açılır, ölçüm yetersizse bu durum belirtilir, başarısızsa da yeniden inceleme istenebilir. Saklanmış denemenin sesi üç durumda da dinlenebilir.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="a03" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p03" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">İncelemem hangi durumda?</text>
+<g id="03-hazirlik">
+<rect x="148" y="100" width="214" height="60" rx="30" class="surface"/>
+<path transform="translate(165 115) scale(1.1)" d="M6 3h12M6 21h12M7 3c0 5 1 6 5 9-4 3-5 4-5 9M17 3c0 5-1 6-5 9 4 3 5 4 5 9" class="tealLine"/>
+<text x="199" y="138" class="label" text-anchor="start">Sırada bekliyor</text>
+<path d="M374 130L410 130" class="line" marker-end="url(#a03)"/>
+<rect x="422" y="100" width="214" height="60" rx="30" class="tealWash"/>
+<path transform="translate(442 115) scale(1.1)" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm0 4v5l3 2" class="tealLine"/>
+<text x="479" y="138" class="label" text-anchor="start">Hazırlanıyor</text>
+</g>
+<g id="03-sonuclar">
+<path d="M528 160v35H146v27" class="line" marker-end="url(#a03)"/>
+<path d="M528 195H400v27" class="line" marker-end="url(#a03)"/>
+<path d="M528 195h126v27" class="line" marker-end="url(#a03)"/>
+<rect x="42" y="233" width="208" height="111" rx="13" class="surface"/>
+<circle cx="76" cy="266" r="18" class="tealWash"/>
+<path transform="translate(66 255) scale(0.85)" d="M5 12l4 4 10-10" class="tealLine"/>
+<text x="105" y="274" class="label teal" text-anchor="start">Hazır</text>
+<text x="63" y="319" class="body" text-anchor="start">Bulguyu aç</text>
+<rect x="296" y="233" width="208" height="111" rx="13" class="surface"/>
+<circle cx="329" cy="266" r="18" class="goldWash"/>
+<path transform="translate(320 257) scale(0.75)" d="M12 7v6m0 4v.2M3.5 19 11 4.2a1.1 1.1 0 0 1 2 0L20.5 19a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z" class="goldLine"/>
+<text x="353" y="273" class="strong gold" text-anchor="start">Ölçüm yetersiz</text>
+<text x="315" y="319" class="body" text-anchor="start">Aralığı dinle</text>
+<rect x="550" y="233" width="208" height="111" rx="13" class="surface"/>
+<circle cx="584" cy="266" r="18" class="plumWash"/>
+<path transform="translate(574 256) scale(0.86)" d="M6 6l12 12M18 6 6 18" class="plumLine"/>
+<text x="613" y="274" class="label plum" text-anchor="start">Başarısız</text>
+<text x="571" y="319" class="body" text-anchor="start">Yeniden incele</text>
+</g>
+<g id="03-her-durumda">
+<rect x="42" y="365" width="716" height="59" rx="12" class="dark"/>
+<path class="waveWhite" d="M59 393.6v2.8 M63.1 391.6v6.8 M67.3 392.8v4.4 M71.4 389.7v10.6 M75.6 385.9v18.2 M79.7 389.8v10.4 M83.9 383.9v22.2 M88 382.4v25.2 M92.2 389v12 M96.3 390.7v8.6 M100.5 388v14 M104.6 383.4v23.2 M108.8 381v28 M112.9 385.9v18.2 M117.1 390.9v8.2 M121.2 389.5v11 M125.4 386.6v16.8 M129.5 383.5v23 M133.7 389.5v11 M137.8 393.2v3.6 M142 390v10 M146.1 387.2v15.6 M150.3 384.5v21 M154.4 389.4v11.2 M158.6 392.5v5 M162.7 391.6v6.8 M166.9 392.6v4.8 M171 393.3v3.4"/>
+<text x="195" y="402" class="label inverse" text-anchor="start">Sakladığın ses üç durumda da dinlenebilir.</text>
+</g>
+</svg>

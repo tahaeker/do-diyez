@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light;
+  --paper: #f6f5ef;
+  --surface: #fffefa;
+  --ink: #162d2d;
+  --muted: #465e5c;
+  --teal: #00695c;
+  --rust: #a54528;
+  --line: #c8d2c9;
+  --wash: #e4eee6;
+  --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --serif: "Gloock", "Georgia", "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.2rem; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.55 var(--sans);
+}
+a { color: var(--teal); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 3px solid #175bae; outline-offset: 3px; }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, svg { max-width: 100%; }
+figure { margin: 0; }
+figcaption { margin-top: .85rem; color: var(--muted); font-size: .94rem; }
+p { margin: 0 0 .85rem; }
+h1, h2, h3 { text-wrap: balance; }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.04em; }
+h1 { font-size: clamp(2.55rem, 5.4vw, 4.3rem); line-height: 1.03; margin: 0 0 .28em; }
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.12; margin: 0 0 .65em; }
+h3 { font-size: 1.1rem; line-height: 1.3; margin: 0 0 .5rem; }
+.container, .masthead { width: min(72rem, calc(100% - 3.5rem)); margin-inline: auto; }
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1.8rem;
+  min-height: 4.25rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--ink);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  text-decoration: none;
+}
+.brand::before {
+  content: "";
+  width: 1.65rem;
+  height: 1.5rem;
+  background: linear-gradient(var(--teal),var(--teal)) left center / .23rem 45%,
+    linear-gradient(var(--teal),var(--teal)) 31% center / .23rem 86%,
+    linear-gradient(var(--teal),var(--teal)) 65% center / .23rem 100%,
+    linear-gradient(var(--teal),var(--teal)) right center / .23rem 55%;
+  background-repeat: no-repeat;
+}
+.masthead nav, .jump-nav, .source-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem 1.15rem;
+}
+.masthead nav a {
+  color: var(--muted);
+  font-size: .92rem;
+  padding-block: .55rem;
+  text-decoration: none;
+}
+.masthead nav a[aria-current="page"] {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .45em;
+}
+.hero { padding-block: clamp(2.3rem, 6vw, 4.2rem) 1.6rem; }
+.eyebrow { margin-bottom: .7rem; color: var(--teal); font-size: .84rem; font-weight: 650; }
+.hero .intro, .intro { max-width: 66ch; font-size: clamp(1.025rem, 2vw, 1.22rem); color: var(--muted); }
+.jump-nav { border-block: 1px solid var(--line); padding-block: .7rem; }
+.jump-nav a, .source-links a { font-size: .92rem; font-weight: 600; }
+.section { padding-block: clamp(1.85rem, 4vw, 3.25rem); }
+.section + .section { border-top: 1px solid var(--line); }
+.section > p:not(.source-links) { max-width: 80ch; }
+.panel { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; padding: clamp(1rem, 2.8vw, 1.75rem); }
+.layout-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.source-links { margin-top: .95rem; color: var(--muted); }
+ul.source-links { list-style: none; padding: 0; }
+.site-footer { padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); }
+.skip-link { position: absolute; left: .75rem; top: -8rem; z-index: 2; background: var(--ink); color: white; padding: .55rem .9rem; }
+.skip-link:focus { top: .75rem; }
+
+@media (max-width: 46rem) {
+  .container, .masthead { width: calc(100% - 2rem); }
+  .masthead { flex-wrap: wrap; padding-block: .55rem; min-height: 0; }
+  .masthead nav { gap: .15rem .85rem; }
+  .layout-2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  body { background: white; color: black; }
+  .container { width: 100%; }
+  .site-header, .jump-nav, .skip-link { display: none; }
+  .hero, .section { padding-block: .8rem; }
+  .panel { box-shadow: none; }
+  h2, h3, figcaption { break-after: avoid; }
+  figure { break-inside: avoid; }
+  a { color: inherit; }
+}

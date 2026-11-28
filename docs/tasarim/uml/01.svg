@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="566" viewBox="0 0 880 566" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-01 · Kullanım durumu · Deneme sahibinin gerçekleştirdiği işler</title>
+<desc id="aciklama">Kayıt sahibi, masaüstünde kayıt ve canlı iz kullanır. Masaüstünde ve telefonda geçmişi, sonuçları ve kayıt kesitlerini açar. Geçerli eşlemede ayrı şarkı kesitini, geçerli ölçümde olgusal açıklamayı açabilir. İsteğe bağlı dış hizmet yalnız açıklamaya katılır.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="880" height="566" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-01 · KULLANIM DURUMU</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Deneme sahibinin gerçekleştirdiği işler</text>
+<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="155" y="95" width="563" height="402" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="173" y="124" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">VocalScope</text>
+<polyline points="102,254 188,176" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="102,268 188,258" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="102,281 188,343" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="100,295 147,413 448,413 473,362" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="65,298 65,457 194,457" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="776,364 691,343" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="470,264 415,264" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="552,317 537,303 415,282" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<ellipse cx="80" cy="231" rx="10" ry="10" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="80,241 80,273" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="60,254 100,254" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="63,295 80,273 97,295" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="80" y="319" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kayıt</text>
+<text x="80" y="340" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">sahibi</text>
+<ellipse cx="797" cy="339" rx="10" ry="10" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="797,349 797,381" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="777,362 817,362" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="780,403 797,381 814,403" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="797" y="427" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Dış açıklama</text>
+<text x="797" y="448" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">hizmeti</text>
+<ellipse cx="308" cy="176" rx="120" ry="27" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="308" y="182" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kayıt ve canlı iz</text>
+<ellipse cx="303" cy="258" rx="115" ry="30" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="303" y="264" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kendi sesini dinle</text>
+<ellipse cx="303" cy="343" rx="115" ry="29" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="303" y="349" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Geçmişi aç</text>
+<ellipse cx="310" cy="457" rx="116" ry="27" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="310" y="463" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Denemeleri karşılaştır</text>
+<ellipse cx="579" cy="264" rx="109" ry="29" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="579" y="270" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Şarkı kesitini dinle</text>
+<ellipse cx="579" cy="343" rx="112" ry="29" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="579" y="349" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Açıklamayı gör</text>
+<text x="440" y="239" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">«extend»</text>
+<text x="485" y="310" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">«extend»</text>
+<polygon points="449,137 683,137 698,152 698,215 449,215" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="683,137 683,152 698,152" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="461" y="162" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Kayıt ve canlı iz: masaüstü.</text>
+<text x="461" y="185" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Dinleme ve geçmiş: masaüstü</text>
+<text x="461" y="208" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">ve telefon.</text>
+<text x="171" y="525" font-size="18" font-weight="400" text-anchor="start" fill="#192c42">Şarkı kesiti için geçerli eşleme, açıklama için geçerli ölçüm gerekir.</text>
+</g>
+</svg>

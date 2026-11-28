@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="541" viewBox="0 0 880 541" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-09 · Dağıtım · Özel ses hangi ortamda kalır?</title>
+<desc id="aciklama">Mikrofon, canlı grafik ve oynatma tarayıcıdadır. Tarayıcı yayın alan adından HTTPS ile uygulamaya bağlanır. Sunucu ve işleyici PostgreSQL’de kalıcı iş ve kayıt durumuna, özel nesne deposunda ses baytlarına erişir. Dış hizmet yalnız izinli ölçü ve hedef kodu alır.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="880" height="541" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-09 · DAĞITIM</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Özel ses hangi ortamda kalır?</text>
+<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="292" y="95" width="556" height="314" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="314" y="122" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">VocalScope özel çalışma ortamı</text>
+<polygon points="28,168 42,154 232,154 218,168" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="218,168 232,154 232,257 218,271" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="28" y="168" width="190" height="103" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="123.0" y="192" font-size="17" font-weight="400" text-anchor="middle" fill="#4a5f76">«çalışma ortamı»</text>
+<text x="123.0" y="219" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Tarayıcı</text>
+<text x="123.0" y="242" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Mikrofon ve canlı iz</text>
+<polygon points="322,168 336,154 531,154 517,168" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="517,168 531,154 531,242 517,256" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="322" y="168" width="195" height="88" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="419.5" y="192" font-size="17" font-weight="400" text-anchor="middle" fill="#4a5f76">«çalışma ortamı»</text>
+<text x="419.5" y="219" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Modüler uygulama</text>
+<polygon points="622,168 636,154 834,154 820,168" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="820,168 834,154 834,242 820,256" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="622" y="168" width="198" height="88" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="721.0" y="192" font-size="17" font-weight="400" text-anchor="middle" fill="#4a5f76">«çalışma ortamı»</text>
+<text x="721.0" y="219" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Asenkron işleyici</text>
+<polygon points="322,321 336,307 531,307 517,321" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="517,321 531,307 531,377 517,391" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="322" y="321" width="195" height="70" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="419.5" y="345" font-size="17" font-weight="400" text-anchor="middle" fill="#4a5f76">«veri deposu»</text>
+<text x="419.5" y="372" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">PostgreSQL</text>
+<polygon points="622,321 636,307 834,307 820,321" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="820,321 834,307 834,377 820,391" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="622" y="321" width="198" height="70" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="721.0" y="345" font-size="17" font-weight="400" text-anchor="middle" fill="#4a5f76">«veri deposu»</text>
+<text x="721.0" y="372" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Özel ses deposu</text>
+<polygon points="490,464 504,450 734,450 720,464" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="720,464 734,450 734,515 720,529" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="490" y="464" width="230" height="65" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="605.0" y="488" font-size="17" font-weight="400" text-anchor="middle" fill="#4a5f76">«dış düğüm»</text>
+<text x="605.0" y="515" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Açıklama hizmeti</text>
+<polyline points="218,219 322,219" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="269" y="206" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">HTTPS</text>
+<text x="35" y="304" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Yayın alan adı → uygulama</text>
+<text x="35" y="326" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Alan adı yayın aşamasında</text>
+<text x="35" y="348" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">bağlanır.</text>
+<polyline points="412,256 412,321" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="401" y="281" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">iş ve kayıt</text>
+<polyline points="671,256 671,273 495,273 471,298 471,321" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="574" y="264" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">iş al / sonucu yaz</text>
+<polyline points="482,256 482,290 648,290 648,321" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="548" y="313" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">özel ses</text>
+<polyline points="724,256 724,321" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="733" y="281" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">özel ses</text>
+<polyline points="322,238 305,238 305,441 603,441 603,464" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="449" y="432" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">HTTPS · ölçü, birim, hedef kodu</text>
+</g>
+</svg>

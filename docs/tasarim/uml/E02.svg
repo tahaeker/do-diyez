@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="570" viewBox="0 0 880 570" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">E02 · Veri akışı · Dış açıklamanın veri sınırı</title>
+<desc id="aciklama">Yerel ölçüm ve dayanak açıklamayı besler. İzin listesi dış hizmete yalnız gerekli sayısal değerleri, sabit birimleri ve kimliksiz hedef kodunu aktarır. Dış yanıt doğrulanır. Yanıt doğrulanmazsa veya hizmet yoksa geçerli yerel ölçümden açıklama sunulur. Özel ses, yetkili oynatmada sistem içinde kullanılır.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="880" height="570" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">E02 · VERİ AKIŞI</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Dış açıklamanın veri sınırı</text>
+<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="26" y="96" width="559" height="431" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="44" y="123" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">VocalScope özel işlem alanı</text>
+<rect x="44" y="150" width="185" height="69" rx="10" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="136.5" y="178.5" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Yerel ölçüm</text>
+<text x="136.5" y="202.5" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">ve dayanak</text>
+<rect x="345" y="150" width="214" height="69" rx="10" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="452.0" y="178.5" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">İzin listesi</text>
+<text x="452.0" y="202.5" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">denetimi</text>
+<rect x="668" y="147" width="186" height="75" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="761" y="177" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Dış açıklama</text>
+<text x="761" y="199" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">hizmeti</text>
+<rect x="345" y="295" width="214" height="66" rx="10" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="452.0" y="322.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Ölçüyü ve yönü</text>
+<text x="452.0" y="346.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">doğrula</text>
+<rect x="345" y="435" width="214" height="64" rx="10" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="452.0" y="461.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Açıklama ve</text>
+<text x="452.0" y="485.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">yetkili oynatma</text>
+<polyline points="46,452 220,452" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
+<polyline points="46,491 220,491" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
+<polyline points="46,452 46,491" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
+<text x="132" y="478" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Özel ses deposu</text>
+<polyline points="229,184 345,184" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="287" y="174" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42">ölçüm</text>
+<polyline points="559,184 668,184" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="607" y="115" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">Gerekli sayı, sabit birim</text>
+<text x="607" y="138" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">ve kimliksiz hedef kodu</text>
+<polyline points="761,222 761,326 559,326" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="654" y="314" font-size="17" font-weight="400" text-anchor="middle" fill="#192c42">önerilen açıklama</text>
+<polyline points="452,361 452,435" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="471" y="388" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Doğrulandıysa</text>
+<text x="471" y="409" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">dış açıklama</text>
+<polyline points="138,219 138,336 318,336 318,446 345,446" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="153" y="263" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Yanıt yoksa veya geçersizse</text>
+<text x="153" y="284" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">geçerli yerel ölçümden açıklama</text>
+<polyline points="220,472 345,472" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="278" y="491" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42">yetkili kesit</text>
+<text x="592" y="394" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Sınırdan yalnız izinli yük geçer.</text>
+<text x="32" y="551" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">Ölçüm yetersizse durum gösterilir. Geçerli kayıt aralığı ses deposundan dinlenebilir.</text>
+</g>
+</svg>

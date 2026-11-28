@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-13 aciklama-13">
+  <title id="baslik-13">Kesit bağlantım başka bir hesapta açılır mı?</title>
+  <desc id="aciklama-13">Aynı özel ses kesiti bağlantısı iki hesapta açılmaya çalışılır. Geçerli oturumu olan sahibi sesi ve ölçüyü açabilir. Başka hesapta özel ses ve ölçü görünmez. Sahip oturumdan çıkmışsa yeniden giriş yapar.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="a13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p13" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">Kesit bağlantım başka bir hesapta açılır mı?</text>
+<g id="13-ayni-baglanti">
+<rect x="227" y="99" width="346" height="56" rx="27" class="surface"/>
+<path transform="translate(251 114) scale(1.14)" d="M10 14l4-4m-6 8H7a4 4 0 0 1-2.8-6.8l3-3m8.8-2h1a4 4 0 0 1 2.8 6.8l-3 3" class="tealLine"/>
+<text x="295" y="135" class="strong" text-anchor="start">Aynı özel kesit bağlantısı</text>
+<path d="M400 155v33H209v22" class="line" marker-end="url(#a13)"/>
+<path d="M400 188h190v22" class="line" marker-end="url(#a13)"/>
+</g>
+<g id="13-kendi-hesabim">
+<path d="M46 395V271a45 45 0 0 1 45-45h236a45 45 0 0 1 45 45v124Z" class="tealWash"/>
+<path transform="translate(66 247) scale(1.27)" d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" class="tealLine"/>
+<text x="111" y="270" class="label teal" text-anchor="start">Kendi hesabım</text>
+<path transform="translate(66 288) scale(1.37)" d="M6 11V8a6 6 0 0 1 10.5-4M4 11h16v10H4zm8 4v2.5" class="tealLine"/>
+<text x="109" y="314" class="body" text-anchor="start">Ses ve ölçü açılır.</text>
+<path class="wave" d="M76 349.6v4.8 M85.5 346.1v11.8 M95 342.3v19.4 M104.4 338.7v26.6 M113.9 344.2v15.6 M123.4 337.9v28.2 M132.9 335.3v33.4 M142.4 340.6v22.8 M151.9 345.5v13 M161.3 343v18 M170.8 340.9v22.2 M180.3 337.7v28.6 M189.8 345.9v12.2 M199.3 349.4v5.2 M208.7 347.9v8.2 M218.2 344.9v14.2 M227.7 338.6v26.8 M237.2 336.2v31.6 M246.7 344.2v15.6 M256.1 347.9v8.2 M265.6 343.7v16.6 M275.1 340.9v22.2 M284.6 346.1v11.8 M294.1 342.3v19.4 M303.6 344.2v15.6 M313 347.1v9.8 M322.5 348.8v6.4 M332 350.1v3.8"/>
+</g>
+<g id="13-baska-hesap">
+<path d="M426 395V271a45 45 0 0 1 45-45h236a45 45 0 0 1 45 45v124Z" class="plumWash"/>
+<path transform="translate(447 247) scale(1.27)" d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" class="plumLine"/>
+<text x="492" y="270" class="label plum" text-anchor="start">Başka hesap</text>
+<path transform="translate(447 288) scale(1.37)" d="M6 11V8a6 6 0 0 1 12 0v3M4 11h16v10H4zm8 4v2.5" class="plumLine"/>
+<text x="490" y="314" class="body" text-anchor="start">Ses ve ölçü kapalı.</text>
+<path d="M467 353h244" class="plumDash"/>
+</g>
+<text x="400" y="430" class="body" text-anchor="middle">Kendi oturumun kapalıysa yeniden giriş yaparsın.</text>
+</svg>

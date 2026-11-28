@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="695" viewBox="0 0 880 695" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-02 · Etkinlik · Kayıttan seçili kesiti dinlemeye</title>
+<desc id="aciklama">Mikrofon izni ve aygıt varsa kayıt başlar. Yerel ses biriktirme ve canlı iz paraleldir. Grafik hazır ve eşlenmiş hedefi gösterebilir, şarkı kayıt sırasında çalmaz. Kalıcı saklama sonrası açık istekle analiz arkada yürür ve geçerli deneme aralığı ölçüm olmasa da erişim denetimiyle oynatılır.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="880" height="695" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-02 · ETKİNLİK</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kayıttan seçili kesiti dinlemeye</text>
+<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="24" y="96" width="520" height="533" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="544" y="96" width="312" height="533" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="24" y="96" width="520" height="34" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="544" y="96" width="312" height="34" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="284" y="119" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Tarayıcı</text>
+<text x="700" y="119" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Uygulama ve işleyici</text>
+<ellipse cx="286" cy="149" rx="8" ry="8" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="286,157 286,170" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="184" y="170" width="204" height="33" rx="10" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="286.0" y="192.5" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Mikrofonu denetle</text>
+<polyline points="286,203 286,217" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polygon points="286,217 305,230 286,243 267,230" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="267,230 103,230 103,258" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="172" y="220" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42">[erişilemiyor]</text>
+<rect x="28" y="258" width="150" height="41" rx="10" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="103.0" y="284.5" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Durumu göster</text>
+<polyline points="103,299 103,330" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<ellipse cx="103" cy="343" rx="12" ry="12" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="103" cy="343" rx="7" ry="7" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="286,243 286,277" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="304" y="266" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">[erişim var]</text>
+<rect x="192" y="277" width="305" height="6" rx="0" fill="#192c42" stroke="none" stroke-width="1.7"/>
+<polyline points="214,283 214,308" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="387,283 387,308" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="140" y="308" width="148" height="64" rx="10" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="214.0" y="334.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Sesi</text>
+<text x="214.0" y="358.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">biriktir</text>
+<rect x="316" y="308" width="184" height="64" rx="10" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="408.0" y="334.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Canlı izi</text>
+<text x="408.0" y="358.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">göster</text>
+<polyline points="214,372 214,445" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="387,372 387,445" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polygon points="565,174 822,174 837,189 837,244 565,244" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="822,174 822,189 837,189" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="577" y="199" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Hazır hedef grafikte görünür.</text>
+<text x="577" y="222" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Kayıtta şarkı çalmaz.</text>
+<polyline points="565,225 524,225 524,341 500,341" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="192" y="445" width="248" height="6" rx="0" fill="#192c42" stroke="none" stroke-width="1.7"/>
+<polyline points="286,451 286,461 573,461" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="304" y="479" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Bitir ve kaydet</text>
+<rect x="573" y="437" width="250" height="48" rx="10" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="698.0" y="467.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Denemeyi kalıcı sakla</text>
+<polyline points="698,485 698,505" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="605" y="505" width="193" height="6" rx="0" fill="#192c42" stroke="none" stroke-width="1.7"/>
+<polyline points="768,511 768,536" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polygon points="654,536 825,536 825,569 654,569 666,552" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="745" y="558" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Analiz isteği</text>
+<polyline points="768,569 768,582" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="687" y="582" width="148" height="38" rx="10" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="761.0" y="607.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Analizi yürüt</text>
+<polyline points="768,620 768,644" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<ellipse cx="768" cy="655" rx="11" ry="11" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="764,651 772,659" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="772,651 764,659" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="615,511 615,546 498,546" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="276" y="525" width="222" height="42" rx="10" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="387.0" y="552.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Aralığı seç ve dinle</text>
+<polyline points="387,567 387,605" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<ellipse cx="387" cy="616" rx="11" ry="11" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="383,612 391,620" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="391,612 383,620" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="29" y="678" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">Dinleme için geçerli aralık ve sahiplik yeterlidir. Analiz açık istekle başlar.</text>
+</g>
+</svg>

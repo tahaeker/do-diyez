@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-15 aciklama-15">
+  <title id="baslik-15">Canlı iz ve dinleme hangi zamanlara bakar?</title>
+  <desc id="aciklama-15">Örnekte sesin alınması ile iz noktasının ekranda ilk görünmesi arasında 240 milisaniye vardır. Canlı iz hedefi, her masaüstü test profili ve çalışma biçiminde olayların en az yüzde 95’inin 300 milisaniye içinde görünmesidir. Dinleme örneğinde kayıttaki işaret 24,000 saniye, oynatılan an 24,080 saniye ve fark artı 80 milisaniyedir. Her masaüstü test profilinde dinleme hedefi, olayların en az yüzde 95’inde bu farkın ±150 milisaniye içinde kalmasıdır.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="a15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p15" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="490" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">Canlı iz ve dinleme hangi zamanlara bakar?</text>
+<g id="15-canli-iz">
+<rect x="43" y="96" width="714" height="150" rx="13" class="tealWash"/>
+<text x="61" y="127" class="label teal" text-anchor="start">Canlı iz · Ses ne zaman görünür?</text>
+<text x="61" y="159" class="bold" text-anchor="start">Örnek · 240 ms</text>
+<path d="M154 203L491 203" class="tealLine" marker-end="url(#a15)"/>
+<circle cx="154" cy="203" r="5" class="tealFill"/>
+<circle cx="474" cy="203" r="5" class="tealFill"/>
+<text x="154" y="188" class="small" text-anchor="middle">Ses alındı</text>
+<text x="474" y="188" class="small" text-anchor="middle">İz ekranda</text>
+<text x="154" y="230" class="small" text-anchor="middle">0 ms</text>
+<text x="474" y="230" class="bold teal" text-anchor="middle">240 ms</text>
+<path d="M536 147L536 229" class="guide"/>
+<text x="550" y="159" class="bold teal" text-anchor="start">Test hedefi · p95</text>
+<text x="550" y="188" class="small" text-anchor="start">Olayların en az %95’i</text>
+<text x="550" y="213" class="bold" text-anchor="start">300 ms içinde görünür.</text>
+</g>
+<g id="15-secili-ani-dinleme">
+<rect x="43" y="260" width="714" height="158" rx="13" class="plumWash"/>
+<text x="61" y="291" class="label plum" text-anchor="start">Dinleme · İşaretin açtığı an ne kadar yakın?</text>
+<text x="61" y="323" class="bold" text-anchor="start">Örnek · +80 ms</text>
+<path d="M106 379L507 379" class="guide"/>
+<path d="M137 370v18m320-18v18" class="plumLine"/>
+<path d="M297 355L297 390" class="plumLine"/>
+<circle cx="297" cy="379" r="5" class="plumFill"/>
+<path d="M382 379v-30h76" class="plumLine"/>
+<circle cx="382" cy="379" r="5" class="plumFill"/>
+<text x="482" y="341" class="small plum" text-anchor="end">Oynatılan an</text>
+<text x="499" y="407" class="small plum" text-anchor="end">24,080 sn</text>
+<text x="297" y="407" class="small" text-anchor="middle">İşaret · 24,000 sn</text>
+<path d="M536 312L536 400" class="guide"/>
+<text x="558" y="323" class="bold plum" text-anchor="start">Test hedefi</text>
+<text x="558" y="355" class="value" text-anchor="start">±150 ms</text>
+<text x="558" y="385" class="small" text-anchor="start">Olayların en az %95’i</text>
+</g>
+<text x="400" y="458" class="body" text-anchor="middle">Canlı iz hedefi her masaüstü profili ve çalışma biçimi için geçerli.</text>
+</svg>

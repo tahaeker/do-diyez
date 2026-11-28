@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-07 aciklama-07">
+  <title id="baslik-07">Dış açıklama gelmezse neyi inceleyebilirim?</title>
+  <desc id="aciklama-07">Örnek kesintide dış açıklama hizmetinden yanıt gelmez. Uygulama ikinci okuyuşta “bunu” ile “bugün” arasında ölçülen 320 milisaniyelik durağı gösterir. Durağın duyulduğu aralığı kendi sesinden dinleyebilirsin. Kayıt ve canlı iz kullanılabilir. Ölçüm yetersizse uygulama bunu belirtir.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="a07" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p07" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">Dış açıklama gelmezse neyi inceleyebilirim?</text>
+<g id="07-kesik-dis-yol">
+<path d="M382 146h105" class="dash"/>
+<path d="M526 146h33" class="dash"/>
+<circle cx="506" cy="146" r="14" class="plumWash"/>
+<path transform="translate(496 136) scale(0.84)" d="M6 6l12 12M18 6 6 18" class="plumLine"/>
+<path d="M570 100h165q16 0 16 16v59q0 16-16 16H570q-16 0-16-16v-59q0-16 16-16Z" class="surface"/>
+<path transform="translate(569 127) scale(1)" d="M2 5h20v14H2zm0 0 10 8 10-8" class="plumLine"/>
+<text x="608" y="135" class="strong plum" text-anchor="start"><tspan x="608" dy="0">Dış hizmet</tspan><tspan x="608" dy="26">Yanıt yok</tspan></text>
+</g>
+<g id="07-hazir-olcu">
+<rect x="43" y="100" width="339" height="92" rx="13" class="tealWash"/>
+<text x="65" y="135" class="strong teal" text-anchor="start">İkinci okuyuşta ölçülen</text>
+<text x="65" y="170" class="value" text-anchor="start">320 ms durak</text>
+<path d="M213 192v46h77" class="tealLine" marker-end="url(#a07)"/>
+</g>
+<g id="07-dinlenebilir-aciklama">
+<rect x="304" y="214" width="448" height="130" rx="14" class="dark"/>
+<text x="325" y="252" class="strong inverse" text-anchor="start">“Bunu” ile “bugün” arasında</text>
+<text x="325" y="278" class="strong inverse" text-anchor="start">320 ms durak duyuluyor.</text>
+<path transform="translate(322 302) scale(1)" d="M9 5l11 7-11 7Z" class="whiteLine"/>
+<text x="352" y="322" class="body inverse" text-anchor="start">O anı kendi sesinden dinle</text>
+<path class="waveWhite" d="M615 312.8v2.4 M619 310.2v7.6 M623.1 305.4v17.2 M627.1 302.4v23.2 M631.1 302v24 M635.2 305.2v17.6 M639.2 308.5v11 M643.3 310.2v7.6 M647.3 311.7v4.6 M651.3 312.3v3.4 M655.4 311.9v4.2 M659.4 310.2v7.6 M663.4 309.4v9.2 M667.5 311.7v4.6 M671.5 312.2v3.6 M675.6 310.7v6.6 M679.6 307.6v12.8 M683.6 305.7v16.6 M687.7 302.7v22.6 M691.7 301v26 M695.7 304.2v19.6 M699.8 308.8v10.4 M703.8 310.2v7.6 M707.9 306.8v14.4 M711.9 309.2v9.6 M715.9 311.5v5 M720 311.9v4.2 M724 313.1v1.8"/>
+</g>
+<text x="44" y="389" class="body" text-anchor="start">Kayıt ve canlı iz kullanılabilir.</text>
+<text x="44" y="420" class="body" text-anchor="start">Ölçüm yetersizse ekranda bunun nedeni görünür.</text>
+</svg>

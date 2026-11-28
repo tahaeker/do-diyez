@@ -1,0 +1,853 @@
+openapi: 3.1.1
+info:
+  title: VocalScope · Web servisleri
+  version: 1.0.0
+  description: |
+    Aşama 3 tasarım sözleşmesi. Aynı kaynaktan çağrılır. Her istekte oturumun süresi,
+    iptali ve kaynağın erişim durumu denetlenir. Özel içerik ve medya `Cache-Control: no-store`
+    ile döner. Durumu değiştiren çağrılarda ürünün `Origin` değeri doğrulanır.
+
+    Oturumsuz veya süresi bitmiş istek 401, geçersiz yazma kaynağı 403 alır. Başkasına
+    ait, var olmayan ve silinmiş kaynaklar aynı 404 biçimini alır. Bilinen silmenin
+    sahibi DELETE tekrarında 204 alır. Hesap kimliği istemciden alınmaz.
+
+    Tüm aralıklar kaynak dosyanın ilk çözümlenmiş örneğinden itibaren tam sayı ms
+    cinsinden [startMs, endMs) biçimindedir ve kaynak süresine sığar. Sıfır başlangıç
+    geçerlidir. İstemci kayıt sırasında kendi izini yerelde çalıştırır. Hazır referans
+    melodisini önceden alır ve eşlenebilen bölümü görsel olarak ekler.
+servers:
+  - url: /api/v1
+security:
+  - SessionCookie: []
+paths:
+  /attempts:
+    post:
+      operationId: saveAttempt
+      summary: Bitirilen kaydı kişisel geçmişe kaydet
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [audio]
+              properties:
+                audio: {type: string, format: binary}
+                goalCode: {$ref: '#/components/schemas/GoalCode'}
+                referenceVersionId: {$ref: '#/components/schemas/Id'}
+            encoding:
+              audio: {contentType: 'audio/webm, audio/ogg, audio/mp4, audio/wav, audio/mpeg'}
+      responses:
+        '201':
+          description: Özgün ses ve deneme kalıcı olarak kabul edildi.
+          headers:
+            Location: {schema: {type: string, format: uri-reference}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Attempt'}
+              example:
+                id: 10000000-0000-4000-8000-000000000001
+                savedAt: '2026-11-25T14:10:00Z'
+                goalCode: note_transition
+                referenceVersionId: 20000000-0000-4000-8000-000000000001
+                durationMs: 48230
+                latestAnalysis: null
+                audioUrl: /api/v1/attempts/10000000-0000-4000-8000-000000000001/audio
+        '200':
+          description: Aynı işlem anahtarı ve içerikle daha önce kabul edilen deneme.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Attempt'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/OriginRejected'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMedia'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+    get:
+      operationId: listAttempts
+      summary: Sahibin kişisel geçmişini en yeni denemeden başlayarak getir
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Yalnız erişilebilir denemeler. Henüz analiz istenmediyse latestAnalysis null.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AttemptPage'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+  /attempts/{attemptId}:
+    parameters:
+      - $ref: '#/components/parameters/AttemptId'
+    get:
+      operationId: getAttempt
+      summary: Denemeyi ve erişilebilir analiz sürümlerini aç
+      responses:
+        '200':
+          description: Deneme ve eski bulguların açılabileceği sürüm bağlantıları.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AttemptDetail'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    delete:
+      operationId: deleteAttempt
+      summary: Onaylanan denemeyi ve türevlerini erişimden kaldır
+      parameters:
+        - $ref: '#/components/parameters/ConfirmDelete'
+      responses:
+        '204': {description: Silme kaydı kalıcıdır ve erişim kapanmıştır. Aynı sahibi için tekrar aynı sonucu verir.}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/OriginRejected'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /attempts/{attemptId}/audio:
+    parameters:
+      - $ref: '#/components/parameters/AttemptId'
+    get:
+      operationId: streamAttemptAudio
+      summary: Sahibin özgün sesini oynat
+      description: Oynatma, analiz hazırlığından ve sonucundan bağımsızdır. Desteklenen çıktı PCM WAV biçimindedir.
+      parameters:
+        - $ref: '#/components/parameters/ByteRange'
+      responses:
+        '200': {$ref: '#/components/responses/Audio'}
+        '206': {$ref: '#/components/responses/PartialAudio'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '416': {$ref: '#/components/responses/UnsatisfiableBytes'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /references:
+    get:
+      operationId: listReferences
+      summary: Hazır örnekleri ve sahibin yüklediği referansları listele
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Desteklenen katalog ve kişisel referansların seçimi ile hazırlık durumu.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ReferencePage'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+    post:
+      operationId: uploadReference
+      summary: Kullanıcının WAV veya MP3 referansını hazırlamaya al
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [audio, label]
+              properties:
+                audio: {type: string, format: binary}
+                label: {type: string, minLength: 1, maxLength: 160, example: Çalgılı çalışma örneği}
+            encoding:
+              audio: {contentType: 'audio/wav, audio/mpeg'}
+      responses:
+        '202':
+          description: Dosya ve iş kabul edildi. İlk yanıt veya etkin işin tekrarı.
+          headers:
+            Location: {schema: {type: string, format: uri-reference}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Reference'}
+              example:
+                id: 21000000-0000-4000-8000-000000000001
+                kind: uploaded
+                label: Çalgılı çalışma örneği
+                versionId: 20000000-0000-4000-8000-000000000001
+                version: 1
+                state: pending
+                durationMs: null
+                errorCode: null
+                melodyUrl: null
+        '200':
+          description: Aynı iş son duruma ulaştı. Aynı kaynak ve sürüm döner.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Reference'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/OriginRejected'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '413': {$ref: '#/components/responses/TooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMedia'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /references/{referenceId}:
+    parameters:
+      - $ref: '#/components/parameters/ReferenceId'
+    get:
+      operationId: getReference
+      summary: Referansın hazırlık durumunu oku
+      responses:
+        '200':
+          description: Durum, sürüm, süre, varsa hata nedeni ve melodi bağlantısı.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Reference'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    delete:
+      operationId: deleteReference
+      summary: Sahibin yüklediği referansı ve ona bağımlı dayanakları geri çek
+      description: Katalog kaynağı için 404. Özel referans silinince kendi deneme sesi ve bağımsız ölçüler erişilebilir.
+      parameters:
+        - $ref: '#/components/parameters/ConfirmDelete'
+      responses:
+        '204': {description: Silme kaydı kalıcıdır ve erişim kapanmıştır. Aynı sahibi için tekrar aynı sonucu verir.}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/OriginRejected'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /references/{referenceId}/versions/{versionId}/melody:
+    parameters:
+      - $ref: '#/components/parameters/ReferenceId'
+      - name: versionId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+    get:
+      operationId: getReferenceMelody
+      summary: Canlı grafik ve geçmiş için referans melodisini kendi ekseninde getir
+      description: |
+        Önceden alınan Hz değerleri istemcide seçilen yarım ses kadar kaydırılır.
+        `ready` ölçülebilir kareleri ve varsa boşlukları, `insufficient` boşlukları verir.
+        `pending`, `processing`, `failed` durumunda ayrıntı için referans durumuna dönülür.
+      responses:
+        '200':
+          description: Sürüm sabit, geçerli kareler ve neden etiketli boşluklar.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ReferenceMelody'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /attempts/{attemptId}/analyses:
+    parameters:
+      - $ref: '#/components/parameters/AttemptId'
+    post:
+      operationId: startAnalysis
+      summary: Aynı özgün ses için yeni analiz sürümü iste
+      description: |
+        İstek anında etkin yöntem sürümü kaydedilir. Verilmeyen hedef denemedeki hedefe,
+        verilmeyen aralık kaydın tamamına, verilmeyen ton farkı sıfıra çözülür. Açık `null`
+        hedefle referans kullanımı ayrı kararlardır. Referans eşlemesi yalnız bu istekte
+        `reference` verildiğinde denenir. İş tekrarında ilk ayarlar ve yöntem geçerlidir.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AnalysisRequest'}
+            example:
+              goalCode: note_transition
+              passageCode: chorus-2
+              range: {startMs: 23900, endMs: 24900}
+              semitones: -2
+              reference:
+                versionId: 20000000-0000-4000-8000-000000000001
+                attemptAnchorMs: 23900
+                referenceAnchorMs: 39900
+      responses:
+        '202':
+          description: Yeni sürüm kuyruğa alındı veya aynı sürümün bekleyen işi döndü.
+          headers:
+            Location: {schema: {type: string, format: uri-reference}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Analysis'}
+        '200':
+          description: Aynı istek, erişilebilir dalları son duruma ulaşmış aynı analiz sürümünü döndürür.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Analysis'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/OriginRejected'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /attempts/{attemptId}/analyses/{analysisId}:
+    parameters:
+      - $ref: '#/components/parameters/AttemptId'
+      - name: analysisId
+        in: path
+        required: true
+        schema: {$ref: '#/components/schemas/Id'}
+    get:
+      operationId: getAnalysis
+      summary: İş durumunu, sürümün ölçümlerini ve bulgularını oku
+      description: |
+        Okuma iş kuyruğuna kayıt eklemez. En az bir dal bekliyorsa yeniden durum
+        sorgulanabilir. İki aralık sınırı birlikte verilir ve analiz aralığına sığar.
+        Grafik aralığı istendiğinde kareler ve boşluklar kırpılır. `findings` listesine
+        yalnız bütünüyle o aralığa sığan bulgular girer. `trackCursor` grafik parçalarını
+        sayfalar ve aynı analiz, oturum sahibi ve aralığa bağlıdır.
+      parameters:
+        - $ref: '#/components/parameters/StartMs'
+        - $ref: '#/components/parameters/EndMs'
+        - {name: trackCursor, in: query, schema: {type: string}}
+        - {name: trackLimit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 25}}
+      responses:
+        '200':
+          description: Kendi sesinin durumu ve varsa referanslı dalın ayrı durumu, grafik aralıkları ve bulgu listesi.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Analysis'}
+              example:
+                id: 30000000-0000-4000-8000-000000000001
+                attemptId: 10000000-0000-4000-8000-000000000001
+                version: 1
+                state: ready
+                referenceState: ready
+                statusUrl: /api/v1/attempts/10000000-0000-4000-8000-000000000001/analyses/30000000-0000-4000-8000-000000000001
+                goalCode: note_transition
+                passageCode: chorus-2
+                range: {startMs: 23900, endMs: 24900}
+                semitones: -2
+                methodVersion: music-analysis-1
+                reference:
+                  versionId: 20000000-0000-4000-8000-000000000001
+                  attemptAnchorMs: 23900
+                  referenceAnchorMs: 39900
+                  state: ready
+                  errorCode: null
+                errorCode: null
+                findings:
+                  - id: 50000000-0000-4000-8000-000000000001
+                    range: {startMs: 24000, endMs: 24800}
+                    referenceRange: {startMs: 40000, endMs: 40800}
+                    measurement: {id: 40000000-0000-4000-8000-000000000001, code: transition_delay, value: 220, unit: ms, uncertaintyP95: 40}
+                    clipUrl: /api/v1/attempts/10000000-0000-4000-8000-000000000001/clip?analysisId=30000000-0000-4000-8000-000000000001&findingId=50000000-0000-4000-8000-000000000001
+                track:
+                  - range: {startMs: 24220, endMs: 24240}
+                    frames: [{timeMs: 24220, hz: 261.63, unit: Hz}, {timeMs: 24230, hz: 261.63, unit: Hz}]
+                  - range: {startMs: 24240, endMs: 24260}
+                    reason: silent
+                trackNextCursor: null
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+  /attempts/{attemptId}/clip:
+    parameters:
+      - $ref: '#/components/parameters/AttemptId'
+      - $ref: '#/components/parameters/AnalysisQueryId'
+      - $ref: '#/components/parameters/FindingId'
+      - $ref: '#/components/parameters/StartMs'
+      - $ref: '#/components/parameters/EndMs'
+    get:
+      operationId: getClipEvidence
+      summary: Bulgu veya kullanıcı seçimi için ses kesitlerini ve kanıtı aç
+      description: |
+        Ya `analysisId` ve `findingId` birlikte ya da `startMs` ve `endMs` birlikte
+        gönderilir. Kullanıcının aralığına isteğe bağlı `analysisId` eklenebilir.
+        Analiz olmadan da geçerli aralığın özgün sesi oynar. Kaynağı eşlenebilen aralık
+        için referans ayrı bir dinleme düğmesiyle açılır. Açıklama bu kesite ait ölçüye dayanır.
+      responses:
+        '200':
+          description: Aynı saat içindeki aralık ve ayrı eşleme varsa referans kesiti, ölçü ve açıklama.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ClipEvidence'}
+              example:
+                attemptId: 10000000-0000-4000-8000-000000000001
+                analysisId: 30000000-0000-4000-8000-000000000001
+                findingId: 50000000-0000-4000-8000-000000000001
+                attempt:
+                  range: {startMs: 24000, endMs: 24800}
+                  audioUrl: /api/v1/attempts/10000000-0000-4000-8000-000000000001/clip/audio?analysisId=30000000-0000-4000-8000-000000000001&findingId=50000000-0000-4000-8000-000000000001&source=attempt
+                reference:
+                  versionId: 20000000-0000-4000-8000-000000000001
+                  range: {startMs: 40000, endMs: 40800}
+                  audioUrl: /api/v1/attempts/10000000-0000-4000-8000-000000000001/clip/audio?analysisId=30000000-0000-4000-8000-000000000001&findingId=50000000-0000-4000-8000-000000000001&source=reference
+                mapping: aligned
+                measurements:
+                  - {id: 40000000-0000-4000-8000-000000000001, code: transition_delay, value: 220, unit: ms, uncertaintyP95: 40}
+                explanation:
+                  state: local
+                  text: Bu kesitte ikinci notaya kendi kaydınız, eşlenen referanstan 220 ms sonra geçti.
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+  /attempts/{attemptId}/clip/audio:
+    parameters:
+      - $ref: '#/components/parameters/AttemptId'
+      - $ref: '#/components/parameters/AnalysisQueryId'
+      - $ref: '#/components/parameters/FindingId'
+      - $ref: '#/components/parameters/StartMs'
+      - $ref: '#/components/parameters/EndMs'
+    get:
+      operationId: streamClip
+      summary: Seçili özgün veya eşlenen referans kesitini ayrı oynat
+      description: |
+        Seçim kuralları `/clip` ile aynıdır. `reference` için geçerli eşleme ve erişilebilir
+        sürüm yeniden denetlenir. `attempt` için aralık özgün sesten alınır.
+      parameters:
+        - name: source
+          in: query
+          required: true
+          schema: {type: string, enum: [attempt, reference]}
+        - $ref: '#/components/parameters/ByteRange'
+      responses:
+        '200': {$ref: '#/components/responses/Audio'}
+        '206': {$ref: '#/components/responses/PartialAudio'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '416': {$ref: '#/components/responses/UnsatisfiableBytes'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /comparisons:
+    get:
+      operationId: compareAttempts
+      summary: Sahibin iki ayrı denemesinden A ve B kesitlerini aç
+      description: |
+        `a` ve `b` URL sorgusunda derin nesne olarak gönderilir. Örneğin `a[attemptId]`,
+        `a[startMs]`, `a[endMs]`. İsteğe bağlı `analysisId` kullanılırsa ilgili denemeye
+        ait olmalıdır. Önce A, sonra B çalınır. Hedef, bölüm veya ton uyumsuzluğu
+        dinlemeye engel olmaz. Sayısal fark yalnız karşılaştırılabilir ölçülerden gelir.
+      parameters:
+        - name: a
+          in: query
+          required: true
+          style: deepObject
+          explode: true
+          schema: {$ref: '#/components/schemas/ComparisonSelection'}
+        - name: b
+          in: query
+          required: true
+          style: deepObject
+          explode: true
+          schema: {$ref: '#/components/schemas/ComparisonSelection'}
+      responses:
+        '200':
+          description: Tekil sesler, etiketler, uyumsuzluk nedenleri ve varsa karşılaştırılabilir sayısal farklar.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Comparison'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+  /history/summary:
+    get:
+      operationId: getHistorySummary
+      summary: Sahibin aynı hedef ve bölüm için kanıtlı geçmiş özetini aç
+      description: |
+        Analiz sürümleri aynı denemeyi bir kez sayar. Aynı yöntem, geçerli belirsizlik
+        profili ve karşılaştırılabilir ölçüm gerekir. `referenceVersionId` yoksa yalnız
+        referanstan bağımsız dayanaklar değerlendirilir. Sonuç için dayanaklar tarihe göre sıralanır.
+      parameters:
+        - {name: goalCode, in: query, required: true, schema: {$ref: '#/components/schemas/GoalCode'}}
+        - {name: passageCode, in: query, required: true, schema: {$ref: '#/components/schemas/PassageCode'}}
+        - {name: metric, in: query, required: true, schema: {$ref: '#/components/schemas/MetricCode'}}
+        - {name: semitones, in: query, schema: {type: integer, default: 0}}
+        - {name: referenceVersionId, in: query, schema: {$ref: '#/components/schemas/Id'}}
+      responses:
+        '200':
+          description: Kullanılabilir dayanaklar ve koşullar sağlanırsa eğilim. Yetersiz geçmişte direction null.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/HistorySummary'}
+              example:
+                state: insufficient
+                eligibleAttemptCount: 1
+                direction: null
+                methodVersion: music-analysis-1
+                evidence:
+                  - attemptId: 10000000-0000-4000-8000-000000000001
+                    analysisId: 30000000-0000-4000-8000-000000000001
+                    findingId: 50000000-0000-4000-8000-000000000001
+                    savedAt: '2026-11-25T14:10:00Z'
+                    range: {startMs: 24000, endMs: 24800}
+                    measurement: {id: 40000000-0000-4000-8000-000000000001, code: transition_delay, value: 220, unit: ms, uncertaintyP95: 40}
+                    clipUrl: /api/v1/attempts/10000000-0000-4000-8000-000000000001/clip?analysisId=30000000-0000-4000-8000-000000000001&findingId=50000000-0000-4000-8000-000000000001
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/NotFound'}
+components:
+  securitySchemes:
+    SessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-vocalscope_session
+      description: Opak oturum çerezi Secure, HttpOnly, SameSite=Lax ve Path=/ ile ayarlanır. Sunucudaki oturum iptal edilebilir.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: İlk istekte oluşturulur. Bağlantı kesilirse aynı anahtar ve aynı anlamlı içerik gönderilir. Yeni bilinçli işlem için yeni UUID kullanılır.
+      schema: {$ref: '#/components/schemas/Id'}
+    ConfirmDelete:
+      name: X-Confirm-Delete
+      in: header
+      required: true
+      description: Kullanıcının silmeyi onayladığını belirtir.
+      schema: {type: string, const: 'true'}
+    AttemptId: {name: attemptId, in: path, required: true, schema: {$ref: '#/components/schemas/Id'}}
+    ReferenceId: {name: referenceId, in: path, required: true, schema: {$ref: '#/components/schemas/Id'}}
+    AnalysisQueryId: {name: analysisId, in: query, schema: {$ref: '#/components/schemas/Id'}}
+    FindingId: {name: findingId, in: query, schema: {$ref: '#/components/schemas/Id'}}
+    StartMs: {name: startMs, in: query, schema: {$ref: '#/components/schemas/TimeMs'}}
+    EndMs: {name: endMs, in: query, schema: {$ref: '#/components/schemas/TimeMs'}}
+    Cursor: {name: cursor, in: query, schema: {type: string}, description: Listeye ve oturum sahibine bağlı opak imleç.}
+    Limit: {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 25}}
+    ByteRange:
+      name: Range
+      in: header
+      schema: {type: string, example: bytes=0-4095}
+      description: İsteğe bağlı tek HTTP bayt aralığı. Milisaniye aralığı sorgu parametreleriyle seçilir.
+  responses:
+    BadRequest:
+      description: İstek biçimi, onay, başlık, imleç veya seçim biçimi geçersiz.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: bad_request, message: İsteği kontrol edip yeniden deneyin.}}}
+    Unauthenticated:
+      description: Oturum yok, geçersiz veya süresi bitmiş.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: unauthenticated, message: Lütfen oturum açın.}}}
+    OriginRejected:
+      description: Kaynağı doğrulanamayan durum değiştirme isteği.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: origin_rejected, message: İşlem bu kaynaktan başlatılamadı.}}}
+    NotFound:
+      description: Erişilebilir kaynak bulunamadı. Tahmin edilen kimliğin varlığı ve sahibi açıklanmaz.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: not_found, message: Kaynak bulunamadı.}}}
+    Conflict:
+      description: Aynı anahtar farklı içerikle kullanıldı (`idempotency_conflict`) veya referans şu an analiz için kullanılamıyor (`reference_unavailable`).
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: idempotency_conflict, message: Bu işlem anahtarını farklı bir istekle kullanamazsınız.}}}
+    TooLarge:
+      description: Yükleme boyutu sunucunun yayınladığı sınırı aştı.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: upload_too_large, message: Dosya yükleme sınırını aşıyor.}}}
+    UnsupportedMedia:
+      description: Algılanan ses biçimi desteklenmiyor.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: unsupported_media, message: Bu ses biçimi desteklenmiyor.}}}
+    Unprocessable:
+      description: İstek okunur ancak aralık geçersiz, ses çözülemiyor veya A ve B aynı deneme.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Problem'}
+          examples:
+            range: {value: {code: invalid_range, message: Bitiş başlangıçtan büyük ve kaynak süresi içinde olmalıdır.}}
+            audio: {value: {code: audio_unreadable, message: Ses dosyası okunamadı.}}
+            sameAttempt: {value: {code: same_attempt, message: A ve B için iki ayrı deneme seçin.}}
+    Unavailable:
+      description: Geçici servis sorunu. Yazma isteği aynı işlem anahtarı ve içerikle tekrar denenebilir.
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: temporarily_unavailable, message: Geçici sorun. İşlemi yeniden deneyin.}}}
+    UnsatisfiableBytes:
+      description: Yetkili, mevcut ses için istenen bayt aralığı karşılanamıyor.
+      headers:
+        Content-Range: {schema: {type: string, example: 'bytes */20480'}}
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: invalid_byte_range, message: Bayt aralığı geçersiz.}}}
+    Audio:
+      description: Seçilen özgün sesin veya izinli kesitin PCM WAV akışı.
+      headers:
+        Accept-Ranges: {schema: {type: string, const: bytes}}
+      content: {audio/wav: {schema: {type: string, format: binary}}}
+    PartialAudio:
+      description: İstenen bayt aralığı.
+      headers:
+        Accept-Ranges: {schema: {type: string, const: bytes}}
+        Content-Range: {schema: {type: string, example: 'bytes 0-4095/20480'}}
+      content: {audio/wav: {schema: {type: string, format: binary}}}
+  schemas:
+    Id: {type: string, format: uuid}
+    TimeMs: {type: integer, minimum: 0, maximum: 2147483647}
+    PassageCode: {type: string, minLength: 1, maxLength: 64, pattern: '^[a-z0-9][a-z0-9_-]*$'}
+    MediaUrl: {type: string, format: uri-reference}
+    GoalCode: {type: string, enum: [note_transition, pitch_accuracy, relative_pitch, pause_duration, speech_rate]}
+    State:
+      type: string
+      enum: [pending, processing, ready, insufficient, failed]
+      description: Sırasıyla Beklemede, İşleniyor, Hazır, Ölçüm yetersiz, Başarısız.
+    WorkError: {type: string, enum: [audio_unreadable, processing_failed, processing_timed_out, reference_unavailable]}
+    GapReason: {type: string, enum: [silent, instrumental, vocal_uncertain, unaligned]}
+    MetricCode: {type: string, enum: [pitch_hz, pitch_deviation, transition_delay, pause_duration, speech_rate]}
+    Problem:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code: {type: string, enum: [bad_request, unauthenticated, origin_rejected, not_found, idempotency_conflict, reference_unavailable, upload_too_large, unsupported_media, invalid_range, audio_unreadable, same_attempt, invalid_byte_range, temporarily_unavailable]}
+        message: {type: string}
+    TimeRange:
+      type: object
+      additionalProperties: false
+      required: [startMs, endMs]
+      properties:
+        startMs: {$ref: '#/components/schemas/TimeMs'}
+        endMs: {$ref: '#/components/schemas/TimeMs'}
+    Attempt:
+      type: object
+      required: [id, savedAt, goalCode, referenceVersionId, durationMs, latestAnalysis, audioUrl]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        savedAt: {type: string, format: date-time}
+        goalCode: {anyOf: [{$ref: '#/components/schemas/GoalCode'}, {type: 'null'}]}
+        referenceVersionId: {anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]}
+        durationMs: {type: integer, minimum: 1}
+        latestAnalysis: {anyOf: [{$ref: '#/components/schemas/AnalysisHandle'}, {type: 'null'}]}
+        audioUrl: {$ref: '#/components/schemas/MediaUrl'}
+    AttemptDetail:
+      allOf:
+        - $ref: '#/components/schemas/Attempt'
+        - type: object
+          required: [analyses]
+          properties:
+            analyses: {type: array, items: {$ref: '#/components/schemas/AnalysisHandle'}}
+    AttemptPage:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Attempt'}}
+        nextCursor: {type: [string, 'null']}
+    Reference:
+      type: object
+      required: [id, kind, label, versionId, version, state, durationMs, errorCode, melodyUrl]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        kind: {type: string, enum: [catalog, uploaded]}
+        label: {type: string}
+        versionId: {$ref: '#/components/schemas/Id'}
+        version: {type: integer, minimum: 1}
+        state: {$ref: '#/components/schemas/State'}
+        durationMs: {type: [integer, 'null'], minimum: 1}
+        errorCode: {anyOf: [{$ref: '#/components/schemas/WorkError'}, {type: 'null'}]}
+        melodyUrl: {anyOf: [{$ref: '#/components/schemas/MediaUrl'}, {type: 'null'}]}
+    ReferencePage:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Reference'}}
+        nextCursor: {type: [string, 'null']}
+    TrackFrame:
+      type: object
+      required: [timeMs, hz, unit]
+      properties:
+        timeMs: {$ref: '#/components/schemas/TimeMs'}
+        hz: {type: number, exclusiveMinimum: 0}
+        unit: {type: string, const: Hz}
+    TrackSegment:
+      type: object
+      required: [range]
+      properties:
+        range: {$ref: '#/components/schemas/TimeRange'}
+        reason: {$ref: '#/components/schemas/GapReason'}
+        frames: {type: array, minItems: 1, items: {$ref: '#/components/schemas/TrackFrame'}}
+      oneOf:
+        - required: [reason]
+        - required: [frames]
+    ReferenceMelody:
+      type: object
+      required: [versionId, durationMs, state, segments]
+      properties:
+        versionId: {$ref: '#/components/schemas/Id'}
+        durationMs: {type: integer, minimum: 1}
+        state: {type: string, enum: [ready, insufficient]}
+        segments: {type: array, items: {$ref: '#/components/schemas/TrackSegment'}}
+      example:
+        versionId: 20000000-0000-4000-8000-000000000001
+        durationMs: 50110
+        state: ready
+        segments:
+          - range: {startMs: 40000, endMs: 40020}
+            frames: [{timeMs: 40000, hz: 293.66, unit: Hz}, {timeMs: 40010, hz: 293.66, unit: Hz}]
+          - range: {startMs: 40020, endMs: 40040}
+            reason: vocal_uncertain
+    AnalysisHandle:
+      type: object
+      required: [id, version, state, statusUrl, referenceState]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        version: {type: integer, minimum: 1}
+        state: {$ref: '#/components/schemas/State'}
+        statusUrl: {$ref: '#/components/schemas/MediaUrl'}
+        referenceState: {anyOf: [{$ref: '#/components/schemas/State'}, {type: 'null'}]}
+    ReferenceInput:
+      type: object
+      additionalProperties: false
+      required: [versionId, attemptAnchorMs, referenceAnchorMs]
+      properties:
+        versionId: {$ref: '#/components/schemas/Id'}
+        attemptAnchorMs: {$ref: '#/components/schemas/TimeMs'}
+        referenceAnchorMs: {$ref: '#/components/schemas/TimeMs'}
+    AnalysisRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        goalCode: {anyOf: [{$ref: '#/components/schemas/GoalCode'}, {type: 'null'}]}
+        passageCode: {$ref: '#/components/schemas/PassageCode'}
+        range: {$ref: '#/components/schemas/TimeRange'}
+        semitones: {type: integer, default: 0}
+        reference: {$ref: '#/components/schemas/ReferenceInput'}
+    ReferenceSnapshot:
+      type: object
+      required: [versionId, attemptAnchorMs, referenceAnchorMs, state, errorCode]
+      properties:
+        versionId: {$ref: '#/components/schemas/Id'}
+        attemptAnchorMs: {$ref: '#/components/schemas/TimeMs'}
+        referenceAnchorMs: {$ref: '#/components/schemas/TimeMs'}
+        state: {$ref: '#/components/schemas/State'}
+        errorCode: {anyOf: [{$ref: '#/components/schemas/WorkError'}, {type: 'null'}]}
+    Analysis:
+      allOf:
+        - $ref: '#/components/schemas/AnalysisHandle'
+        - type: object
+          required: [attemptId, goalCode, passageCode, range, semitones, methodVersion, reference, errorCode, findings, track, trackNextCursor]
+          properties:
+            attemptId: {$ref: '#/components/schemas/Id'}
+            goalCode: {anyOf: [{$ref: '#/components/schemas/GoalCode'}, {type: 'null'}]}
+            passageCode: {anyOf: [{$ref: '#/components/schemas/PassageCode'}, {type: 'null'}]}
+            range: {$ref: '#/components/schemas/TimeRange'}
+            semitones: {type: integer}
+            methodVersion: {type: string}
+            reference: {anyOf: [{$ref: '#/components/schemas/ReferenceSnapshot'}, {type: 'null'}]}
+            errorCode: {anyOf: [{$ref: '#/components/schemas/WorkError'}, {type: 'null'}]}
+            findings: {type: array, items: {$ref: '#/components/schemas/Finding'}}
+            track:
+              type: array
+              items: {$ref: '#/components/schemas/TrackSegment'}
+              description: Özgün deneme saatindeki iz. Canlı grafiğin açıklama içermeyen ölçü temsiliyle aynı birimleri kullanır.
+            trackNextCursor: {type: [string, 'null']}
+    Measurement:
+      allOf:
+        - $ref: '#/components/schemas/MeasurementValue'
+        - type: object
+          required: [id]
+          properties:
+            id: {$ref: '#/components/schemas/Id'}
+    ClipMeasurement:
+      allOf:
+        - $ref: '#/components/schemas/MeasurementValue'
+        - type: object
+          required: [id]
+          properties:
+            id:
+              anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]
+              description: Kesit için doğrulanarak yeniden hesaplanan geçici ölçüde null.
+    MeasurementValue:
+      type: object
+      required: [code, value, unit, uncertaintyP95]
+      properties:
+        code: {$ref: '#/components/schemas/MetricCode'}
+        value: {type: number}
+        unit: {type: string, enum: [Hz, cent, ms, syllables/s]}
+        uncertaintyP95: {type: [number, 'null'], minimum: 0}
+    Finding:
+      type: object
+      required: [id, range, measurement, clipUrl]
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        range: {$ref: '#/components/schemas/TimeRange'}
+        referenceRange: {$ref: '#/components/schemas/TimeRange'}
+        measurement: {$ref: '#/components/schemas/Measurement'}
+        clipUrl: {$ref: '#/components/schemas/MediaUrl'}
+    AudioClip:
+      type: object
+      required: [range, audioUrl]
+      properties:
+        range: {$ref: '#/components/schemas/TimeRange'}
+        audioUrl: {$ref: '#/components/schemas/MediaUrl'}
+    ReferenceClip:
+      allOf:
+        - $ref: '#/components/schemas/AudioClip'
+        - type: object
+          required: [versionId]
+          properties:
+            versionId: {$ref: '#/components/schemas/Id'}
+    Explanation:
+      type: object
+      required: [state, text]
+      properties:
+        state: {type: string, enum: [local, verified_external, insufficient, unavailable]}
+        text: {type: [string, 'null']}
+    ClipEvidence:
+      type: object
+      required: [attemptId, analysisId, findingId, attempt, reference, mapping, measurements, explanation]
+      properties:
+        attemptId: {$ref: '#/components/schemas/Id'}
+        analysisId: {anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]}
+        findingId: {anyOf: [{$ref: '#/components/schemas/Id'}, {type: 'null'}]}
+        attempt: {$ref: '#/components/schemas/AudioClip'}
+        reference: {anyOf: [{$ref: '#/components/schemas/ReferenceClip'}, {type: 'null'}]}
+        mapping: {type: string, enum: [aligned, unaligned, not_applicable, pending]}
+        measurements: {type: array, items: {$ref: '#/components/schemas/ClipMeasurement'}}
+        explanation: {$ref: '#/components/schemas/Explanation'}
+    ComparisonSelection:
+      type: object
+      additionalProperties: false
+      required: [attemptId, startMs, endMs]
+      properties:
+        attemptId: {$ref: '#/components/schemas/Id'}
+        analysisId: {$ref: '#/components/schemas/Id'}
+        startMs: {$ref: '#/components/schemas/TimeMs'}
+        endMs: {$ref: '#/components/schemas/TimeMs'}
+    ComparisonSide:
+      type: object
+      required: [attemptId, savedAt, clip, goalCode, passageCode, semitones]
+      properties:
+        attemptId: {$ref: '#/components/schemas/Id'}
+        savedAt: {type: string, format: date-time}
+        clip: {$ref: '#/components/schemas/AudioClip'}
+        goalCode: {anyOf: [{$ref: '#/components/schemas/GoalCode'}, {type: 'null'}]}
+        passageCode: {anyOf: [{$ref: '#/components/schemas/PassageCode'}, {type: 'null'}]}
+        semitones: {type: [integer, 'null']}
+    ComparisonDelta:
+      type: object
+      required: [first, second, difference]
+      properties:
+        first: {$ref: '#/components/schemas/Measurement'}
+        second: {$ref: '#/components/schemas/Measurement'}
+        difference: {type: number, description: İkinci ölçüm eksi birinci ölçüm.}
+    Comparison:
+      type: object
+      required: [a, b, comparable, differences, deltas]
+      properties:
+        a: {$ref: '#/components/schemas/ComparisonSide'}
+        b: {$ref: '#/components/schemas/ComparisonSide'}
+        comparable: {type: boolean}
+        differences:
+          type: array
+          items: {type: string, enum: [goal_missing, goal_differs, passage_unknown, passage_differs, semitones_differ, reference_differs, measurements_incomparable]}
+        deltas: {type: array, items: {$ref: '#/components/schemas/ComparisonDelta'}}
+    SummaryEvidence:
+      type: object
+      required: [attemptId, analysisId, findingId, savedAt, range, measurement, clipUrl]
+      properties:
+        attemptId: {$ref: '#/components/schemas/Id'}
+        analysisId: {$ref: '#/components/schemas/Id'}
+        findingId: {$ref: '#/components/schemas/Id'}
+        savedAt: {type: string, format: date-time}
+        range: {$ref: '#/components/schemas/TimeRange'}
+        measurement: {$ref: '#/components/schemas/Measurement'}
+        clipUrl: {$ref: '#/components/schemas/MediaUrl'}
+    HistorySummary:
+      type: object
+      required: [state, eligibleAttemptCount, direction, methodVersion, evidence]
+      properties:
+        state: {type: string, enum: [ready, insufficient]}
+        eligibleAttemptCount: {type: integer, minimum: 0}
+        direction: {enum: [toward, stable, away, mixed, null]}
+        methodVersion: {type: [string, 'null']}
+        evidence: {type: array, items: {$ref: '#/components/schemas/SummaryEvidence'}}

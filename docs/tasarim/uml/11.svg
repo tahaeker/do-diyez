@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="641" viewBox="0 0 880 641" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-11 · Sıra · Kaydetme yanıtı kaybolduğunda tekrar</title>
+<desc id="aciklama">İlk kayıtta ses kalıcı saklanır, sonra deneme ve işlem sonucu birlikte yazılır. İlk yanıt kaybolsa da aynı sahip ve anahtarla aynı içerik özeti D1’i geri döndürür. Farklı içerik özeti 409 alır. Eşzamanlı tekrarlar aynı işlem kaydına bağlanır.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="880" height="641" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-11 · SIRA</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kaydetme yanıtı kaybolduğunda tekrar</text>
+<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="24" y="95" width="832" height="521" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="24,95 190,95 190,112 177,124 24,124" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="33" y="116" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Denemeyi sakla</text>
+<rect x="39.5" y="132" width="145" height="39" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="112" y="158" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Tarayıcı</text>
+<polyline points="112,171 112,596" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="278.5" y="132" width="151" height="39" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="354" y="158" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Uygulama</text>
+<polyline points="354,171 354,596" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="508.5" y="132" width="151" height="39" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="584" y="158" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">PostgreSQL</text>
+<polyline points="584,171 584,596" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="695.0" y="132" width="158" height="39" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="774" y="158" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Özel ses deposu</text>
+<polyline points="774,171 774,596" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="349" y="194" width="10" height="147" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.3"/>
+<polyline points="112,194 349,194" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="230.5" y="185" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Kaydet(K, Özet1)</text>
+<polyline points="359,225 774,225" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="566.5" y="216" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Özgün sesi kalıcılaştır</text>
+<polyline points="774,255 359,255" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="566.5" y="246" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Ses saklandı</text>
+<polyline points="359,286 584,286" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="471.5" y="277" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">D1 ve işlem sonucunu yaz</text>
+<polyline points="584,316 359,316" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="471.5" y="307" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">İşlem tamamlandı</text>
+<polyline points="349,341 217,341" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
+<ellipse cx="217" cy="341" rx="5" ry="5" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
+<text x="284" y="332" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">D1 yanıtı kaybolur</text>
+<rect x="349" y="388" width="10" height="184" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.3"/>
+<polyline points="112,388 349,388" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="230.5" y="379" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Kaydet(K, Özet)</text>
+<polyline points="359,419 584,419" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="471.5" y="410" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Sahip ve anahtarla sonucu oku</text>
+<polyline points="584,450 359,450" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="471.5" y="441" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">D1 ve Özet1</text>
+<rect x="45" y="466" width="513" height="119" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="45,466 105,466 105,483 92,495 45,495" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="54" y="487" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">alt</text>
+<polyline points="45,532 558,532" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
+<text x="123" y="487" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">[Özet = Özet1]</text>
+<text x="123" y="551" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">[Özet ≠ Özet1]</text>
+<polyline points="349,517 112,517" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="230.5" y="508" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Aynı D1</text>
+<polyline points="349,579 112,579" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="230.5" y="570" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">409 · İçerik çakışması</text>
+</g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-06 aciklama-06">
+  <title id="baslik-06">Kayıtlarım, ölçülerim ve geçmişim nerede?</title>
+  <desc id="aciklama-06">Prova defterinin Kayıt sekmesinde “Bunu bugün yapacağız” repliğini söyler ve saklarsın. İnceleme sekmesinde “bunu” ile “bugün” arasını seçer, durağın süresini görür ve sesi dinlersin. Geçmiş sekmesine dönüp önceki okuyuşu açar, iki okuyuşu arka arkaya dinlersin.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="a06" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p06" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">Kayıtlarım, ölçülerim ve geçmişim nerede?</text>
+<g id="06-prova-defteri">
+<rect x="57" y="136" width="700" height="271" rx="14" class="shadow"/>
+<rect x="45" y="128" width="701" height="270" rx="14" class="surface"/>
+<rect x="65" y="108" width="213" height="65" rx="9" class="tealFill"/>
+<path transform="translate(85 122) scale(1.15)" d="M12 3a3.5 3.5 0 0 1 3.5 3.5v5a3.5 3.5 0 0 1-7 0v-5A3.5 3.5 0 0 1 12 3ZM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8" class="whiteLine"/>
+<text x="117" y="145" class="label inverse" text-anchor="start">Kayıt</text>
+<rect x="288" y="108" width="213" height="65" rx="9" class="goldWash"/>
+<path transform="translate(306 122) scale(1.1)" d="M5 3h10l4 4v14H5zm10 0v5h4M8 12h8m-8 4h8" class="goldLine"/>
+<text x="339" y="145" class="label" text-anchor="start">İnceleme</text>
+<rect x="511" y="108" width="213" height="65" rx="9" class="plumWash"/>
+<path transform="translate(530 122) scale(1.1)" d="M3 6h7l2 3h9v11H3z" class="plumLine"/>
+<text x="563" y="145" class="label" text-anchor="start">Geçmiş</text>
+<path d="M281 189L281 375" class="guide"/>
+<path d="M504 189L504 375" class="guide"/>
+<path class="wave" d="M73 214.3v3.4 M79.9 210.5v11 M86.8 203.5v25 M93.7 199.1v33.8 M100.6 198.5v35 M107.4 203.1v25.8 M114.3 208v16 M121.2 210.5v11 M128.1 212.6v6.8 M135 213.5v5 M141.9 213v6 M148.8 210.5v11 M155.7 209.3v13.4 M162.6 212.6v6.8 M169.4 213.3v5.4 M176.3 211.2v9.6 M183.2 206.7v18.6 M190.1 203.8v24.4 M197 199.5v33 M203.9 197v38 M210.8 201.7v28.6 M217.7 208.4v15.2 M224.6 210.5v11 M231.4 205.5v21 M238.3 209v14 M245.2 212.4v7.2 M252.1 213v6 M259 214.7v2.6"/>
+<path d="M343 218h31m42 0h33m-75-9v18m42-18v18" class="goldLine"/>
+<rect x="529" y="201" width="176" height="9" rx="5" class="plumWash"/>
+<rect x="539" y="214" width="176" height="9" rx="5" class="plumWash"/>
+<rect x="549" y="227" width="176" height="9" rx="5" class="plumWash"/>
+<text x="71" y="263" class="strong" text-anchor="start"><tspan x="71" dy="0">“Bunu bugün</tspan><tspan x="71" dy="26">yapacağız” de.</tspan></text>
+<text x="306" y="263" class="strong" text-anchor="start"><tspan x="306" dy="0">“Bunu” ile “bugün”</tspan><tspan x="306" dy="26">arasını seç.</tspan></text>
+<text x="530" y="263" class="strong" text-anchor="start"><tspan x="530" dy="0">Önceki okuyuşu</tspan><tspan x="530" dy="26">bul ve aç.</tspan></text>
+<text x="71" y="335" class="body" text-anchor="start"><tspan x="71" dy="0">Repliğini kaydet.</tspan></text>
+<text x="306" y="335" class="body" text-anchor="start"><tspan x="306" dy="0">Durağın süresini gör</tspan><tspan x="306" dy="24">ve o anı dinle.</tspan></text>
+<text x="530" y="335" class="body" text-anchor="start"><tspan x="530" dy="0">İki okuyuşu arka</tspan><tspan x="530" dy="24">arkaya dinle.</tspan></text>
+</g>
+</svg>

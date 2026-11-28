@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-10 aciklama-10">
+  <title id="baslik-10">Kilit ve kulaklık işaretleri ne anlatır?</title>
+  <desc id="aciklama-10">Kilitli dalga şeridi, yalnızca kayıt sahibinin geçerli oturumuyla açılan özel kaydı gösterir. Kulaklık, bir bulgunun dayanağına götürür. Örnekte bulunan nota geçişinin 24,00–24,80 saniye arasındaki sesi açılır ve bulgu dinlenerek kontrol edilir.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="a10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p10" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">Kilit ve kulaklık işaretleri ne anlatır?</text>
+<g id="10-kilit-isareti">
+<rect x="44" y="118" width="433" height="106" rx="14" class="dark"/>
+<circle cx="88" cy="171" r="26" class="tealWash"/>
+<path transform="translate(74 157) scale(1.18)" d="M6 11V8a6 6 0 0 1 12 0v3M4 11h16v10H4zm8 4v2.5" class="tealLine"/>
+<text x="130" y="157" class="label inverse" text-anchor="start">İlk denemem</text>
+<path class="waveWhite" d="M132 186v4 M143.4 183.1v9.8 M154.8 180v16 M166.2 177.1v21.8 M177.6 181.6v12.8 M189 176.4v23.2 M200.4 174.3v27.4 M211.9 178.6v18.8 M223.3 182.7v10.6 M234.7 180.6v14.8 M246.1 178.9v18.2 M257.5 176.2v23.6 M268.9 183v10 M280.3 185.9v4.2 M291.7 184.6v6.8 M303.1 182.1v11.8 M314.5 176.9v22.2 M325.9 175v26 M337.3 181.6v12.8 M348.7 184.6v6.8 M360.1 181.1v13.8 M371.6 178.9v18.2 M383 183.1v9.8 M394.4 180v16 M405.8 181.6v12.8 M417.2 183.9v8.2 M428.6 185.3v5.4 M440 186.5v3"/>
+<path d="M88 144v-42h432v36" class="line" marker-end="url(#a10)"/>
+<text x="526" y="166" class="label teal" text-anchor="start">Özel kayıt</text>
+<text x="526" y="195" class="body" text-anchor="start"><tspan x="526" dy="0">Oturum açtığında</tspan><tspan x="526" dy="26">yalnız sen dinlersin.</tspan></text>
+</g>
+<g id="10-kulaklik-isareti">
+<rect x="44" y="295" width="433" height="119" rx="14" class="surface"/>
+<circle cx="88" cy="356" r="26" class="plumWash"/>
+<path transform="translate(74 342) scale(1.18)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="plumLine"/>
+<text x="130" y="342" class="strong" text-anchor="start">Nota geçişi 220 ms sonra</text>
+<text x="130" y="377" class="small" text-anchor="start">Kendi sesim · 24,00–24,80 sn</text>
+<path d="M88 330v-56h432v37" class="plumLine" marker-end="url(#a10)"/>
+<text x="526" y="338" class="label plum" text-anchor="start">Dayanağı açık bulgu</text>
+<text x="526" y="367" class="body" text-anchor="start"><tspan x="526" dy="0">Bulgunun duyulduğu</tspan><tspan x="526" dy="26">bölümü açıp dinlersin.</tspan></text>
+</g>
+</svg>

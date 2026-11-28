@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ses analizini okumak · VocalScope</title>
+  <link rel="stylesheet" href="alan.css">
+  <link rel="stylesheet" href="sistem-gorseller.css">
+  <script src="sistem-ornek.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="masthead">
+      <a class="brand" href="index.html">VocalScope</a>
+      <nav aria-label="Çalışma alanı">
+        <a href="index.html" aria-current="page">Sistem gereksinimleri</a>
+        <a href="dogrulama.html">Doğrulama ve iş planı</a>
+        <a href="tasarim.html">Sistem tasarımı</a>
+        <a href="../02-sistem-gereksinimleri.md">Kaynak belge</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik" class="container">
+    <div class="hero">
+      <p class="eyebrow">Aşama 2 · Sistem gereksinimleri · Sürüm 1.0</p>
+      <h1>Ses analizini okumak</h1>
+      <p class="intro">Kayıt sırasında sesinizin izini görürsünüz. Kayıt bittikten sonra bir aralık seçer, o anda ne olduğunu ölçümden inceler ve kendi sesinizden dinlersiniz.</p>
+    </div>
+    <nav class="jump-nav" aria-label="Sayfa bölümleri">
+      <a href="#zaman">Zaman ekseni</a>
+      <a href="#gecmis">Bulgunun dayanağı</a>
+      <a href="#sinir">Sistem sınırı</a>
+      <a href="#kapsam">Kabul hedefleri</a>
+    </nav>
+
+    <section class="section" id="zaman" aria-labelledby="zaman-baslik">
+      <h2 id="zaman-baslik">Aynı geçiş, iki ayrı ölçü</h2>
+      <p>Şarkı örneğinde ölçülen iki özellik var. Perde farkı <strong>cent</strong> ile, notaya giriş farkı <strong>milisaniye</strong> ile ifade edilir. Seçtiğiniz ton hedef perdesini değiştirir. Bölümler eşlendikten sonra erken veya geç giriş bulguda görünür.</p>
+      <figure class="panel music-example">
+        <div class="music-heading">
+          <h3>Şarkıda ikinci notaya geçiş</h3>
+          <fieldset class="tone-options" hidden>
+            <legend>Karşılaştırma tonu</legend>
+            <label><input type="radio" name="ton" value="original" checked> Özgün ton</label>
+            <label><input type="radio" name="ton" value="lower"> 2 yarım ses pes</label>
+          </fieldset>
+        </div>
+        <svg class="chart" viewBox="0 0 620 310" role="img" aria-labelledby="muzik-ad muzik-aciklama">
+          <title id="muzik-ad">Hedef melodi ile söylenen sesin perde ve zaman karşılaştırması</title>
+          <desc id="muzik-aciklama">Özgün tonda hedef 24,00 saniyede 220 hertzden yaklaşık 262 hertze geçiyor. Kullanıcı 24,22 saniyede yaklaşık 233 hertze geçiyor. 24,40 ile 24,56 saniye arasında kullanıcı perdesi ölçülemiyor.</desc>
+          <defs>
+            <pattern id="bosluk" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 0V9" stroke="currentColor" stroke-opacity=".28" stroke-width="3"/>
+            </pattern>
+          </defs>
+          <text x="12" y="22" class="axis-title">Perde (Hz)</text>
+          <path class="chart-grid" d="M72 48H582 M72 89H582 M72 130H582 M72 170H582 M72 210H582"/>
+          <path class="chart-axis" d="M72 45V231H582"/>
+          <g text-anchor="end">
+            <text x="61" y="54">280</text><text x="61" y="95">260</text>
+            <text x="61" y="136">240</text><text x="61" y="176">220</text><text x="61" y="216">200</text>
+          </g>
+          <rect x="412" y="48" width="80" height="183" fill="url(#bosluk)"/>
+          <path class="transition-tick" d="M212 57V231 M322 102V231"/>
+          <path id="hedef-iz" class="reference-line" d="M72 170H212V85H582"/>
+          <path class="voice-line" d="M72 217H316L322 144H412 M492 144H582"/>
+          <circle class="voice-point" cx="322" cy="144" r="5"/>
+          <path class="chart-axis" d="M72 231v7 M212 231v7 M322 231v7 M412 231v7 M582 231v7 M212 267v-5h110v5"/>
+          <g text-anchor="middle">
+            <text x="72" y="256">23,72</text><text x="212" y="256">24,00</text><text x="322" y="256">24,22</text>
+            <text x="412" y="256">24,40</text><text x="582" y="256">24,74</text>
+            <text x="267" y="288" class="axis-title">220 ms</text>
+          </g>
+          <text x="582" y="288" class="axis-title" text-anchor="end">Deneme zamanı (s)</text>
+        </svg>
+        <ul class="chart-key" aria-label="Grafik işaretleri">
+          <li><span aria-hidden="true" class="key-voice"></span>Kullanıcının perdesi</li>
+          <li><span aria-hidden="true" class="key-reference"></span>Eşlenmiş hedef perde</li>
+          <li><span aria-hidden="true" class="key-gap"></span>Sessizlik · perde ölçülmüyor</li>
+        </ul>
+        <div class="chart-reading" aria-live="polite" aria-atomic="true">
+          <p><strong>Hedefe göre perde</strong><span id="perde-sonucu">Özgün tonda, ikinci notada yaklaşık −200 cent.</span></p>
+          <p><strong>İkinci notaya giriş</strong><span>Hedef 24,00 s, kullanıcı 24,22 s. Giriş 220 ms geç.</span></p>
+        </div>
+        <div class="chart-listening">
+          <p id="sesi-dinle"><strong>Geçişi dinle.</strong> Önce hedef melodi, kısa bir aradan sonra örnek deneme çalar. İki ses de grafiği duyurmak için üretilmiştir.</p>
+          <audio id="ornek-ses" controls preload="metadata" aria-labelledby="sesi-dinle" src="sesler/karsilastirma-ozgun.wav"></audio>
+        </div>
+        <figcaption>Temsili eğriler. Kayıtta 24,40–24,56 s arasında sessizlik olduğu için kullanıcının perde çizgisi kesilir. Hedef, deneme eksenine eşlenmiştir. Dinlemede referans kesiti kendi dosya zamanından açılır.</figcaption>
+      </figure>
+
+      <figure class="panel speech-example">
+        <h3>Konuşmada bir sözcükten önce durak</h3>
+        <p>“Bunu bugün yapacağız” cümlesinde oyuncu, <em>bugün</em> sözcüğü öncesindeki durağı seçebilir. Perde sesli kısımlarda Hz, durak ms, konuşma hızı hece/s ile açıklanır.</p>
+        <svg class="chart" viewBox="0 0 620 270" role="img" aria-labelledby="konusma-ad konusma-aciklama">
+          <title id="konusma-ad">Bunu bugün yapacağız cümlesinin temsili perde eğrisi</title>
+          <desc id="konusma-aciklama">Bunu sözcüğünün sesli bölümü 18,42 saniyede bitiyor. Bugün sözcüğünün sesli bölümü 18,70 saniyede başlıyor. Aradaki 280 milisaniyede perde çizimi yok. Bugün sözcüğünün başında perde yaklaşık 180 hertzden 210 hertze yükseliyor.</desc>
+          <text x="12" y="22" class="axis-title">Perde (Hz)</text>
+          <path class="chart-grid" d="M72 49H582 M72 92H582 M72 136H582 M72 180H582"/>
+          <path class="chart-axis" d="M72 45V199H582 M72 199v7 M195 199v7 M277 199v7 M575 199v7 M195 247v-6h82v6"/>
+          <defs><pattern id="durak-dokusu" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="currentColor" stroke-opacity=".28" stroke-width="3"/></pattern></defs>
+          <rect x="195" y="49" width="82" height="150" fill="url(#durak-dokusu)"/>
+          <g text-anchor="end">
+            <text x="61" y="55">220</text><text x="61" y="98">190</text>
+            <text x="61" y="142">160</text><text x="61" y="186">130</text>
+          </g>
+          <path class="voice-line" d="M78 135Q95 119 114 127 M130 130Q163 109 195 130 M277 107Q297 96 320 64 M335 78Q353 90 376 103 M404 117Q425 96 440 113 M459 117Q478 112 498 135 M516 124Q548 110 572 150"/>
+          <g text-anchor="middle">
+            <text x="133" y="83">Bunu</text><text x="344" y="48">bugün</text><text x="488" y="82">yapacağız</text>
+            <text x="72" y="225">18,00</text><text x="195" y="225">18,42</text>
+            <text x="277" y="225">18,70</text><text x="575" y="225">19,72</text>
+            <text x="236" y="265" class="axis-title">280 ms</text>
+          </g>
+          <text x="582" y="261" class="axis-title" text-anchor="end">Deneme zamanı (s)</text>
+        </svg>
+        <figcaption>Temsili eğri. Taralı aralık 18,42–18,70 s arasındaki 280 ms durağı gösterir. Durak ve sesli bölümler seçilip dinlenebilir. Sözcüğün etkisini oyuncu değerlendirir.</figcaption>
+      </figure>
+      <p class="source-links"><span>Rapor maddeleri (PDF)</span> <a href="../02-sistem-gereksinimleri.pdf#page=2">FR-03–05 · Canlı iz, referans ve ton</a> <a href="../02-sistem-gereksinimleri.pdf#page=3">FR-06–07 · Aralık ve açıklama</a> <a href="../02-sistem-gereksinimleri.pdf#page=4">OLC-01–03 · Ölçüler ve boşluklar</a></p>
+    </section>
+
+    <section class="section" id="gecmis" aria-labelledby="gecmis-baslik">
+      <h2 id="gecmis-baslik">Bir bulgu hangi kayda götürür?</h2>
+      <figure class="panel">
+        <ol class="evidence-flow" aria-label="Bulgunun ve geçmiş özetinin kaynakları">
+          <li><strong>Kayıtlı deneme</strong><span>Kayıt sahibinin sakladığı ses</span></li>
+          <li><strong>Analiz sürümü</strong><span>Hedef, pasaj, ton ve varsa referans sürümü</span></li>
+          <li><strong>Bulgu</strong><span>Ölçüm, birim ve dinlenebilir zaman aralığı</span></li>
+          <li><strong>Geçmiş özeti</strong><span>En az üç ayrı denemeden karşılaştırılabilir bulgular</span></li>
+        </ol>
+        <figcaption>Bir bulgu belirli bir analiz sürümünden kendi ses aralığına geri gider. Bir eğilim aynı hedef ve karşılaştırılabilir bölüm gerektirir. Ölçüm belirsizliği içindeki fark iyileşme sayılmaz.</figcaption>
+      </figure>
+      <figure class="panel">
+        <div class="layout-2 branch-grid">
+          <div>
+            <h3>Tekrar kaydet</h3>
+            <p class="branch-path">Deneme A <span aria-hidden="true">→</span> Deneme B</p>
+            <p>Bir performans daha saklanır. İki ayrı aralık arka arkaya dinlenebilir.</p>
+          </div>
+          <div>
+            <h3>Aynı sesi yeniden analiz et</h3>
+            <p class="branch-path">Deneme A <span aria-hidden="true">→</span> Analiz v1 ve v2</p>
+            <p>Yeni bir analiz sürümü oluşur. Eski bulgu kendi ölçümünü açar. Özet hesabında deneme bir kez sayılır.</p>
+          </div>
+        </div>
+        <figcaption>Bağlantı kesildiğinde aynı isteğin yeniden gönderilmesi aynı işlemi veya sonucu döndürür.</figcaption>
+      </figure>
+      <p class="source-links"><span>Rapor maddeleri (PDF)</span> <a href="../02-sistem-gereksinimleri.pdf#page=3">FR-08–10 · Karşılaştırma ve geçmiş</a> <a href="../02-sistem-gereksinimleri.pdf#page=4">VER-01–04 · Kaynaklar, sahiplik ve silme</a></p>
+    </section>
+
+    <section class="section" id="sinir" aria-labelledby="sinir-baslik">
+      <h2 id="sinir-baslik">Açıklama üretilirken hangi veri paylaşılır?</h2>
+      <figure class="panel">
+        <ol class="evidence-flow boundary-flow" aria-label="Kayıt sahibi, ürün ve isteğe bağlı dış hizmet">
+          <li><strong>Kayıt sahibi</strong><span>Tarayıcıda kaydeder, bir aralık seçer ve dinler.</span></li>
+          <li><strong>VocalScope</strong><span>Sesi, ölçümü, sahiplik denetimini ve kanıt bağlantılarını yönetir.</span></li>
+          <li><strong>Dış açıklama hizmeti</strong><span>İsteğe bağlıdır. İzinli sayısal ölçüleri, sabit birimleri ve kimliksiz hedef kodunu alabilir.</span></li>
+        </ol>
+        <figcaption>Ham ses, dosya adı, döküm, serbest metin hedef, erişim bağlantıları ve kimlikler ürünün denetiminde kalır. Ürün dönen metindeki ölçüyü ve yönü kendi kaydıyla karşılaştırır, kanıt bağlantısını kendi verisinden kurar.</figcaption>
+      </figure>
+      <div class="layout-2 branch-grid">
+        <div class="panel">
+          <h3>Hizmet yanıt vermiyor</h3>
+          <p>Kayıt, grafik ve oynatma kullanılabilir. Geçerli ölçüm varsa ürün kendi verisinden aralık, değer ve birimi içeren açıklamayı verir.</p>
+        </div>
+        <div class="panel">
+          <h3>Ölçüm yetersiz</h3>
+          <p>Grafik ilgili aralıkta boşluk ve neden gösterir. Örneğin çalgılarla birlikte kaydedilmiş vokal ayırt edilemezse o aralık için hedef farkı verilmez. Kullanıcı kendi kesitini dinleyebilir.</p>
+        </div>
+      </div>
+      <p class="source-links"><span>Rapor maddeleri (PDF)</span> <a href="../02-sistem-gereksinimleri.pdf#page=1">Ürün sınırı · KDG-01</a> <a href="../02-sistem-gereksinimleri.pdf#page=6">SRV-02–03 · Paylaşım ve hizmet kesintisi</a></p>
+    </section>
+
+    <section class="section" id="kapsam" aria-labelledby="kapsam-baslik">
+      <h2 id="kapsam-baslik">Kabulde hangi süreler ölçülür?</h2>
+      <dl class="layout-2 branch-grid acceptance-pair">
+        <div class="panel">
+          <dt>≤ 300 ms</dt>
+          <dd><strong>Canlı grafiğin gecikmesi.</strong> Ölçülebilir ses olayı ile iz noktasının görünmesi arasındaki sürenin 95. yüzdeliği. Her masaüstü test profilinde en az 100 işaretli olay kullanılır.</dd>
+        </div>
+        <div class="panel">
+          <dt>≤ 150 ms</dt>
+          <dd><strong>Oynatılan anın zaman hatası.</strong> Etiketli olayın gerçek zamanı ile açılan an arasındaki mutlak hata, olayların en az %95’inde bu sınırda kalmalıdır.</dd>
+        </div>
+      </dl>
+      <p>Yukarıdaki 220 ms, temsili müzik örneğinde kullanıcının hedef notaya giriş farkıdır. Bu iki kabul hedefi ise uygulamanın canlı gösterim ve kayıt oynatma davranışlarını sınar.</p>
+      <p class="source-links"><span>Rapor maddeleri (PDF)</span> <a href="../02-sistem-gereksinimleri.pdf#page=7">NFR-01–05 · Kalite ve kullanıcı kabulü</a> <a href="dogrulama.html#NFR-01">Gecikme testini ve beklenen kanıtı aç</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container source-links">
+      <a href="../01-urun-tanimi.md">Ürün tanımı</a>
+      <a href="../02-sistem-gereksinimleri.md">Sistem Gereksinimleri Raporu</a>
+      <a href="../02-sistem-gereksinimleri.pdf">Rapor (PDF)</a>
+      <a href="../02-dogrulama-ve-is-plani.md">Doğrulama ve İş Planı</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-04 aciklama-04">
+  <title id="baslik-04">Bu bulguyu kendi sesimde nerede duyarım?</title>
+  <desc id="aciklama-04">D1’in ikinci incelemesindeki (A2) örnek bulgu, ikinci notaya şarkıdan 220 milisaniye sonra geçtiğini söyler. Bulgudan D1 denemendeki 24,00 ile 24,80 saniye arasındaki sesi açarsın. Şarkı örneği varsa ve bu bölüm eşleşirse şarkının kendi aralığını ayrı olarak dinlersin.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="a04" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p04" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">Bu bulguyu kendi sesimde nerede duyarım?</text>
+<g id="04-bulgu">
+<path d="M65 107h670q18 0 18 18v72q0 18-18 18H425l-25 21-25-21H65q-18 0-18-18v-72q0-18 18-18Z" class="tealWash"/>
+<text x="77" y="142" class="bold teal" text-anchor="start">D1’in ikinci incelemesi (A2)</text>
+<text x="77" y="185" class="value" text-anchor="start">İkinci notaya şarkıdan 220 ms sonra geçtin.</text>
+<path d="M400 237v17" class="line" marker-end="url(#a04)"/>
+</g>
+<g id="04-kendi-sesim">
+<rect x="47" y="260" width="706" height="92" rx="13" class="dark"/>
+<circle cx="84" cy="307" r="19" class="tealWash"/>
+<path transform="translate(71 294) scale(1.05)" d="M9 5l11 7-11 7Z" class="tealLine"/>
+<text x="119" y="297" class="label inverse" text-anchor="start">Kendi sesim · D1 denemesi</text>
+<text x="119" y="325" class="body inverse" text-anchor="start">24,00–24,80 sn</text>
+<path class="waveWhite" d="M475 304v4 M483.7 301.2v9.6 M492.5 302.8v6.4 M501.2 298.4v15.2 M510 293v26 M518.7 298.6v14.8 M527.4 290.2v31.6 M536.2 288v36 M544.9 297.4v17.2 M553.7 299.8v12.4 M562.4 296v20 M571.1 289.4v33.2 M579.9 286v40 M588.6 293v26 M597.4 300.2v11.6 M606.1 298.2v15.6 M614.9 294v24 M623.6 289.6v32.8 M632.3 298.2v15.6 M641.1 303.4v5.2 M649.8 298.8v14.4 M658.6 294.8v22.4 M667.3 291v30 M676 298v16 M684.8 302.4v7.2 M693.5 301.2v9.6 M702.3 302.6v6.8 M711 303.6v4.8"/>
+</g>
+<g id="04-sarki">
+<path d="M48 382L752 382" class="plumDash"/>
+<path transform="translate(57 404) scale(1.1)" d="M6 19V7l13-3v12M6 18c-4.5-1-5.3 3.5-2 3.5S7 20 6 18Zm13-3c-4.5-1-5.3 3.5-2 3.5S20 17 19 15ZM6 10l13-3" class="plumLine"/>
+<text x="95" y="426" class="body plum" text-anchor="start">Şarkı seçiliyse, eşleşen bölümü ayrıca dinle.</text>
+</g>
+</svg>

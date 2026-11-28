@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-02 aciklama-02">
+  <title id="baslik-02">Kendi sesimi nasıl kaydedip dinlerim?</title>
+  <desc id="aciklama-02">Önce masaüstünde mikrofon izni verirsin. Konuşurken veya şarkı söylerken kendi sesinin canlı izini, hazırsa hedef melodiyi de ekranda takip edersin. Bitir ve kaydet dedikten sonra, bir hedef veya hazır bulgu seçmeden de istediğin geçerli aralığı dinleyebilirsin. Mikrofon açılmazsa sebebi görünür ve geçmişe dönülebilir.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="a02" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p02" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">Kendi sesimi nasıl kaydedip dinlerim?</text>
+<g id="02-prova-seridi">
+<rect x="42" y="106" width="716" height="231" rx="16" class="dark"/>
+<path d="M269 122L269 318" class="whiteLine"/>
+<path d="M518 122L518 318" class="whiteLine"/>
+<circle cx="150" cy="163" r="31" class="tealWash"/>
+<path transform="translate(133 146) scale(1.4)" d="M12 3a3.5 3.5 0 0 1 3.5 3.5v5a3.5 3.5 0 0 1-7 0v-5A3.5 3.5 0 0 1 12 3ZM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8" class="tealLine"/>
+<text x="150" y="224" class="label inverse" text-anchor="middle">Mikrofonu aç</text>
+<text x="150" y="259" class="small inverse" text-anchor="middle"><tspan x="150" dy="0">Masaüstünde başlat</tspan><tspan x="150" dy="27">ve mikrofon izni ver.</tspan></text>
+<path class="waveWhite" d="M313 158.8v8.4 M319 156.4v13.2 M325.1 148.9v28.2 M331.1 151.9v22.2 M337.1 140.8v44.4 M343.2 137.5v51 M349.2 148.3v29.4 M355.3 154.3v17.4 M361.3 146.8v32.4 M367.3 142v42 M373.4 153.7v18.6 M379.4 158.2v9.6 M385.4 150.4v25.2 M391.5 137.2v51.6 M397.5 133.9v58.2 M403.6 147.1v31.8 M409.6 142.6v40.8 M415.6 135.4v55.2 M421.7 148.3v29.4 M427.7 151.9v22.2 M433.7 148v30 M439.8 141.1v43.8 M445.8 145.6v34.8 M451.9 158.8v8.4 M457.9 151v24 M463.9 142.9v40.2 M470 155.8v14.4 M476 159.4v7.2"/>
+<text x="394" y="224" class="label inverse" text-anchor="middle">Sesinin izini gör</text>
+<text x="394" y="253" class="small inverse" text-anchor="middle"><tspan x="394" dy="0">Konuş ya da söyle.</tspan><tspan x="394" dy="24">Hazırsa hedefi de izle.</tspan><tspan x="394" dy="24">Bitir ve kaydet.</tspan></text>
+<circle cx="639" cy="163" r="31" class="tealWash"/>
+<path transform="translate(619 141) scale(1.7)" d="M9 5l11 7-11 7Z" class="tealLine"/>
+<text x="639" y="224" class="label inverse" text-anchor="middle">Bir bölüm seç</text>
+<text x="639" y="259" class="small inverse" text-anchor="middle"><tspan x="639" dy="0">Kaydından seçtiğin</tspan><tspan x="639" dy="27">aralığı dinle.</tspan></text>
+<circle cx="269" cy="163" r="15" class="tealWash"/>
+<text x="269" y="170" class="label teal" text-anchor="middle">›</text>
+<circle cx="518" cy="163" r="15" class="tealWash"/>
+<text x="518" y="170" class="label teal" text-anchor="middle">›</text>
+</g>
+<g id="02-alternatifler">
+<path transform="translate(43 356) scale(1)" d="M12 7v6m0 4v.2M3.5 19 11 4.2a1.1 1.1 0 0 1 2 0L20.5 19a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z" class="goldLine"/>
+<text x="78" y="375" class="body" text-anchor="start">Mikrofon açılmazsa nedeni görüp geçmişine dönebilirsin.</text>
+<path transform="translate(43 400) scale(1)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="tealLine"/>
+<text x="78" y="420" class="body" text-anchor="start">Hedef veya bulgu seçmeden de kaydından istediğin bölümü dinle.</text>
+</g>
+</svg>

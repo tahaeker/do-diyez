@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-14 aciklama-14">
+  <title id="baslik-14">Bir provadan gelişim özetine nasıl geçerim?</title>
+  <desc id="aciklama-14">Provanı kaydedip kendi kesitini dinleyerek başlayabilirsin. İstersen iki denemenin kesitini A ve B olarak arka arkaya dinlersin. Bir eğilim için aynı hedef ve karşılaştırılabilir bölümden en az üç farklı kayıt gerekir. Örnekte 600, 350 ve 100 ms geç girişler arasındaki değişim ölçüm belirsizliğini aşarsa hedefe yaklaşma görünür. Her ölçüm ayrı ayrı dinlenebilir.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="a14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p14" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="480" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">Bir provadan gelişim özetine nasıl geçerim?</text>
+<g id="14-prova">
+<path transform="translate(43 120) scale(1.48)" d="M12 3a3.5 3.5 0 0 1 3.5 3.5v5a3.5 3.5 0 0 1-7 0v-5A3.5 3.5 0 0 1 12 3ZM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8" class="tealLine"/>
+<text x="83" y="147" class="label" text-anchor="start">Provanı kaydet</text>
+<path d="M253 139L285 139" class="line" marker-end="url(#a14)"/>
+<path transform="translate(298 122) scale(1.44)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="tealLine"/>
+<text x="342" y="147" class="label" text-anchor="start">Kendi kesitini dinle</text>
+</g>
+<g id="14-iki-kesit">
+<path d="M396 161v32H171v30" class="line" marker-end="url(#a14)"/>
+<rect x="43" y="229" width="259" height="218" rx="15" class="surface"/>
+<text x="61" y="264" class="label teal" text-anchor="start">İstersen A/B dinle</text>
+<rect x="62" y="285" width="221" height="42" rx="9" class="tealWash"/>
+<path transform="translate(68 293) scale(1)" d="M9 5l11 7-11 7Z" class="tealLine"/>
+<text x="101" y="312" class="bold" text-anchor="start">A · 1. deneme</text>
+<path class="wave" d="M246 302v6 M250 298v14 M254 301v8 M258 295v20 M262 298v14 M266 301v8 M270 303v4"/>
+<rect x="62" y="333" width="221" height="42" rx="9" class="plumWash"/>
+<path transform="translate(68 341) scale(1)" d="M9 5l11 7-11 7Z" class="plumLine"/>
+<text x="101" y="360" class="bold" text-anchor="start">B · 2. deneme</text>
+<path class="waveAlt" d="M246 351v4 M250 348v10 M254 349v8 M258 346v14 M262 343v20 M266 346v14 M270 349v8"/>
+<text x="62" y="420" class="body" text-anchor="start">Arka arkaya dinle.</text>
+</g>
+<g id="14-uc-deneme">
+<path d="M396 194H544v28" class="line" marker-end="url(#a14)"/>
+<rect x="325" y="229" width="432" height="218" rx="15" class="dark"/>
+<text x="343" y="261" class="label inverse" text-anchor="start">Gelişim özeti · En az 3 ayrı deneme</text>
+<text x="343" y="289" class="small inverse" text-anchor="start">Aynı hedef ve bölüm, karşılaştırılabilir ölçü</text>
+<rect x="343" y="306" width="112" height="38" rx="7" class="tealWash"/>
+<path transform="translate(347 315) scale(0.77)" d="M9 5l11 7-11 7Z" class="tealLine"/>
+<text x="407" y="331" class="bold teal" text-anchor="middle">+600 ms</text>
+<rect x="484" y="306" width="112" height="38" rx="7" class="tealWash"/>
+<path transform="translate(488 315) scale(0.77)" d="M9 5l11 7-11 7Z" class="tealLine"/>
+<text x="548" y="331" class="bold teal" text-anchor="middle">+350 ms</text>
+<rect x="625" y="306" width="112" height="38" rx="7" class="tealWash"/>
+<path transform="translate(629 315) scale(0.77)" d="M9 5l11 7-11 7Z" class="tealLine"/>
+<text x="689" y="331" class="bold teal" text-anchor="middle">+100 ms</text>
+<text x="469" y="331" class="label inverse" text-anchor="middle">›</text>
+<text x="610" y="331" class="label inverse" text-anchor="middle">›</text>
+<text x="343" y="377" class="small inverse" text-anchor="start">Örnek geç girişler · Her birini dinleyebilirsin.</text>
+<text x="343" y="404" class="small inverse" text-anchor="start"><tspan x="343" dy="0">Değişim ölçüm belirsizliğini aşarsa</tspan><tspan x="343" dy="23">özet “hedefe yaklaşıyor” der.</tspan></text>
+</g>
+</svg>

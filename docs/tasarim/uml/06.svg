@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="452" viewBox="0 0 880 452" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-06 · Paket · Tasarım sorumluluklarının bağımlılıkları</title>
+<desc id="aciklama">Arayüz kayıt, geçmiş ve incelemeye bağımlıdır. Geçmiş inceleme modelini kullanır. İnceleme analiz ile açıklamaya, analiz kayıt modeline, açıklama ve çevre uygulayıcıları analiz veya kayıt tarafındaki sözleşmelere bağımlıdır.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="880" height="452" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-06 · PAKET</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Tasarım sorumluluklarının bağımlılıkları</text>
+<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<polygon points="30,131 30,109 133,109 133,131 247,131 247,188 30,188" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="30,131 133,131" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="42" y="161" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Kullanıcı arayüzü</text>
+<polygon points="329,131 329,109 432,109 432,131 534,131 534,188 329,188" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="329,131 432,131" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="341" y="161" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Kişisel geçmiş</text>
+<polygon points="619,131 619,109 722,109 722,131 848,131 848,188 619,188" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="619,131 722,131" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="631" y="161" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">İnceleme ve kesit</text>
+<polygon points="30,273 30,251 133,251 133,273 247,273 247,330 30,330" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="30,273 133,273" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="42" y="303" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Kayıt ve referans</text>
+<polygon points="329,273 329,251 432,251 432,273 534,273 534,330 329,330" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="329,273 432,273" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="341" y="303" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Analiz ve ölçüm</text>
+<polygon points="619,273 619,251 722,251 722,273 848,273 848,330 619,330" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="619,273 722,273" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="631" y="303" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Olgusal açıklama</text>
+<polygon points="329,379 329,357 432,357 432,379 556,379 556,431 329,431" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="329,379 432,379" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="341" y="409" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Depolama uyarlaması</text>
+<polyline points="247,151 329,151" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="534,151 619,151" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="138,188 138,251" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="119,109 119,92 703,92 703,109" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="734,188 734,273" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="619,176 435,225 435,251" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="329,291 247,291" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="619,291 534,291" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="329,397 136,397 136,330" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="570" y="400" font-size="17" font-weight="400" text-anchor="start" fill="#4a5f76">Kesik ok bağımlılığa gider.</text>
+</g>
+</svg>

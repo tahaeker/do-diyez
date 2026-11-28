@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="581" viewBox="0 0 880 581" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">E01 · Fiziksel varlık–ilişki · Sahipten bulguya PostgreSQL anahtarları</title>
+<desc id="aciklama">Fiziksel şemanın izin ve kanıt zinciri. accounts denemelere, attempts bire bir attempt_audio satırına bağlanır. analyses sesin sahibini ve süresini bileşik yabancı anahtarda taşır. evidence_windows, measurements ve findings aynı kanıt zincirindedir. Referans girişi analiz başına isteğe bağlıdır.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="880" height="581" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">E01 · FİZİKSEL VARLIK–İLİŞKİ</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Sahipten bulguya PostgreSQL anahtarları</text>
+<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="30" y="101" width="217" height="97" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="138.5" y="127" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">accounts</text>
+<polyline points="30,138 247,138" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="41" y="163" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
+<text x="41" y="187" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">sahip hesabı</text>
+<rect x="326" y="101" width="220" height="97" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="436.0" y="127" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">attempts</text>
+<polyline points="326,138 546,138" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="337" y="163" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
+<text x="337" y="187" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK owner_id</text>
+<rect x="622" y="101" width="226" height="97" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="735.0" y="127" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">attempt_audio</text>
+<polyline points="622,138 848,138" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="633" y="163" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK attempt_id</text>
+<text x="633" y="187" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK attempt_id, owner_id</text>
+<rect x="622" y="258" width="226" height="97" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="735.0" y="284" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">analyses</text>
+<polyline points="622,295 848,295" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="633" y="320" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
+<text x="633" y="344" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK deneme, sahip, süre</text>
+<rect x="326" y="258" width="220" height="97" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="436.0" y="284" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">evidence_windows</text>
+<polyline points="326,295 546,295" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="337" y="320" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
+<text x="337" y="344" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK analiz ve analiz aralığı</text>
+<rect x="30" y="258" width="217" height="97" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="138.5" y="284" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">measurements</text>
+<polyline points="30,295 247,295" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="41" y="320" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
+<text x="41" y="344" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK kanıt penceresi</text>
+<rect x="30" y="427" width="217" height="97" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="138.5" y="453" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">findings</text>
+<polyline points="30,464 247,464" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="41" y="489" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
+<text x="41" y="513" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK ölçüm ve kanıt zinciri</text>
+<rect x="311" y="427" width="251" height="97" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="436.5" y="453" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">analysis_reference_inputs</text>
+<polyline points="311,464 562,464" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="322" y="489" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK/FK analysis_id</text>
+<text x="322" y="513" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK referans sürümü, süre</text>
+<rect x="622" y="427" width="226" height="97" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="735.0" y="453" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">reference_versions</text>
+<polyline points="622,464 848,464" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="633" y="489" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
+<text x="633" y="513" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK reference_id</text>
+<polyline points="247,149 326,149" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="256" y="139" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="285" y="139" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<polyline points="546,149 622,149" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="557" y="139" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="605" y="139" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<polyline points="735,198 735,258" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="744" y="219" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="744" y="246" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<polyline points="546,300 622,300" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="554" y="291" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="603" y="291" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<polyline points="247,300 326,300" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="256" y="291" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="308" y="291" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<polyline points="135,355 135,427" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="145" y="382" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="145" y="417" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..1</text>
+<polyline points="735,355 735,391 526,391 526,427" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="745" y="377" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="535" y="419" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..1</text>
+<polyline points="562,471 622,471" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="568" y="461" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="602" y="461" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<polyline points="418,355 418,427" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="379" y="378" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="374" y="419" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..1</text>
+<text x="30" y="556" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK birincil, FK yabancı anahtardır. Şemadaki 18 tablodan kanıt yolunun çekirdeği gösterilir.</text>
+</g>
+</svg>

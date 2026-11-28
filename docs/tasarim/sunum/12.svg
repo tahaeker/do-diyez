@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-12 aciklama-12">
+  <title id="baslik-12">Aynı nota geçişini iki seste nasıl dinlerim?</title>
+  <desc id="aciklama-12">Kendi kaydındaki kesit 24,00–24,80 saniye, şarkıdaki eşlenen kesit 40,00–40,80 saniyedir. Her oynatma şeridi kendi kaynağının zamanını gösterir. Şarkı ikinci notaya kendi kesitinin başında, sen ise kendi kesitinin başlangıcından 220 milisaniye sonra, 24,22 saniyede geçersin.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="a12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p12" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="480" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">Aynı nota geçişini iki seste nasıl dinlerim?</text>
+<g id="12-sesim">
+<rect x="43" y="94" width="714" height="133" rx="13" class="tealWash"/>
+<circle cx="74" cy="124" r="17" class="tealFill"/>
+<path transform="translate(61 111) scale(1.05)" d="M9 5l11 7-11 7Z" class="whiteLine"/>
+<text x="104" y="132" class="label teal" text-anchor="start">Kendi sesim</text>
+<path d="M196 185L703 185" class="guide"/>
+<path d="M196 171h139v-22h368" class="tealLine"/>
+<path d="M196 172L196 190" class="tealLine"/>
+<path d="M335 150L335 193" class="tealLine"/>
+<path d="M703 152L703 190" class="tealLine"/>
+<circle cx="335" cy="149" r="5" class="tealFill"/>
+<text x="173" y="212" class="small" text-anchor="start">24,00 sn</text>
+<text x="335" y="212" class="bold teal" text-anchor="middle">24,22 sn</text>
+<text x="707" y="212" class="small" text-anchor="end">24,80 sn</text>
+<text x="360" y="135" class="small teal" text-anchor="start">İkinci nota burada başlıyor</text>
+</g>
+<g id="12-sarki">
+<rect x="43" y="247" width="714" height="133" rx="13" class="plumWash"/>
+<circle cx="74" cy="277" r="17" class="plumFill"/>
+<path transform="translate(61 264) scale(1.05)" d="M9 5l11 7-11 7Z" class="whiteLine"/>
+<text x="104" y="285" class="label plum" text-anchor="start">Şarkı</text>
+<path d="M196 338L703 338" class="guide"/>
+<path d="M196 324v-22h507" class="plumDash"/>
+<path d="M196 302L196 346" class="plumLine"/>
+<path d="M703 306L703 344" class="plumLine"/>
+<circle cx="196" cy="302" r="5" class="plumFill"/>
+<text x="170" y="364" class="bold plum" text-anchor="start">40,00 sn</text>
+<text x="707" y="364" class="small" text-anchor="end">40,80 sn</text>
+<text x="220" y="288" class="small plum" text-anchor="start">İkinci nota burada başlıyor</text>
+</g>
+<rect x="43" y="400" width="714" height="50" rx="11" class="dark"/>
+<text x="400" y="431" class="strong inverse" text-anchor="middle">Kendi sesin ikinci notaya 220 ms sonra geçiyor.</text>
+</svg>

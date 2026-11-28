@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-08 aciklama-08">
+  <title id="baslik-08">Şarkıda vokal seçilemezse ne görürüm?</title>
+  <desc id="aciklama-08">Üst iz şarkının vokal melodisini gösterir. Vokalin ayırt edildiği soldaki kesitte kendi sesinin nota geçişi 220 ms sonra gelir. Bulgunun iki kesiti dinlenebilir. Vokalin ayırt edilemediği sağdaki bölüm taralıdır ve hedef çizgisi kesilir. Alttaki kendi ses kesitin dinlenebilir.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="a08" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="p08" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">Şarkıda vokal seçilemezse ne görürüm?</text>
+<g id="08-iki-iz">
+<rect x="44" y="93" width="712" height="236" rx="13" class="surface"/>
+<path d="M229 106L229 315" class="guide"/>
+<path d="M44 216L755 216" class="guide"/>
+<rect x="555" y="102" width="190" height="105" rx="6" class="goldWash"/>
+<rect x="555" y="102" width="190" height="105" rx="6" fill="url(#p08)" />
+<rect x="567" y="112" width="166" height="61" rx="7" class="sheet"/>
+<text x="60" y="138" class="strong plum" text-anchor="start">Şarkının vokali</text>
+<path d="M62 166L107 166" class="plumDash"/>
+<text x="119" y="173" class="small" text-anchor="start">Hedef</text>
+<text x="257" y="133" class="bold teal" text-anchor="start">Vokal seçilebiliyor</text>
+<text x="650" y="137" class="bold gold" text-anchor="middle"><tspan x="650" dy="0">Vokal ayırt</tspan><tspan x="650" dy="22">edilemiyor</tspan></text>
+<path d="M253 190h102v-25h175" class="plumDash"/>
+<text x="60" y="253" class="strong teal" text-anchor="start">Kendi sesim</text>
+<path d="M62 281L107 281" class="tealLine"/>
+<text x="119" y="288" class="small" text-anchor="start">Söyleyişim</text>
+<path d="M253 292h165v-25h105q9 0 18 6t17 7h29q16 0 26-7t24-6h91" class="tealLine"/>
+<path d="M355 172L355 228" class="guide"/>
+<path d="M418 259L418 228" class="guide"/>
+<path d="M355 234h63m-63-6v12m63-12v12" class="line"/>
+<rect x="437" y="221" width="101" height="28" rx="7" class="tealWash"/>
+<text x="488" y="241" class="bold teal" text-anchor="middle">+220 ms</text>
+<path d="M250 309L664 309" class="guide" marker-end="url(#a08)"/>
+<text x="733" y="315" class="small muted" text-anchor="end">Zaman</text>
+</g>
+<g id="08-dinleme-secenekleri">
+<path transform="translate(47 349) scale(1.1)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="tealLine"/>
+<text x="84" y="372" class="body" text-anchor="start">Kayıt sonrası geçişi iki kaynaktan ayrı ayrı dinle.</text>
+<path transform="translate(47 393) scale(1.1)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="goldLine"/>
+<text x="84" y="416" class="body" text-anchor="start">Taralı aralıkta kendi sesinden seçtiğin bölümü dinle.</text>
+</g>
+</svg>

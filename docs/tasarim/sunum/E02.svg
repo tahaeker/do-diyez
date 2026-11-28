@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-E02 aciklama-E02">
+  <title id="baslik-E02">Açıklama yazılırken hangi bilgi paylaşılır?</title>
+  <desc id="aciklama-E02">İsteğe bağlı dış açıklama için gönderim zarfında örnek olarak önceden tanımlı kimliksiz nota geçişi hedef kodu, +220 sayısal ölçüsü ve sabit ms birim adı vardır. Ses dosyaları ve kimin söylediği uygulamanın içinde kalır. Dış hizmet yanıt vermezse uygulama aynı ölçüyü kendi verisinden açıklar ve kullanıcı kaydındaki ilgili bölümü dinleyebilir.</desc>
+  <defs>
+    <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
+    .heading{font-size:34px;font-weight:750;letter-spacing:-.55px}
+    .label{font-size:22px;font-weight:700}.strong{font-size:21px;font-weight:700}
+    .body{font-size:20px}.small{font-size:18px}.bold{font-size:18px;font-weight:700}
+    .count{font-size:36px;font-weight:750;letter-spacing:-.6px}
+    .value{font-size:27px;font-weight:750;letter-spacing:-.25px}
+    .teal{fill:#17574e}.plum{fill:#82344e}.muted{fill:#4d625d}.gold{fill:#79501e}.inverse{fill:#fffefa}
+    .base{fill:#f7f4eb}.sheet{fill:#fffdf6}.surface{fill:#fffdf6;stroke:#91a59c;stroke-width:1.5}
+    .tealWash{fill:#dcece5}.plumWash{fill:#f2e2e7}.goldWash{fill:#f1e6cc}.shadow{fill:#e7e5da}
+    .dark{fill:#193c36}.tealFill{fill:#17574e}.plumFill{fill:#82344e}.goldFill{fill:#9a692b}.solid{fill:#233e38}
+    .line,.fine,.guide,.dash,.plumDash,.tealLine,.plumLine,.whiteLine,.goldLine,.wave,.waveAlt,.waveWhite{fill:none;stroke:#29443d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .guide{stroke:#87988f;stroke-width:1.5}.fine{stroke-width:1.5}.dash{stroke-dasharray:7 7}
+    .plumDash{stroke:#82344e;stroke-width:2.6;stroke-dasharray:8 7}
+    .tealLine{stroke:#17574e;stroke-width:3}.plumLine{stroke:#82344e;stroke-width:3}
+    .whiteLine{stroke:#fffdf6}.goldLine{stroke:#9a692b;stroke-width:2.5}
+    .wave{stroke:#17574e;stroke-width:2.4}.waveAlt{stroke:#82344e;stroke-width:2.4}.waveWhite{stroke:#fffefa;stroke-width:2.35}
+    .plot{stroke:#45685b;fill:none;stroke-width:1.5}.outline{stroke:#29443d;stroke-width:2;fill:none}
+    .tealOutline{stroke:#17574e;stroke-width:2;fill:none}.plumOutline{stroke:#82344e;stroke-width:2;fill:none}
+    </style>
+    <marker id="aE02" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#29443d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <pattern id="pE02" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
+  </defs>
+<rect x="0" y="0" width="800" height="480" rx="21" class="base"/>
+<text x="42" y="59" class="heading" text-anchor="start">Açıklama yazılırken hangi bilgi paylaşılır?</text>
+<g id="E02-iceride-kalan">
+<rect x="43" y="109" width="318" height="190" rx="15" class="dark"/>
+<path transform="translate(60 121) scale(1.16)" d="M6 11V8a6 6 0 0 1 12 0v3M4 11h16v10H4zm8 4v2.5" class="whiteLine"/>
+<text x="97" y="144" class="label inverse" text-anchor="start">Uygulamada kalır</text>
+<path class="waveWhite" d="M63 190.8v4.4 M66 189.5v7 M68.9 185.5v15 M71.9 187.1v11.8 M74.9 181.2v23.6 M77.8 179.4v27.2 M80.8 185.2v15.6 M83.7 188.4v9.2 M86.7 184.4v17.2 M89.7 181.8v22.4 M92.6 188v10 M95.6 190.4v5.2 M98.6 186.3v13.4 M101.5 179.2v27.6 M104.5 177.5v31 M107.4 184.5v17 M110.4 182.1v21.8 M113.4 178.3v29.4 M116.3 185.2v15.6 M119.3 187.1v11.8 M122.3 185v16 M125.2 181.3v23.4 M128.2 183.7v18.6 M131.1 190.8v4.4 M134.1 186.6v12.8 M137.1 182.3v21.4 M140 189.2v7.6 M143 191.1v3.8"/>
+<text x="162" y="186" class="small inverse" text-anchor="start"><tspan x="162" dy="0">Kendi sesin</tspan><tspan x="162" dy="23">ve şarkı dosyası</tspan></text>
+<path d="M63 228L341 228" class="whiteLine"/>
+<path transform="translate(71 246) scale(1.05)" d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" class="whiteLine"/>
+<text x="113" y="266" class="body inverse" text-anchor="start">Kimin söylediği</text>
+</g>
+<g id="E02-dis-aciklamaya-giden">
+<path d="M391 97L391 310" class="plumDash"/>
+<path d="M419 114h314q24 0 24 24v141q0 20-20 20H439q-20 0-20-20Z" class="goldWash"/>
+<path d="M428 119l72 43m244-43-72 43" class="goldLine"/>
+<text x="588" y="139" class="small gold" text-anchor="middle">İsteğe bağlı</text>
+<rect x="442" y="151" width="291" height="128" rx="9" class="sheet"/>
+<path transform="translate(452 163) scale(1)" d="M2 5h20v14H2zm0 0 10 8 10-8" class="goldLine"/>
+<text x="484" y="183" class="strong" text-anchor="start">Dış hizmete giden zarf</text>
+<path d="M453 194L722 194" class="guide"/>
+<text x="454" y="222" class="bold gold" text-anchor="start">Hedef kodu</text>
+<text x="566" y="222" class="body" text-anchor="start">Nota geçişi</text>
+<text x="454" y="253" class="body" text-anchor="start">Ölçü  +220</text>
+<text x="592" y="253" class="body" text-anchor="start">Birim  ms</text>
+</g>
+<g id="E02-kesinti-yolu">
+<rect x="43" y="330" width="714" height="107" rx="14" class="tealWash"/>
+<circle cx="82" cy="367" r="21" class="tealFill"/>
+<path transform="translate(70 355) scale(1)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="whiteLine"/>
+<text x="116" y="366" class="label teal" text-anchor="start">Dış hizmet yanıt vermezse</text>
+<text x="116" y="399" class="body" text-anchor="start">“İkinci notaya 220 ms sonra geçtin.” O anı kendi sesinden dinle.</text>
+</g>
+</svg>

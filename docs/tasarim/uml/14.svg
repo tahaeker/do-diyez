@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="746" viewBox="0 0 880 746" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-14 · Etkileşime genel bakış · Akış ne zaman hangi etkileşime geçer?</title>
+<desc id="aciklama">Kayıt tamamlandığında kaydetme etkileşimi çalışır. Sahip isterse yeni analiz ister ve durumu okur. Erişilebilir bulgu iki saatli dinlemeye açılabilir. Bulgu yoksa seçili geçerli aralık dinlenebilir. Son adımda iki denemenin kesitleri sırayla karşılaştırılabilir. Eğilim için en az üç ayrı denemenin karşılaştırılabilir kesiti ve aynı hedef gerekir.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="880" height="746" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-14 · ETKİLEŞİME GENEL BAKIŞ</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Akış ne zaman hangi etkileşime geçer?</text>
+<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="24" y="96" width="832" height="632" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="24,96 241,96 241,113 228,125 24,125" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="33" y="117" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Kayıt ve inceleme akışı</text>
+<ellipse cx="248" cy="136" rx="8" ry="8" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="248,144 248,157" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="48" y="157" width="400" height="67" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="48,157 217,157 217,174 204,186 48,186" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="57" y="178" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Kaydı tamamla</text>
+<text x="60" y="206" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Sahip</text>
+<text x="436" y="206" font-size="16" font-weight="400" text-anchor="end" fill="#192c42">Tarayıcı</text>
+<polyline points="123,205 123,219" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="348,205 348,219" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="123,215 348,215" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="235.5" y="207" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Başlat ve bitir</text>
+<polyline points="248,224 248,242" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="48" y="242" width="400" height="44" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="48,242 108,242 108,259 95,271 48,271" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="57" y="263" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">ref</text>
+<text x="257" y="272" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">UML-11 · Denemeyi sakla</text>
+<polyline points="248,286 248,315" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polygon points="248,315 267,328 248,341 229,328" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="248,341 248,359" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="264" y="353" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">[analiz istenir]</text>
+<rect x="48" y="359" width="400" height="67" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="48,359 292,359 292,376 279,388 48,388" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="57" y="380" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Analiz iste ve durumu oku</text>
+<text x="60" y="408" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Tarayıcı</text>
+<text x="436" y="408" font-size="16" font-weight="400" text-anchor="end" fill="#192c42">Uygulama</text>
+<polyline points="123,407 123,421" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="348,407 348,421" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="123,417 348,417" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="235.5" y="409" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">İste ve sorgula</text>
+<polyline points="248,426 248,445" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polygon points="248,445 267,458 248,471 229,458" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="248,471 248,499" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="265" y="486" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">[bulgu erişilebilir]</text>
+<rect x="48" y="499" width="400" height="45" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="48,499 108,499 108,516 95,528 48,528" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="57" y="520" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">ref</text>
+<text x="270" y="529" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">UML-12 · Bulguyu aç ve kesitleri dinle</text>
+<polyline points="267,328 675,328 675,486" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="496" y="316" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">[aralık doğrudan seçilir]</text>
+<polygon points="506,164 820,164 835,179 835,263 506,263" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="820,164 820,179 835,179" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="518" y="189" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">Eğilim özeti seçildiğinde en az üç</text>
+<text x="518" y="212" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">ayrı denemenin aynı hedefi ve</text>
+<text x="518" y="235" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">karşılaştırılabilir kesitleri gerekir.</text>
+<polyline points="267,458 588,458 588,486" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="308" y="445" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[bulgu yok, ölçüm yetersiz veya sonuç hazır değil]</text>
+<rect x="508" y="486" width="328" height="67" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="508,486 695,486 695,503 682,515 508,515" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="517" y="507" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Seçili aralığı dinle</text>
+<text x="520" y="535" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Sahip</text>
+<text x="824" y="535" font-size="16" font-weight="400" text-anchor="end" fill="#192c42">Tarayıcı</text>
+<polyline points="583,534 583,548" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="736,534 736,548" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="583,544 736,544" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="659.5" y="536" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Aralığı çal</text>
+<polyline points="248,544 248,557" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="673,553 673,570 267,570" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polygon points="248,557 267,570 248,583 229,570" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="248,583 248,597" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polygon points="248,597 267,610 248,623 229,610" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="267,610 508,610" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="376" y="599" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42">[iki deneme seçildi]</text>
+<rect x="508" y="582" width="328" height="67" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="508,582 695,582 695,599 682,611 508,611" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="517" y="603" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd İki kesiti sırayla çal</text>
+<text x="520" y="631" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Sahip</text>
+<text x="824" y="631" font-size="16" font-weight="400" text-anchor="end" fill="#192c42">Tarayıcı</text>
+<polyline points="583,630 583,644" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="736,630 736,644" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="583,640 736,640" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="659.5" y="632" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Önce A, sonra B</text>
+<polyline points="673,649 673,672 267,672" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="248,623 248,659" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="267" y="647" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">[inceleme biter]</text>
+<polygon points="248,659 267,672 248,685 229,672" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="248,685 248,696" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<ellipse cx="248" cy="708" rx="12" ry="12" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="248" cy="708" rx="7" ry="7" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
+</g>
+</svg>

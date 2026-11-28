@@ -1,0 +1,297 @@
+.music-example,
+.speech-example,
+.section > figure.panel + figure.panel {
+  margin-block: 1.25rem;
+}
+
+.music-heading {
+  display: grid;
+  gap: .75rem;
+}
+
+.tone-options {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  color: var(--ink, #202624);
+}
+
+.tone-options legend {
+  padding: 0;
+  margin-block-end: .4rem;
+  color: var(--muted, #56635e);
+  font-size: .9rem;
+}
+
+.tone-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.5rem;
+  margin-inline-end: .45rem;
+  padding: .25rem .65rem;
+  border: 1px solid var(--line, #abb9b3);
+  border-radius: .4rem;
+  cursor: pointer;
+}
+
+.tone-options label:has(:checked) {
+  background: var(--paper, #f5f3ed);
+  border-color: var(--teal, #126257);
+  font-weight: 650;
+}
+
+.tone-options input {
+  accent-color: var(--teal, #126257);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  max-width: 52rem;
+  height: auto;
+  margin: 1rem auto 0;
+  color: var(--ink, #202624);
+}
+
+.chart text {
+  fill: currentColor;
+  font-size: 19px;
+}
+
+.chart .axis-title {
+  font-weight: 650;
+}
+
+.chart-grid,
+.chart-axis,
+.voice-line,
+.reference-line,
+.transition-tick {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.chart-grid {
+  stroke: var(--line, #abb9b3);
+  stroke-width: 1;
+}
+
+.chart-axis {
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+
+.voice-line {
+  stroke: var(--teal, #126257);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.voice-point {
+  fill: var(--teal, #126257);
+}
+
+.reference-line {
+  stroke: var(--rust, #a34425);
+  stroke-width: 5;
+  stroke-dasharray: 13 9;
+}
+
+.reference-line.is-lower {
+  stroke-width: 9;
+}
+
+.transition-tick {
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+
+.chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  padding: 0;
+  margin: .6rem 0 1rem;
+  list-style: none;
+  font-size: .9rem;
+}
+
+.chart-key li {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.chart-key span {
+  display: inline-block;
+  width: 1.7rem;
+}
+
+.key-voice {
+  border-top: 3px solid var(--teal, #126257);
+}
+
+.key-reference {
+  border-top: 3px dashed var(--rust, #a34425);
+}
+
+.key-gap {
+  height: .8rem;
+  background: repeating-linear-gradient(135deg, transparent 0 3px, currentColor 3px 4px, transparent 4px 6px);
+}
+
+.chart-reading {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem 1.25rem;
+  padding: .75rem 1rem;
+  margin-block: .75rem;
+  background: var(--paper, #f5f3ed);
+  border-inline-start: 3px solid var(--teal, #126257);
+}
+
+.chart-reading p {
+  margin: 0;
+}
+
+.chart-reading strong {
+  display: block;
+}
+
+.chart-listening {
+  margin-block: 1rem;
+}
+
+.chart-listening p {
+  max-width: 65ch;
+  margin-bottom: .45rem;
+  font-size: .95rem;
+}
+
+.chart-listening audio {
+  width: min(100%, 23rem);
+}
+
+@media (min-width: 60rem) {
+  .music-example {
+    display: grid;
+    grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.65fr);
+    grid-template-areas: "heading plot" "reading plot" "listen legend" "caption caption";
+    gap: .75rem 2rem;
+    align-items: start;
+  }
+  .music-example .music-heading { grid-area: heading; }
+  .music-example .chart { grid-area: plot; margin: 0; width: 100%; }
+  .music-example .chart-reading { grid-area: reading; grid-template-columns: 1fr; margin: 0; }
+  .music-example .chart-listening { grid-area: listen; margin: 0; }
+  .music-example .chart-key { grid-area: legend; margin: 0; }
+  .music-example figcaption { grid-area: caption; }
+}
+
+.evidence-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.55rem;
+  padding: 0;
+  margin: 0 0 1rem;
+  list-style: none;
+}
+
+.evidence-flow li {
+  position: relative;
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid var(--line, #abb9b3);
+  border-top: 3px solid var(--teal, #126257);
+  border-radius: .35rem;
+  background: var(--paper, #f5f3ed);
+}
+
+.evidence-flow li:not(:last-child)::after {
+  position: absolute;
+  top: calc(50% - .8rem);
+  left: calc(100% + .23rem);
+  content: "→" / "";
+  color: var(--teal, #126257);
+  font-weight: 700;
+}
+
+.evidence-flow strong,
+.evidence-flow span {
+  display: block;
+}
+
+.evidence-flow span {
+  margin-block-start: .35rem;
+  font-size: .9rem;
+}
+
+.boundary-flow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.boundary-flow li:last-child {
+  border-color: var(--rust, #a34425);
+  border-style: dashed;
+}
+
+.branch-grid > * {
+  min-width: 0;
+}
+
+.branch-path {
+  font-weight: 650;
+  color: var(--teal, #126257);
+}
+
+.acceptance-pair {
+  margin-inline: 0;
+}
+
+.acceptance-pair dt {
+  margin-block-end: .5rem;
+  color: var(--teal, #126257);
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  font-weight: 700;
+}
+
+.acceptance-pair dd {
+  margin: 0;
+}
+
+@media (max-width: 42rem) {
+  .evidence-flow {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .evidence-flow li:not(:last-child)::after {
+    top: calc(100% - .16rem);
+    left: 1.25rem;
+    content: "↓" / "";
+  }
+}
+
+@media (max-width: 32rem) {
+  .chart-reading {
+    grid-template-columns: 1fr;
+  }
+
+  .chart text {
+    font-size: 23px;
+  }
+}
+
+@media print {
+  .tone-options {
+    display: none;
+  }
+
+  .music-example,
+  .speech-example {
+    break-inside: avoid;
+  }
+}

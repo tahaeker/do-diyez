@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="556" viewBox="0 0 880 556" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-10 · Profil · Özel ses ve kanıt kuralları modelde nasıl görünür?</title>
+<desc id="aciklama">VocalScope Veri Profili iki stereotiple UML Class üstmodel sınıfını genişletir. Üçgen her stereotipten üstmodel sınıfına bakar. Veri Modeli profili uygular ve sınıflarda stereotip etiketleriyle değerleri gösterir.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="880" height="556" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-10 · PROFİL</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Özel ses ve kanıt kuralları modelde nasıl görünür?</text>
+<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<polygon points="24,119 24,97 135,97 135,119 525,119 525,535 24,535" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="24,119 135,119" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="36" y="146" font-size="16" font-weight="400" text-anchor="start" fill="#4a5f76">«profile»</text>
+<text x="36" y="171" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">VocalScope Veri Profili</text>
+<polygon points="651,119 651,97 752,97 752,119 858,119 858,535 651,535" fill="#f4faf8" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="651,119 752,119" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="663" y="149" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Veri Modeli</text>
+<rect x="47" y="197" width="220" height="94" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="157.0" y="219" font-size="17" font-weight="400" text-anchor="middle" fill="#4a5f76">«stereotype»</text>
+<text x="157.0" y="244" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">ÖzelSes</text>
+<polyline points="47,255 267,255" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="58" y="280" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">erişimKapsamı : Metin</text>
+<rect x="47" y="344" width="220" height="94" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="157.0" y="366" font-size="17" font-weight="400" text-anchor="middle" fill="#4a5f76">«stereotype»</text>
+<text x="157.0" y="391" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">KanıtlıBulgu</text>
+<polyline points="47,402 267,402" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="58" y="427" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">kaynakZorunlu : Mantıksal</text>
+<rect x="369" y="274" width="133" height="58" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="435.5" y="296" font-size="17" font-weight="400" text-anchor="middle" fill="#4a5f76">«metaclass»</text>
+<text x="435.5" y="321" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">UML::Class</text>
+<polyline points="267,226 314,226 314,292 369,292" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round" marker-end="url(#dolu)"/>
+<polyline points="267,373 314,373 314,314 369,314" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round" marker-end="url(#dolu)"/>
+<polyline points="651,171 525,171" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="588" y="160" font-size="17" font-weight="400" text-anchor="middle" fill="#192c42">«apply»</text>
+<rect x="658" y="197" width="195" height="94" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="755.5" y="219" font-size="17" font-weight="400" text-anchor="middle" fill="#4a5f76">«ÖzelSes»</text>
+<text x="755.5" y="244" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Özel Ses</text>
+<polyline points="658,255 853,255" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="669" y="280" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">erişimKapsamı = sahip</text>
+<rect x="658" y="344" width="195" height="94" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="755.5" y="366" font-size="17" font-weight="400" text-anchor="middle" fill="#4a5f76">«KanıtlıBulgu»</text>
+<text x="755.5" y="391" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Bulgu</text>
+<polyline points="658,402 853,402" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="669" y="427" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">kaynakZorunlu = doğru</text>
+<polyline points="157,439 157,458" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polygon points="47,458 487,458 502,473 502,511 47,511" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="487,458 487,473 502,473" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="59" y="483" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">{ Yayın için ölçüm, sürüm, aralık ve sahip gerekir. }</text>
+</g>
+</svg>
