@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1040" viewBox="0 0 940 1040" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">A11 · İzleme · Gözlemlenebilirlik: ölçüm, günlük ve uyarı</title>
-<desc id="aciklama">API ve işçi structlog ile JSON günlük yazar ve OpenTelemetry ölçümlerini /metrics ucunda verir. Alloy konteyner günlüklerini Loki'ye taşır, Prometheus ölçümleri 15 saniyede bir kazır, Grafana panoları ve uyarı kurallarını çalıştırır. VPS dışındaki Uptime Kuma alan adını ve sertifikayı bağımsız denetler; günlüklerde ses, serbest metin ve açık kimlik bulunmaz.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1040" viewBox="0 0 940 1040" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">A11 · Observability · Observability: metrics, logs and alerts</title>
+<desc id="aciklama">The API and worker write JSON logs with structlog and expose OpenTelemetry metrics at /metrics. Alloy ships container logs to Loki, Prometheus scrapes metrics every 15 seconds, and Grafana runs the dashboards and alert rules. Uptime Kuma, outside the VPS, independently checks the domain and certificate; logs contain no audio, free text or plain identifiers.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,10 +14,10 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="940" height="1040" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A11 · İZLEME</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Gözlemlenebilirlik: ölçüm, günlük ve uyarı</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A11 · OBSERVABILITY</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Observability: metrics, logs and alerts</text>
 <polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<text x="20" y="112" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Kaynaklar</text>
+<text x="20" y="112" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Sources</text>
 <rect x="20" y="126" width="220" height="80" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="130" y="147.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">api</text>
 <text x="130" y="171.76" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[FastAPI]</text>
@@ -29,14 +29,14 @@
 <rect x="20" y="302" width="220" height="80" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="130" y="323.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">caddy</text>
 <text x="130" y="347.76" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Caddy 2.11]</text>
-<text x="130" y="371.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">erişim günlüğü, :2019</text>
+<text x="130" y="371.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">access log, :2019</text>
 <rect x="20" y="390" width="220" height="80" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="130" y="411.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">garage</text>
 <text x="130" y="435.76" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Garage 2.x]</text>
 <text x="130" y="459.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">/metrics :3903</text>
 <rect x="20" y="478" width="220" height="80" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="130" y="499.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">exporter'lar</text>
-<text x="130" y="523.76" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[ops profili]</text>
+<text x="130" y="499.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">exporters</text>
+<text x="130" y="523.76" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[ops profile]</text>
 <text x="130" y="547.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">node, postgres</text>
 <polyline points="240,166 262,166 262,518 240,518" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
 <polyline points="240,254 262,254" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
@@ -45,78 +45,80 @@
 <rect x="330" y="126" width="220" height="104" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="440" y="150.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Alloy</text>
 <text x="440" y="174.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[grafana/alloy]</text>
-<text x="440" y="198.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Docker günlüklerini okur,</text>
-<text x="440" y="218.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">etiketler, maskeler</text>
+<text x="440" y="198.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Reads Docker logs, labels,</text>
+<text x="440" y="218.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">masks</text>
 <path d="M 330 282 A 110 12 0 0 1 550 282 L 550 368 A 110 12 0 0 1 330 368 Z" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <path d="M 330 282 A 110 12 0 0 0 550 282" fill="none" stroke="#344e6e" stroke-width="1.7"/>
 <text x="440" y="319.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Loki 3.x</text>
-<text x="440" y="343.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[loki_data, 14 g]</text>
-<text x="440" y="367.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">günlük deposu</text>
+<text x="440" y="343.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[loki_data, 14 d]</text>
+<text x="440" y="367.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">log store</text>
 <path d="M 330 432 A 110 12 0 0 1 550 432 L 550 528 A 110 12 0 0 1 330 528 Z" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <path d="M 330 432 A 110 12 0 0 0 550 432" fill="none" stroke="#344e6e" stroke-width="1.7"/>
 <text x="440" y="474.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Prometheus 3</text>
-<text x="440" y="498.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[prom_data, 15 g]</text>
-<text x="440" y="522.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">15 s kazıma; kayıt kuralları</text>
+<text x="440" y="498.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[prom_data, 15 d]</text>
+<text x="440" y="522.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">15 s scrape; recording rules</text>
 <polyline points="262,160 330,160" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <text x="296" y="152" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">stdout</text>
 <polyline points="440,230 440,270" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <text x="448" y="255" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">push</text>
 <polyline points="330,480 262,480" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="296" y="472" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kazır</text>
+<text x="296" y="472" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">scrapes</text>
 <rect x="640" y="126" width="280" height="170" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="780" y="163.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Grafana</text>
-<text x="780" y="187.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[ops.&lt;alan-adı&gt;, giriş zorunlu]</text>
-<text x="652" y="211.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• pano: servis (hız, hata, süre)</text>
-<text x="652" y="231.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• pano: kuyruk ve işçi</text>
-<text x="652" y="251.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• pano: ana makine ve yedek</text>
-<text x="652" y="271.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• uyarı kuralları (aşağıda)</text>
+<text x="780" y="153.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Grafana</text>
+<text x="780" y="177.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[ops.&lt;domain&gt;, login required]</text>
+<text x="652" y="201.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• dashboard: service (rate, errors,</text>
+<text x="652" y="221.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   duration)</text>
+<text x="652" y="241.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• dashboard: queue and worker</text>
+<text x="652" y="261.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• dashboard: host and backup</text>
+<text x="652" y="281.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• alert rules (below)</text>
 <polyline points="640,220 605,220 605,325 550,325" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <text x="577" y="317" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">LogQL</text>
 <polyline points="640,270 620,270 620,480 550,480" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <text x="585" y="472" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">PromQL</text>
 <rect x="700" y="340" width="220" height="96" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="810" y="370.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Ekip bildirimi</text>
-<text x="810" y="394.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[web kancası]</text>
-<text x="810" y="418.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">sohbet kanalı; e-posta yok</text>
+<text x="810" y="370.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Team notification</text>
+<text x="810" y="394.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[webhook]</text>
+<text x="810" y="418.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">chat channel; no e-mail</text>
 <polyline points="840,296 840,340" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="848" y="322" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">uyarı</text>
+<text x="848" y="322" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">alert</text>
 <rect x="705" y="475" width="220" height="96" rx="8" fill="#cfdae7" stroke="none" stroke-width="1.7"/>
 <rect x="700" y="470" width="220" height="96" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="2"/>
 <text x="810" y="500.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Uptime Kuma 2</text>
-<text x="810" y="524.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[VPS dışında]</text>
-<text x="810" y="548.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">HTTPS + sertifika, 60 s</text>
+<text x="810" y="524.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[outside the VPS]</text>
+<text x="810" y="548.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">HTTPS + certificate, 60 s</text>
 <polyline points="810,470 810,436" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="20,584 920,584" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="20" y="600" width="440" height="196" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="240" y="624.92" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Temel ölçümler</text>
-<text x="32" y="648.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• http_request_duration_seconds (p95, yol şablonuyla)</text>
-<text x="32" y="668.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• analysis_queue_depth, en eski bekleyen iş yaşı</text>
+<text x="240" y="624.92" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Key metrics</text>
+<text x="32" y="648.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• http_request_duration_seconds (p95, by route template)</text>
+<text x="32" y="668.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• analysis_queue_depth, age of oldest pending job</text>
 <text x="32" y="688.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• lease_takeovers_total, publish_discards_total</text>
 <text x="32" y="708.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• explanation_fallback_total (LocalTemplate)</text>
 <text x="32" y="728.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• backup_last_success_timestamp_seconds</text>
 <text x="32" y="748.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• node_filesystem_avail_bytes</text>
 <rect x="480" y="600" width="440" height="196" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="700" y="624.92" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Uyarı kuralları</text>
-<text x="492" y="648.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• kuyruk derinliği &gt; 20, 10 dk</text>
-<text x="492" y="668.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• 5xx oranı &gt; %2, 5 dk</text>
-<text x="492" y="688.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• disk doluluğu &gt; %80</text>
-<text x="492" y="708.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• son başarılı yedek &gt; 26 saat</text>
-<text x="492" y="728.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• sertifika bitimine &lt; 14 gün (Uptime Kuma)</text>
-<text x="492" y="748.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• kira devralma artışı, 15 dk</text>
-<polygon points="20,818 445,818 460,833 460,942 20,942" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="700" y="624.92" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Alert rules</text>
+<text x="492" y="648.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• queue depth &gt; 20, 10 min</text>
+<text x="492" y="668.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• 5xx rate &gt; 2%, 5 min</text>
+<text x="492" y="688.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• disk usage &gt; 80%</text>
+<text x="492" y="708.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• last successful backup &gt; 26 hours</text>
+<text x="492" y="728.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• certificate expiry &lt; 14 days (Uptime Kuma)</text>
+<text x="492" y="748.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• lease takeover increase, 15 min</text>
+<polygon points="20,818 445,818 460,833 460,962 20,962" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="445,818 445,833 460,833" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="32" y="842" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Gizlilik</text>
-<text x="32" y="862" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Günlükte ses, serbest metin, e-posta ve açık kimlik yok;</text>
-<text x="32" y="882" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">kimlikler kısaltılmış özetle maskelenir. İz deposu yok;</text>
-<text x="32" y="902" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">trace_id ve request_id günlükte ilişkilendirir. Tarayıcı</text>
-<text x="32" y="922" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">gecikmesi üretimde toplanmaz, KAB-03 düzeneğinde ölçülür.</text>
+<text x="32" y="842" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Privacy</text>
+<text x="32" y="862" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Logs contain no audio, free text, e-mail or plain identifiers;</text>
+<text x="32" y="882" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">identifiers are masked with a shortened digest. There is no</text>
+<text x="32" y="902" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">trace store; trace_id and request_id correlate entries in the</text>
+<text x="32" y="922" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">log. Browser latency is not collected in production; it is</text>
+<text x="32" y="942" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">measured in the KAB-03 rig.</text>
 <rect x="480" y="818" width="440" height="196" rx="8" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="700" y="842.92" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Runbook'lar (docs/runbooks)</text>
-<text x="492" y="866.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• kuyruk birikti</text>
-<text x="492" y="886.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• yedek eski veya başarısız</text>
-<text x="492" y="906.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• disk doluyor</text>
-<text x="492" y="926.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• sertifika yenilenmedi</text>
-<text x="492" y="946.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Anthropic kesintisi</text>
-<text x="492" y="966.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• geri yükleme</text>
+<text x="700" y="842.92" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Runbooks (docs/runbooks)</text>
+<text x="492" y="866.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• queue backlog</text>
+<text x="492" y="886.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• backup stale or failed</text>
+<text x="492" y="906.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• disk filling up</text>
+<text x="492" y="926.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• certificate not renewed</text>
+<text x="492" y="946.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Anthropic outage</text>
+<text x="492" y="966.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• restore</text>
 </g>
 </svg>

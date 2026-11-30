@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1180" viewBox="0 0 900 1180" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-12b · Sıra · Dış açıklama ve yerel yedek</title>
-<desc id="aciklama">ExplanationService dış hizmet açık ve ölçüm yeterliyse izin listesinden yalnız hedef kodu, ölçü adı, değer ve birimle yeni bir yük kurar ve Anthropic Messages API'yi yapılandırılmış çıktı ve 4 s süre sınırıyla çağırır. Yanıt tür, işaret, birim ve değerle doğrulanırsa kullanılır, aksi hâlde LocalTemplate yerel olgusal cümleyi verir. Hizmet kapalıysa dış istek sayısı sıfırdır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1180" viewBox="0 0 900 1180" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-12b · Sequence · External explanation and local fallback</title>
+<desc id="aciklama">If the external service is enabled and the measurement is sufficient, ExplanationService builds a new payload from the allow-list with only the goal code, measure name, value and unit, and calls the Anthropic Messages API with structured output and a 4 s time limit. If the response is verified by type, sign, unit and value, it is used; otherwise LocalTemplate supplies the local factual sentence. If the service is disabled, the number of external requests is zero.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,91 +14,91 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="900" height="1180" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-12b · SIRA</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Dış açıklama ve yerel yedek</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-12b · SEQUENCE</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">External explanation and local fallback</text>
 <polyline points="25,77 875,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="18" y="92" width="864" height="1072" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="18,92 182,92 182,109 169,121 18,121" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="27" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Açıklamayı kur</text>
+<text x="27" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Build the explanation</text>
 <rect x="59.5" y="128" width="181" height="48" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="150" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">API</text>
 <text x="150" y="167" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">: ExplanationService</text>
 <polyline points="150,176 150,1150" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
 <rect x="267.5" y="128" width="105" height="48" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="320" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">izin listesi</text>
+<text x="320" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">allow-list</text>
 <text x="320" y="167" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">: AllowList</text>
 <polyline points="320,176 320,1150" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
 <rect x="405" y="128" width="170" height="48" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="490" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">bağdaştırıcı</text>
+<text x="490" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">adapter</text>
 <text x="490" y="167" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">: AnthropicAdapter</text>
 <polyline points="490,176 490,1150" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
 <rect x="584.5" y="128" width="131" height="48" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="650" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">dış hizmet</text>
+<text x="650" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">external service</text>
 <text x="650" y="167" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Anthropic API</text>
 <polyline points="650,176 650,1150" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
 <rect x="727" y="128" width="146" height="48" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="800" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">bağdaştırıcı</text>
+<text x="800" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">adapter</text>
 <text x="800" y="167" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">: LocalTemplate</text>
 <polyline points="800,176 800,1150" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
 <ellipse cx="30" cy="220" rx="5" ry="5" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="35,220 150,220" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
 <text x="34" y="195" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">explain(M1,</text>
-<text x="34" y="212" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">aralık)</text>
+<text x="34" y="212" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">interval)</text>
 <rect x="145" y="220" width="10" height="775" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.3"/>
 <polyline points="155,289 800,289" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
-<text x="165" y="281" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">render(M1, aralık)</text>
+<text x="165" y="281" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">render(M1, interval)</text>
 <polyline points="800,320 155,320" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="169" y="312" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">yerel cümle · explanation.state = local · dış istek 0</text>
+<text x="169" y="312" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">local sentence · explanation.state = local · 0 external requests</text>
 <polyline points="155,385 800,385" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
-<text x="165" y="377" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">renderGap(neden)</text>
+<text x="165" y="377" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">renderGap(reason)</text>
 <polyline points="800,416 155,416" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="169" y="408" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">yalnız neden etiketi · state = insufficient</text>
+<text x="169" y="408" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">reason label only · state = insufficient</text>
 <polyline points="155,481 320,481" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
 <text x="165" y="473" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">build(note_transition, M1)</text>
 <polyline points="320,529 155,529" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
 <text x="169" y="504" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{"goalCode": "note_transition",</text>
 <text x="169" y="521" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">"transitionDelay": {"value": 220, "unit": "ms"}}</text>
 <polyline points="155,560 490,560" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
-<text x="165" y="552" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">explain(yük)</text>
+<text x="165" y="552" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">explain(payload)</text>
 <polyline points="490,625 650,625" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
 <text x="500" y="583" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">POST /v1/messages</text>
 <text x="500" y="600" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">output_config.format = json_schema</text>
-<text x="500" y="617" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">zaman sınırı 4 s</text>
+<text x="500" y="617" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">time limit 4 s</text>
 <polyline points="650,656 490,656" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="504" y="648" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">yapılandırılmış ifade (JSON)</text>
+<text x="504" y="648" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">structured statement (JSON)</text>
 <polyline points="490,687 155,687" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="169" y="679" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">ifade · zaman aşımı · hata</text>
+<text x="169" y="679" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">statement · timeout · error</text>
 <polyline points="155,707 181,707 181,723 155,723" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
-<text x="189" y="711.5" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">doğrula: ölçü türü, işaret, birim,</text>
-<text x="189" y="728.5" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">değer = M1 · yön tutarlı</text>
+<text x="189" y="711.5" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">verify: measure type, sign, unit,</text>
+<text x="189" y="728.5" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">value = M1 · direction consistent</text>
 <polyline points="155,793 181,793 181,809 155,809" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
-<text x="189" y="797.5" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">state = verified_external · aralık metni ve</text>
-<text x="189" y="814.5" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kesit bağlantısını ürün ekler</text>
+<text x="189" y="797.5" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">state = verified_external · the product adds</text>
+<text x="189" y="814.5" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">the interval text and clip link</text>
 <polyline points="155,886 800,886" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
-<text x="165" y="878" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">render(M1, aralık)</text>
+<text x="165" y="878" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">render(M1, interval)</text>
 <polyline points="800,917 155,917" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="169" y="909" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">yerel olgusal cümle · state = local</text>
+<text x="169" y="909" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">local factual sentence · state = local</text>
 <rect x="60" y="747" width="790" height="180" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="60,747 112,747 112,764 99,776 60,776" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="69" y="768" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">alt</text>
-<text x="122" y="768" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[yanıt geldi ∧ doğrulandı]</text>
+<text x="122" y="768" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[response received ∧ verified]</text>
 <polyline points="60,833 850,833" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
-<text x="72" y="853" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[doğrulama başarısız ∨ &gt; 4 s ∨ 5xx ∨ kesinti]</text>
+<text x="72" y="853" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[verification failed ∨ &gt; 4 s ∨ 5xx ∨ outage]</text>
 <rect x="40" y="232" width="830" height="705" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="40,232 92,232 92,249 79,261 40,261" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="49" y="253" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">alt</text>
-<text x="102" y="253" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[dış hizmet kapalı ∨ devre kesici açık]</text>
+<text x="102" y="253" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[external service off ∨ circuit breaker open]</text>
 <polyline points="40,332 870,332" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
-<text x="52" y="352" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[ölçüm yetersiz ∨ dayanak yok]</text>
+<text x="52" y="352" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[measurement insufficient ∨ no basis]</text>
 <polyline points="40,428 870,428" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
-<text x="52" y="448" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[dış hizmet açık ∧ ölçüm geçerli]</text>
+<text x="52" y="448" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[external service on ∧ measurement valid]</text>
 <polyline points="145,987 30,987" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
 <text x="34" y="962" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Explanation</text>
 <text x="34" y="979" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{state, text}</text>
-<polygon points="40,1027 566,1027 581,1042 581,1100 40,1100" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="566,1027 566,1042 581,1042" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="52" y="1050" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">AllowList yüküne girmez: ses, referans içeriği, döküm, serbest metin, dosya adı,</text>
-<text x="52" y="1069" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">zaman aralığı, kişi veya kayıt kimliği, bağlantı. Hizmet kapalıysa dış istek sayısı 0</text>
-<text x="52" y="1088" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">(KAB-19). Dış çağrı kayıt, oynatma ve hazır ölçüm yollarını beklemez (KAB-20).</text>
+<polygon points="40,1027 712,1027 727,1042 727,1100 40,1100" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="712,1027 712,1042 727,1042" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="52" y="1050" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">AllowList excludes from the payload: audio, reference content, transcript, free text, file name,</text>
+<text x="52" y="1069" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">time interval, person or recording ID, link. If the service is off, external requests = 0</text>
+<text x="52" y="1088" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">(KAB-19). The external call never blocks the recording, playback or ready-measurement paths (KAB-20).</text>
 </g>
 </svg>

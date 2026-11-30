@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">E01 · Fiziksel varlık–ilişki · Kanıt zinciri</title>
-<desc id="aciklama">PostgreSQL şemasında bir bulgudan hesaba giden kanıt zinciri; tablo, sütun, tür ve anahtarlar veri-modeli.sql dosyasından üretilir. findings, measurements ve evidence_windows sahip, deneme ve analiz kimliğini birlikte taşıyan bileşik yabancı anahtarlarla bağlanır, analyses özgün sesin süresini attempt_audio üzerinden sabitler ve attempts ile attempt_audio ertelenmiş ters FK ile bire birdir. Turuncu yol KAB-24 sorgusunun bulgu, ölçüm, aralık, analiz, ses, deneme ve hesap birleşimidir; analiz başına en çok bir referans girdisi reference_versions sürümüne bağlanır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">E01 · Entity–relationship · Evidence chain</title>
+<desc id="aciklama">The evidence chain from a finding to an account in the PostgreSQL schema; tables, columns, types and keys are generated from veri-modeli.sql. findings, measurements and evidence_windows are linked by composite foreign keys that carry the owner, attempt and analysis IDs together, analyses pins the duration of the original audio through attempt_audio, and attempts and attempt_audio are one-to-one through a deferred reverse FK. The orange path is the KAB-24 query join of finding, measurement, window, analysis, audio, attempt and account; at most one reference input per analysis links to a reference_versions version.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -32,8 +32,8 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">E01 · FİZİKSEL VARLIK–İLİŞKİ</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kanıt zinciri</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">E01 · ENTITY–RELATIONSHIP</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Evidence chain</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="72" y="88" width="339" height="62" rx="0" fill="#ffffff" stroke="#e0662f" stroke-width="2.6"/>
 <rect x="72" y="88" width="339" height="26" rx="0" fill="#dde4ee" stroke="#e0662f" stroke-width="2.6"/>
@@ -319,21 +319,21 @@
 <polyline points="72,358 42,358 42,234 72,234" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_1_bas)" marker-end="url(#kaz_1_son)"/>
 <polyline points="551,602 551,636" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_0n_bas)" marker-end="url(#kaz_1_son)"/>
 <text x="563" y="632" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">reference_id → reference_sources (E03)</text>
-<text x="520" y="36" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">PK birincil · FKn aynı numaralı sütunlar tek bileşik FK · UK benzersiz · NN boş olamaz</text>
+<text x="520" y="36" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">PK primary · FKn columns with the same number form one composite FK · UK unique · NN not null</text>
 <line x1="524" y1="56" x2="560" y2="56" stroke="#e0662f" stroke-width="8" stroke-opacity="0.38" stroke-linecap="round"/>
-<text x="570" y="61" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">KAB-24 sorgu yolu: bulgu → ölçüm → aralık → analiz → ses → deneme → hesap</text>
+<text x="570" y="61" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">KAB-24 query path: finding → measurement → window → analysis → audio → attempt → account</text>
 <polygon points="16,440 422,440 437,455 437,665 16,665" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="422,440 422,455 437,455" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="28" y="463" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">CHECK kısıtları (veri-modeli.sql)</text>
+<text x="28" y="463" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">CHECK constraints (veri-modeli.sql)</text>
 <text x="28" y="482" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">analyses: 0 ≤ start_ms &lt; end_ms ≤ attempt_duration_ms</text>
 <text x="28" y="501" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">evidence_windows:</text>
 <text x="28" y="520" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   analysis_start_ms ≤ start_ms &lt; end_ms ≤ analysis_end_ms</text>
-<text x="28" y="539" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   dört reference_* alanı ya hep boş ya hep dolu</text>
+<text x="28" y="539" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   the four reference_* fields are all null or all set</text>
 <text x="28" y="558" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   0 ≤ reference_start_ms &lt; reference_end_ms</text>
 <text x="28" y="577" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   reference_end_ms ≤ reference_duration_ms</text>
 <text x="28" y="596" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">analysis_reference_inputs:</text>
 <text x="28" y="615" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   0 ≤ attempt_anchor_ms &lt; attempt_duration_ms</text>
 <text x="28" y="634" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   0 ≤ reference_anchor_ms &lt; reference_duration_ms</text>
-<text x="28" y="653" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">measurements: code ile unit eşleşir (transition_delay → ms)</text>
+<text x="28" y="653" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">measurements: code and unit match (transition_delay → ms)</text>
 </g>
 </svg>

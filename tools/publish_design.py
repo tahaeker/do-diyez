@@ -15,7 +15,7 @@ from publish_common import (browser_path, check_sequences, esc, finish_pdf, inli
 
 ROOT = Path(__file__).resolve().parents[1]
 SVG_NS = "{http://www.w3.org/2000/svg}"
-TITLE = "VocalScope · Sistem Tasarım Raporu"
+TITLE = "VocalScope · System Design Report"
 AUTHOR = "Sude Yıldırım ve Yasin Taha Eker"
 # A plate code is U01–U15 / E01–E02, optionally with a letter suffix (U04b, U04c, …).
 CODE = r"[UE]\d\d[b-z]?"
@@ -122,8 +122,8 @@ def parse_source(project):
             alt, path = image.groups()
             label = paragraphs[index + 1]
             ordinal += 1
-            if not label.startswith(f"Şekil {ordinal}. "):
-                raise ValueError(f"{code} için şekil dizisi bozuk: 'Şekil {ordinal}. ' bekleniyordu.")
+            if not label.startswith(f"Figure {ordinal}. "):
+                raise ValueError(f"{code} için şekil dizisi bozuk: 'Figure {ordinal}. ' bekleniyordu.")
             svg = ET.parse(project.base / path).getroot()
             accessible = svg.findtext(SVG_NS + "desc")
             if not accessible:
@@ -185,9 +185,9 @@ def write_atlas(plates, edition, site):
         directory.append(f'<li><a href="#{anchor}"><span>{code}</span> {esc(plate["kind"])}</a></li>')
         trace = "".join(f'<li><a href="dogrulama.html#{r[1]}">{r[1]} · {r[3]} · {r[4]}</a></li>'
                         for r in plate["rows"])
-        technical = atlas_figure(plate["figures"][0], "Teknik çizim")
+        technical = atlas_figure(plate["figures"][0], "Technical drawing")
         if len(plate["figures"]) == 2:
-            pair = f'<div class="pair">{atlas_figure(plate["figures"][1], "Okur görseli")}{technical}</div>'
+            pair = f'<div class="pair">{atlas_figure(plate["figures"][1], "Reader visual")}{technical}</div>'
         else:
             pair = f'<div class="pair single">{technical}</div>'
         panels.append(
@@ -254,10 +254,10 @@ def design_document(body, plates, project):
         blocks.append(f'<section class="plate-text"><h3>{plate["code"]} · {esc(plate["kind"])}</h3>'
                       f'<p><strong>{esc(plate["question"])}</strong></p>'
                       f'<p>{inline(plate["reading"])}</p><p>{inline(plate["alternative"])}</p>'
-                      f'<p class="evidence">Tablo 4 ile bağlantı · {evidence}</p></section>')
+                      f'<p class="evidence">Linked in Table 4 · {evidence}</p></section>')
         for index, fig in enumerate(plate["figures"]):
             src = base64.b64encode((project.base / fig["path"]).read_bytes()).decode("ascii")
-            name = "Teknik çizim" if index == 0 else "Okur görseli"
+            name = "Technical drawing" if index == 0 else "Reader visual"
             identifier = plate["code"].lower() + ("-okur" if index else "")
             page = "plate" if fig["ratio"] >= LANDSCAPE_RATIO else "plate plate-tall"
             blocks.append(f'<section class="{page}" id="{identifier}"><p class="kind">{plate["code"]} · {esc(plate["kind"])} · {name}</p>'
@@ -270,8 +270,8 @@ def plate_markers(plates):
     markers = []
     for plate in plates:
         head = f'{plate["code"]} · {plate["kind"]}'
-        children = [("Okur görseli", head + " · Okur görseli")] if len(plate["figures"]) == 2 else []
-        markers.append((head, head + " · Teknik çizim", children))
+        children = [("Reader visual", head + " · Reader visual")] if len(plate["figures"]) == 2 else []
+        markers.append((head, head + " · Technical drawing", children))
     return markers
 
 
@@ -288,7 +288,7 @@ def main():
     args = parser.parse_args()
     project = Project(args.root, args.source)
     body, plates = parse_source(project)
-    edition = re.search(r"^\*\*(Aşama 3 · .+?)\*\*", body, re.MULTILINE)
+    edition = re.search(r"^\*\*(Phase 3 · .+?)\*\*", body, re.MULTILINE)
     if not edition:
         raise ValueError("Kaynakta **Aşama 3 · …** sürüm satırı yok.")
     edition = edition.group(1)

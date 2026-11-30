@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-05 aciklama-05">
-  <title id="baslik-05">Geçmişimde kaç deneme var?</title>
-  <desc id="aciklama-05">Sol tarafta birinci okuyuşun tek ses şeridi iki inceleme notuna bağlanır. Geçmişte bir deneme vardır. Sağ tarafta aynı birinci okuyuşa yeni ve farklı bir ikinci okuyuş eklenmiştir. İki ayrı ses şeridi geçmişte iki deneme eder.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-05 aciklama-05">
+  <title id="baslik-05">How many attempts are in my history?</title>
+  <desc id="aciklama-05">On the left, the single audio strip of the first reading is linked to two review notes. History holds one attempt. On the right, a new, different second reading is added to the same first reading. Two separate audio strips make two attempts in history.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,35 +26,35 @@
     <pattern id="p05" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Geçmişimde kaç deneme var?</text>
+<text x="42" y="59" class="heading" text-anchor="start">How many attempts are in my history?</text>
 <g id="05-tek-okuyus-iki-not">
 <rect x="43" y="108" width="351" height="315" rx="16" class="shadow"/>
 <rect x="42" y="101" width="350" height="314" rx="15" class="surface"/>
-<text x="62" y="139" class="strong" text-anchor="start">Aynı okuyuşu yeniden incele</text>
+<text x="62" y="139" class="strong" text-anchor="start">Re-review the same reading</text>
 <rect x="62" y="158" width="308" height="59" rx="9" class="tealWash"/>
-<text x="76" y="194" class="bold teal" text-anchor="start">İlk okuyuş</text>
+<text x="76" y="194" class="bold teal" text-anchor="start">First reading</text>
 <path class="wave" d="M185 186.1v3.8 M191.1 183.4v9.2 M197.3 185v6 M203.4 180.8v14.4 M209.6 175.6v24.8 M215.7 181v14 M221.9 173v30 M228 170.9v34.2 M234.2 179.8v16.4 M240.3 182.1v11.8 M246.5 178.5v19 M252.6 172.2v31.6 M258.8 169v38 M264.9 175.6v24.8 M271.1 182.5v11 M277.2 180.6v14.8 M283.4 176.6v22.8 M289.5 172.4v31.2 M295.7 180.6v14.8 M301.8 185.5v5 M308 181.2v13.6 M314.1 177.4v21.2 M320.3 173.7v28.6 M326.4 180.4v15.2 M332.6 184.6v6.8 M338.7 183.4v9.2 M344.9 184.8v6.4 M351 185.7v4.6"/>
 <path d="M215 217v16H132v11m83-11h84v11" class="line"/>
 <rect x="62" y="247" width="141" height="45" rx="8" class="goldWash"/>
 <path transform="translate(72 257) scale(0.92)" d="M5 3h10l4 4v14H5zm10 0v5h4M8 12h8m-8 4h8" class="goldLine"/>
-<text x="101" y="275" class="small" text-anchor="start">İlk inceleme</text>
+<text x="101" y="275" class="small" text-anchor="start">First review</text>
 <rect x="219" y="247" width="151" height="45" rx="8" class="goldWash"/>
 <path transform="translate(230 257) scale(0.92)" d="M5 3h10l4 4v14H5zm10 0v5h4M8 12h8m-8 4h8" class="goldLine"/>
-<text x="259" y="275" class="small" text-anchor="start">Yeni inceleme</text>
+<text x="259" y="275" class="small" text-anchor="start">New review</text>
 <path d="M62 325L370 325" class="guide"/>
-<text x="62" y="380" class="count teal" text-anchor="start">1 deneme</text>
+<text x="62" y="380" class="count teal" text-anchor="start">1 attempt</text>
 </g>
 <g id="05-iki-okuyus">
 <rect x="411" y="108" width="347" height="315" rx="16" class="shadow"/>
 <rect x="410" y="101" width="348" height="314" rx="15" class="surface"/>
-<text x="430" y="139" class="strong" text-anchor="start">Aynı repliği yeniden oku</text>
+<text x="430" y="139" class="strong" text-anchor="start">Read the same line again</text>
 <rect x="430" y="158" width="309" height="59" rx="9" class="tealWash"/>
-<text x="444" y="194" class="bold teal" text-anchor="start">İlk okuyuş</text>
+<text x="444" y="194" class="bold teal" text-anchor="start">First reading</text>
 <path class="wave" d="M553 186.1v3.8 M559.1 183.4v9.2 M565.3 185v6 M571.4 180.8v14.4 M577.6 175.6v24.8 M583.7 181v14 M589.9 173v30 M596 170.9v34.2 M602.2 179.8v16.4 M608.3 182.1v11.8 M614.5 178.5v19 M620.6 172.2v31.6 M626.8 169v38 M632.9 175.6v24.8 M639.1 182.5v11 M645.2 180.6v14.8 M651.4 176.6v22.8 M657.5 172.4v31.2 M663.7 180.6v14.8 M669.8 185.5v5 M676 181.2v13.6 M682.1 177.4v21.2 M688.3 173.7v28.6 M694.4 180.4v15.2 M700.6 184.6v6.8 M706.7 183.4v9.2 M712.9 184.8v6.4 M719 185.7v4.6"/>
 <rect x="430" y="233" width="309" height="59" rx="9" class="plumWash"/>
-<text x="444" y="269" class="bold plum" text-anchor="start">Yeni okuyuş</text>
+<text x="444" y="269" class="bold plum" text-anchor="start">New reading</text>
 <path class="waveAlt" d="M553 260.3v5.4 M559.1 258.8v8.4 M565.3 254.1v17.8 M571.4 256v14 M577.6 248.9v28.2 M583.7 246.8v32.4 M589.9 253.7v18.6 M596 257.5v11 M602.2 252.7v20.6 M608.3 249.7v26.6 M614.5 257.1v11.8 M620.6 260v6 M626.8 255v16 M632.9 246.7v32.6 M639.1 244.6v36.8 M645.2 252.9v20.2 M651.4 250.1v25.8 M657.5 245.5v35 M663.7 253.7v18.6 M669.8 256v14 M676 253.5v19 M682.1 249.1v27.8 M688.3 252v22 M694.4 260.3v5.4 M700.6 255.4v15.2 M706.7 250.3v25.4 M712.9 258.4v9.2 M719 260.7v4.6"/>
 <path d="M430 325L739 325" class="guide"/>
-<text x="430" y="380" class="count teal" text-anchor="start">2 deneme</text>
+<text x="430" y="380" class="count teal" text-anchor="start">2 attempts</text>
 </g>
 </svg>

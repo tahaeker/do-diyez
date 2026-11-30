@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="760" viewBox="0 0 940 760" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">A13 · Sürüm akışı · Dal ve sürüm akışı (trunk tabanlı)</title>
-<desc id="aciklama">main korumalı tek gövdedir; kısa ömürlü özellik dalları PR, diğer üyenin onayı ve yeşil CI ile squash birleştirilir ve her birleşme staging'e gider. vMAJOR.MINOR.PATCH etiketi elle onaydan sonra üretime çıkar; acil düzeltme etiketten açılan dalda yapılır ve main'e geri taşınır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="760" viewBox="0 0 940 760" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">A13 · Release flow · Branch and release flow (trunk-based)</title>
+<desc id="aciklama">main is the single protected trunk; short-lived feature branches are squash-merged after a PR, the other member's approval and green CI, and every merge goes to staging. A vMAJOR.MINOR.PATCH tag goes to production after manual approval; a hotfix is made on a branch opened from the tag and carried back to main.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,8 +14,8 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="940" height="760" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A13 · SÜRÜM AKIŞI</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Dal ve sürüm akışı (trunk tabanlı)</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A13 · RELEASE FLOW</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Branch and release flow (trunk-based)</text>
 <polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <polyline points="60,330 900,330" fill="none" stroke="#192c42" stroke-width="4" stroke-linecap="round"/>
 <text x="20" y="335" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">main</text>
@@ -51,29 +51,30 @@
 <text x="352" y="308" font-size="15" font-weight="400" text-anchor="end" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">squash</text>
 <polygon points="560,110 905,110 920,125 920,234 560,234" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="905,110 905,125 920,125" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="572" y="134" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Birleştirme koşulu</text>
-<text x="572" y="154" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">PR: diğer üyenin onayı + bütün CI denetimleri</text>
-<text x="572" y="174" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">yeşil.</text>
-<text x="572" y="194" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Squash başlığı Conventional Commit:</text>
-<text x="572" y="214" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">feat(IS-02): canlı iz boşluk nedeni</text>
+<text x="572" y="134" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Merge condition</text>
+<text x="572" y="154" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">PR: the other member's approval + all CI checks</text>
+<text x="572" y="174" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">green.</text>
+<text x="572" y="194" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Squash title is a Conventional Commit:</text>
+<text x="572" y="214" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">feat(IS-02): live trace gap reason</text>
 <polyline points="20,544 920,544" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="20" y="560" width="212" height="96" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="126" y="591.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Her birleşme</text>
-<text x="126" y="615.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">main imajı GHCR'ye,</text>
-<text x="126" y="635.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">staging'e otomatik</text>
+<text x="126" y="591.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Every merge</text>
+<text x="126" y="615.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">main image to GHCR and</text>
+<text x="126" y="635.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">to staging automatically</text>
 <rect x="248" y="560" width="212" height="96" rx="8" fill="#e3f4e1" stroke="#344e6e" stroke-width="1.7"/>
-<text x="354" y="591.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">v* etiketi</text>
-<text x="354" y="615.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">elle onay → üretim; aynı</text>
-<text x="354" y="635.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">imaj özeti</text>
+<text x="354" y="581.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">v* tag</text>
+<text x="354" y="605.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">manual approval →</text>
+<text x="354" y="625.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">production; same image</text>
+<text x="354" y="645.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">digest</text>
 <rect x="476" y="560" width="212" height="96" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="582" y="591.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Sürüm notu</text>
-<text x="582" y="615.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">commit başlıklarından</text>
-<text x="582" y="635.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">git-cliff ile</text>
+<text x="582" y="591.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Release notes</text>
+<text x="582" y="615.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">from commit titles with</text>
+<text x="582" y="635.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">git-cliff</text>
 <rect x="704" y="560" width="212" height="96" rx="8" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
-<text x="810" y="591.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Acil düzeltme</text>
-<text x="810" y="615.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">etiketten dal, PATCH artar,</text>
-<text x="810" y="635.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">main'e taşınır</text>
-<text x="20" y="696" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Dallar en çok iki gün yaşar; uzun iş özellik bayrağı arkasında main'e parça parça girer.</text>
-<text x="20" y="718" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">main'e doğrudan itme, zorla itme ve imzasız etiket kapalıdır.</text>
+<text x="810" y="591.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Hotfix</text>
+<text x="810" y="615.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">branch from tag, PATCH</text>
+<text x="810" y="635.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">increases, carried to main</text>
+<text x="20" y="696" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Branches live at most two days; long work enters main piece by piece behind a feature flag.</text>
+<text x="20" y="718" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Direct push to main, force push and unsigned tags are disabled.</text>
 </g>
 </svg>

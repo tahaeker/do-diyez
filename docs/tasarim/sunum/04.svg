@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-04 aciklama-04">
-  <title id="baslik-04">Bu bulguyu kendi sesimde nerede duyarım?</title>
-  <desc id="aciklama-04">D1’in ikinci incelemesindeki (A2) örnek bulgu, ikinci notaya şarkıdan 220 milisaniye sonra geçtiğini söyler. Bulgudan D1 denemendeki 24,00 ile 24,80 saniye arasındaki sesi açarsın. Şarkı örneği varsa ve bu bölüm eşleşirse şarkının kendi aralığını ayrı olarak dinlersin.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-04 aciklama-04">
+  <title id="baslik-04">Where is this finding in my voice?</title>
+  <desc id="aciklama-04">The example finding from the second review of D1 (A2) says you moved to the second note 220 ms after the song. From the finding you open the audio between 24.00 and 24.80 s of your D1 attempt. If a song sample exists and this passage matches, you listen to the song's own interval separately.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,24 +26,24 @@
     <pattern id="p04" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Bu bulguyu kendi sesimde nerede duyarım?</text>
+<text x="42" y="59" class="heading" text-anchor="start">Where is this finding in my voice?</text>
 <g id="04-bulgu">
 <path d="M65 107h670q18 0 18 18v72q0 18-18 18H425l-25 21-25-21H65q-18 0-18-18v-72q0-18 18-18Z" class="tealWash"/>
-<text x="77" y="142" class="bold teal" text-anchor="start">D1’in ikinci incelemesi (A2)</text>
-<text x="77" y="185" class="value" text-anchor="start">İkinci notaya şarkıdan 220 ms sonra geçtin.</text>
+<text x="77" y="142" class="bold teal" text-anchor="start">Second review of D1 (A2)</text>
+<text x="77" y="185" class="value" text-anchor="start">Note 2 came 220 ms after the song.</text>
 <path d="M400 237v17" class="line" marker-end="url(#a04)"/>
 </g>
 <g id="04-kendi-sesim">
 <rect x="47" y="260" width="706" height="92" rx="13" class="dark"/>
 <circle cx="84" cy="307" r="19" class="tealWash"/>
 <path transform="translate(71 294) scale(1.05)" d="M9 5l11 7-11 7Z" class="tealLine"/>
-<text x="119" y="297" class="label inverse" text-anchor="start">Kendi sesim · D1 denemesi</text>
-<text x="119" y="325" class="body inverse" text-anchor="start">24,00–24,80 sn</text>
+<text x="119" y="297" class="label inverse" text-anchor="start">My voice · attempt D1</text>
+<text x="119" y="325" class="body inverse" text-anchor="start">24.00–24.80 s</text>
 <path class="waveWhite" d="M475 304v4 M483.7 301.2v9.6 M492.5 302.8v6.4 M501.2 298.4v15.2 M510 293v26 M518.7 298.6v14.8 M527.4 290.2v31.6 M536.2 288v36 M544.9 297.4v17.2 M553.7 299.8v12.4 M562.4 296v20 M571.1 289.4v33.2 M579.9 286v40 M588.6 293v26 M597.4 300.2v11.6 M606.1 298.2v15.6 M614.9 294v24 M623.6 289.6v32.8 M632.3 298.2v15.6 M641.1 303.4v5.2 M649.8 298.8v14.4 M658.6 294.8v22.4 M667.3 291v30 M676 298v16 M684.8 302.4v7.2 M693.5 301.2v9.6 M702.3 302.6v6.8 M711 303.6v4.8"/>
 </g>
 <g id="04-sarki">
 <path d="M48 382L752 382" class="plumDash"/>
 <path transform="translate(57 404) scale(1.1)" d="M6 19V7l13-3v12M6 18c-4.5-1-5.3 3.5-2 3.5S7 20 6 18Zm13-3c-4.5-1-5.3 3.5-2 3.5S20 17 19 15ZM6 10l13-3" class="plumLine"/>
-<text x="95" y="426" class="body plum" text-anchor="start">Şarkı seçiliyse, eşleşen bölümü ayrıca dinle.</text>
+<text x="95" y="426" class="body plum" text-anchor="start">If a song is chosen, listen to the matched passage too.</text>
 </g>
 </svg>

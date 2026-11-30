@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-E01 aciklama-E01">
-  <title id="baslik-E01">Bir bulgudan sesime nasıl geri dönerim?</title>
-  <desc id="aciklama-E01">Örnek bir bulgu fişi, sana ait D1 denemesindeki A2 incelemesine döner. Nota geçişi için +220 ms ölçümü, kendi kaydının 24,00–24,80 saniyesine ve şarkının 40,00–40,80 saniyesine bağlıdır. İki kesit ayrı oynatılır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-E01 aciklama-E01">
+  <title id="baslik-E01">From a finding back to my voice?</title>
+  <desc id="aciklama-E01">An example finding slip returns to review A2 of your attempt D1. The +220 ms measurement for the note change is linked to 24.00–24.80 s of your recording and 40.00–40.80 s of the song. The two clips play separately.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,21 +26,21 @@
     <pattern id="pE01" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Bir bulgudan sesime nasıl geri dönerim?</text>
+<text x="42" y="59" class="heading" text-anchor="start">From a finding back to my voice?</text>
 <g id="E01-bulgu-fisi">
 <path d="M67 100h263l42 40v248H47V120q0-20 20-20Z" class="shadow"/>
 <path d="M63 93h263l42 40v248H43V113q0-20 20-20Z" class="surface"/>
 <path d="M326 93v40h42" class="guide"/>
 <path transform="translate(65 106) scale(1.15)" d="M5 3h10l4 4v14H5zm10 0v5h4M8 12h8m-8 4h8" class="tealLine"/>
-<text x="105" y="129" class="label teal" text-anchor="start">Bulgu fişi</text>
+<text x="105" y="129" class="label teal" text-anchor="start">Finding slip</text>
 <path d="M64 153L345 153" class="guide"/>
-<text x="66" y="185" class="strong" text-anchor="start">Deneme D1</text>
-<text x="66" y="215" class="small" text-anchor="start">Kayıt bana ait</text>
-<text x="66" y="253" class="strong" text-anchor="start">İnceleme A2</text>
+<text x="66" y="185" class="strong" text-anchor="start">Attempt D1</text>
+<text x="66" y="215" class="small" text-anchor="start">Recording is mine</text>
+<text x="66" y="253" class="strong" text-anchor="start">Review A2</text>
 <path d="M64 278L344 278" class="dash"/>
-<text x="66" y="312" class="small teal" text-anchor="start">Nota geçişi</text>
+<text x="66" y="312" class="small teal" text-anchor="start">Note change</text>
 <text x="66" y="354" class="count" text-anchor="start">+220 ms</text>
-<text x="233" y="351" class="small" text-anchor="start">Şarkıdan sonra</text>
+<text x="233" y="351" class="small" text-anchor="start">After the song</text>
 </g>
 <g id="E01-iki-kaynak-fisi">
 <path d="M368 254h39v-82h25" class="line" marker-end="url(#aE01)"/>
@@ -48,15 +48,15 @@
 <rect x="444" y="109" width="313" height="118" rx="13" class="dark"/>
 <circle cx="477" cy="143" r="17" class="tealWash"/>
 <path transform="translate(464 130) scale(1.04)" d="M9 5l11 7-11 7Z" class="tealLine"/>
-<text x="509" y="151" class="strong inverse" text-anchor="start">Kendi sesim · D1</text>
-<text x="466" y="183" class="body inverse" text-anchor="start">24,00–24,80 sn</text>
+<text x="509" y="151" class="strong inverse" text-anchor="start">My voice · D1</text>
+<text x="466" y="183" class="body inverse" text-anchor="start">24.00–24.80 s</text>
 <path class="waveWhite" d="M467 201.8v2.4 M476.8 200.1v5.8 M486.6 201.1v3.8 M496.3 198.4v9.2 M506.1 195.2v15.6 M515.9 198.6v8.8 M525.7 193.5v19 M535.4 192.2v21.6 M545.2 197.8v10.4 M555 199.3v7.4 M564.8 197v12 M574.6 193v20 M584.3 191v24 M594.1 195.2v15.6 M603.9 199.5v7 M613.7 198.3v9.4 M623.4 195.8v14.4 M633.2 193.2v19.6 M643 198.3v9.4 M652.8 201.4v3.2 M662.6 198.7v8.6 M672.3 196.3v13.4 M682.1 194v18 M691.9 198.2v9.6 M701.7 200.8v4.4 M711.4 200.1v5.8 M721.2 201v4 M731 201.6v2.8"/>
 <rect x="444" y="256" width="313" height="118" rx="13" class="plumWash"/>
 <circle cx="477" cy="290" r="17" class="plumFill"/>
 <path transform="translate(464 277) scale(1.04)" d="M9 5l11 7-11 7Z" class="whiteLine"/>
-<text x="509" y="298" class="strong plum" text-anchor="start">Şarkı</text>
-<text x="466" y="330" class="body plum" text-anchor="start">40,00–40,80 sn</text>
+<text x="509" y="298" class="strong plum" text-anchor="start">Song</text>
+<text x="466" y="330" class="body plum" text-anchor="start">40.00–40.80 s</text>
 <path d="M467 350h264" class="plumDash"/>
 </g>
-<text x="400" y="429" class="body" text-anchor="middle">Her kesiti kendi zamanıyla açıp dinle.</text>
+<text x="400" y="429" class="body" text-anchor="middle">Open and play each clip at its own time.</text>
 </svg>

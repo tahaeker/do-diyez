@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-09 · Dağıtım · Tek VPS, Docker Compose ve uzak düğümler</title>
-<desc id="aciklama">Masaüstü ve mobil tarayıcı alan adını DNS'te çözer ve yalnız Caddy'ye HTTPS ile bağlanır. Hetzner Cloud CPX42 sunucusunda Ubuntu 26.04 LTS üstündeki Docker Compose; caddy, api, worker, postgres, garage ve backup kapsayıcılarını edge, internal ve egress ağlarında çalıştırır. İmajlar etiketle değil @sha256 özetiyle çekilir. Dışarı çıkış yalnız iç ağ olmayan egress ağından olur: backup, ops profilindeki grafana (ayrıca edge'de) ve api; api bu ağı yalnız Anthropic API'ye giden HTTPS için kullanır ve izinli sayıları gönderir. Yedekler SFTP ile Storage Box'a gider; en eski yedek en çok 28 gün, sınır 30 gündür. ledger birimi api ve backup kapsayıcılarına bağlıdır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-09 · Deployment · Single VPS, Docker Compose and remote nodes</title>
+<desc id="aciklama">Desktop and mobile browsers resolve the domain name in DNS and connect only to Caddy over HTTPS. On a Hetzner Cloud CPX42 server, Docker Compose on Ubuntu 26.04 LTS runs the caddy, api, worker, postgres, garage and backup containers on the edge, internal and egress networks. Images are pulled by @sha256 digest, not by tag. Outbound traffic leaves only through the egress network, which is not internal: backup, grafana in the ops profile (also on edge) and api; api uses this network only for HTTPS to the Anthropic API and sends allow-listed numbers. Backups go to the Storage Box over SFTP; the oldest backup is at most 28 days, the limit 30 days. The ledger volume is attached to the api and backup containers.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,37 +14,37 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-09 · DAĞITIM</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Tek VPS, Docker Compose ve uzak düğümler</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-09 · DEPLOYMENT</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Single VPS, Docker Compose and remote nodes</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <polygon points="20,112 32,100 237,100 225,112" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="225,112 237,100 237,218 225,230" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="20" y="112" width="205" height="118" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="30" y="132" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«device»</text>
-<text x="92.02799999999999" y="132" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Masaüstü tarayıcı</text>
+<text x="92.02799999999999" y="132" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Desktop browser</text>
 <text x="30" y="162" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Chrome, Edge, Safari</text>
-<text x="30" y="181" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">kayıt · canlı iz · inceleme</text>
+<text x="30" y="181" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">record · live trace · review</text>
 <text x="30" y="200" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">AudioWorklet · Web Worker</text>
 <polygon points="20,296 32,284 237,284 225,296" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="225,296 237,284 237,382 225,394" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="20" y="296" width="205" height="98" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="30" y="316" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«device»</text>
-<text x="92.02799999999999" y="316" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Mobil tarayıcı</text>
+<text x="92.02799999999999" y="316" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Mobile browser</text>
 <text x="30" y="336" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Android Chrome,</text>
 <text x="30" y="355" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">iOS Safari</text>
-<text x="30" y="374" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">geçmiş · kesit</text>
+<text x="30" y="374" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">history · clip</text>
 <polygon points="20,450 32,438 237,438 225,450" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="225,450 237,438 237,522 225,534" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="20" y="450" width="205" height="84" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="30" y="470" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«device»</text>
 <text x="92.02799999999999" y="470" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">DNS</text>
-<text x="30" y="500" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">vocalscope alan adı</text>
+<text x="30" y="500" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">vocalscope domain name</text>
 <text x="30" y="519" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">A/AAAA → VPS IP</text>
 <polygon points="260,108 274,94 984,94 970,108" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="970,108 984,94 984,672 970,686" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="260" y="108" width="710" height="578" rx="0" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="270" y="128" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«device»</text>
-<text x="332.028" y="128" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">VPS · Hetzner Cloud CPX42 (8 vCPU paylaşımlı, 16 GB)</text>
+<text x="332.028" y="128" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">VPS · Hetzner Cloud CPX42 (8 shared vCPU, 16 GB)</text>
 <polygon points="272,146 280,138 966,138 958,146" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="958,146 966,138 966,670 958,678" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="272" y="146" width="686" height="532" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
@@ -61,7 +61,7 @@
 <text x="306" y="242" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«container»</text>
 <text x="385.15" y="242" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">caddy</text>
 <text x="306" y="262" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Caddy 2.11 · :443, :80</text>
-<text x="306" y="281" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">TLS, hız sınırı</text>
+<text x="306" y="281" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">TLS, rate limit</text>
 <rect x="304" y="289" width="164" height="28" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="450,295 457,295 461,299 461,311 450,311" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="457,295 457,299 461,299" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
@@ -72,7 +72,7 @@
 <text x="525" y="242" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«container»</text>
 <text x="604.15" y="242" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">api</text>
 <text x="525" y="262" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">FastAPI · Python 3.14</text>
-<text x="525" y="281" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Uvicorn :8000 · birim: ledger</text>
+<text x="525" y="281" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Uvicorn :8000 · volume: ledger</text>
 <rect x="523" y="289" width="184" height="28" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="689,295 696,295 700,299 700,311 689,311" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="696,295 696,299 700,299" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
@@ -80,14 +80,14 @@
 <rect x="523" y="323" width="184" height="28" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="689,329 696,329 700,333 700,345 689,345" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="696,329 696,333 700,333" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
-<text x="531" y="342.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">alembic göçleri</text>
+<text x="531" y="342.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">alembic migrations</text>
 <polygon points="754,222 761,215 941,215 934,222" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="934,222 941,215 941,361 934,368" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="754" y="222" width="180" height="146" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="764" y="242" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«container»</text>
 <text x="843.15" y="242" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">worker</text>
 <text x="764" y="262" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Python 3.14</text>
-<text x="764" y="281" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">kira 60 s, heartbeat</text>
+<text x="764" y="281" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">lease 60 s, heartbeat</text>
 <rect x="762" y="289" width="164" height="28" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="908,295 915,295 919,299 919,311 908,311" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="915,295 915,299 919,299" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
@@ -98,29 +98,29 @@
 <text x="306" y="466" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«container»</text>
 <text x="385.15" y="466" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">postgres</text>
 <text x="306" y="486" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">PostgreSQL 18 · :5432</text>
-<text x="306" y="505" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">birim: pg_data</text>
+<text x="306" y="505" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">volume: pg_data</text>
 <polygon points="525,446 532,439 712,439 705,446" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="705,446 712,439 712,515 705,522" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="525" y="446" width="180" height="76" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="535" y="466" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«container»</text>
 <text x="614.15" y="466" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">garage</text>
 <text x="535" y="486" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Garage 2.6 · S3 :3900</text>
-<text x="535" y="505" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">3 özel bucket</text>
+<text x="535" y="505" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">3 private buckets</text>
 <polygon points="754,446 761,439 941,439 934,446" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="934,446 941,439 941,531 934,538" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="754" y="446" width="180" height="92" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="764" y="466" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«container»</text>
 <text x="843.15" y="466" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">backup</text>
 <text x="764" y="486" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">pgBackRest + restic</text>
-<text x="764" y="505" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">günlük + WAL</text>
-<text x="764" y="524" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">birim: ledger</text>
+<text x="764" y="505" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">daily + WAL</text>
+<text x="764" y="524" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">volume: ledger</text>
 <polygon points="296,566 303,559 941,559 934,566" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="934,566 941,559 941,629 934,636" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="296" y="566" width="638" height="70" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
 <text x="306" y="586" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«container»</text>
-<text x="385.15" y="586" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">ops profili</text>
+<text x="385.15" y="586" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">ops profile</text>
 <text x="306" y="606" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">prometheus · grafana · loki 3.x · alloy  (compose --profile ops)</text>
-<text x="306" y="625" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">grafana: edge ve egress ağlarında</text>
+<text x="306" y="625" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">grafana: on edge and egress networks</text>
 <polyline points="386.0,368 386.0,384 560,384 560,368" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="473" y="401" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">edge · HTTP :8000</text>
 <polyline points="386.0,418 904.0,418" fill="none" stroke="#344e6e" stroke-width="2.4" stroke-linecap="round"/>
@@ -138,46 +138,46 @@
 <polyline points="225,345 242,345 242,280" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="236" y="262" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">HTTPS · TLS 1.3 · :443</text>
 <polyline points="110,394 110,437" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="118" y="422" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">ad çözümleme</text>
+<text x="118" y="422" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">name resolution</text>
 <polygon points="1040,112 1052,100 1232,100 1220,112" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="1220,112 1232,100 1232,250 1220,262" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="1040" y="112" width="180" height="150" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="1050" y="132" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«device»</text>
 <text x="1112.028" y="132" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Anthropic</text>
 <text x="1050" y="162" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Messages API</text>
-<text x="1050" y="181" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">HTTPS · JSON şeması</text>
-<text x="1050" y="200" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">yalnız izinli sayılar</text>
-<text x="1050" y="219" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">4 s süre sınırı</text>
+<text x="1050" y="181" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">HTTPS · JSON schema</text>
+<text x="1050" y="200" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">allow-listed numbers only</text>
+<text x="1050" y="219" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">4 s time limit</text>
 <polygon points="1040,330 1052,318 1232,318 1220,330" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="1220,330 1232,318 1232,538 1220,550" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="1040" y="330" width="180" height="220" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="1050" y="350" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«device»</text>
 <text x="1112.028" y="350" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Storage Box</text>
-<text x="1050" y="380" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">en eski yedek ≤ 28 gün</text>
-<text x="1050" y="399" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">(sınır 30 gün)</text>
+<text x="1050" y="380" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">oldest backup ≤ 28 days</text>
+<text x="1050" y="399" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">(limit 30 days)</text>
 <rect x="1048" y="413" width="164" height="28" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="1194,419 1201,419 1205,423 1205,435 1194,435" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="1201,419 1201,423 1205,423" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
-<text x="1056" y="432.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">restic deposu</text>
+<text x="1056" y="432.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">restic repository</text>
 <rect x="1048" y="447" width="164" height="28" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="1194,453 1201,453 1205,457 1205,469 1194,469" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="1201,453 1201,457 1205,457" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
-<text x="1056" y="466.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">pgBackRest arşivi</text>
+<text x="1056" y="466.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">pgBackRest archive</text>
 <rect x="1048" y="481" width="164" height="28" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="1194,487 1201,487 1205,491 1205,503 1194,503" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="1201,487 1201,491 1205,491" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
-<text x="1056" y="500.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">silme defteri</text>
-<text x="1050" y="535" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">defter: yalnız ekleme</text>
+<text x="1056" y="500.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">deletion ledger</text>
+<text x="1050" y="535" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">ledger: append-only</text>
 <polyline points="695,222 695,204 1040,204" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="830" y="198" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">egress · HTTPS · TLS 1.3</text>
 <polyline points="934,492.0 1040,492.0" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="1012" y="484.0" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">egress</text>
 <text x="1012" y="510.0" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">SFTP</text>
-<polygon points="20,566 225,566 240,581 240,677 20,677" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="225,566 225,581 240,581" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="32" y="589" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">İmaj: ghcr.io/…/vocalscope-*</text>
-<text x="32" y="608" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">@sha256:… özetiyle çekilir.</text>
-<text x="32" y="627" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Yalnız caddy 80/443'ü açar;</text>
+<polygon points="20,566 235,566 250,581 250,677 20,677" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="235,566 235,581 250,581" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="32" y="589" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Image: ghcr.io/…/vocalscope-*</text>
+<text x="32" y="608" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">pulled by @sha256:… digest.</text>
+<text x="32" y="627" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Only caddy opens 80/443;</text>
 <text x="32" y="646" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">postgres, garage: internal.</text>
 <text x="32" y="665" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">egress: api, backup, grafana.</text>
 </g>

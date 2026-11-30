@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1030" viewBox="0 0 940 1030" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">A06 · Boru hattı · Analiz işçisi ve değerlendirme düzeneği</title>
-<desc id="aciklama">İşçi PostgreSQL kuyruğundan SKIP LOCKED ile iş kapar, 60 saniyelik kirayı heartbeat ile uzatır, sesi ffmpeg ile çözer ve perde, durak, hız ve eşleme ölçümlerini tek işlemde kanıt olarak yayımlar. Referans melodisi RMVPE ile ayrı hazırlama işinde bir kez çıkarılır, analiz onu reference_track_segments tablosundan okur; saatlik bakım döngüsü zaman aşımlarını süpürür ve silmeleri temizler. Çevrimdışı değerlendirme düzeneğinde KAB-11, KAB-12 ve KAB-13 eşikleri geçilmeden processor_version yayına alınmaz.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1030" viewBox="0 0 940 1030" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">A06 · Pipeline · Analysis worker and evaluation harness</title>
+<desc id="aciklama">The worker claims jobs from the PostgreSQL queue with SKIP LOCKED, extends the 60-second lease with a heartbeat, decodes audio with ffmpeg and publishes pitch, pause, rate and alignment measurements as evidence in a single transaction. The reference melody is extracted once with RMVPE in a separate preparation job, and the analysis reads it from the reference_track_segments table; the hourly maintenance loop sweeps timeouts and clears deletions. In the offline evaluation harness, a processor_version is not released until the KAB-11, KAB-12 and KAB-13 thresholds are passed.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,66 +14,68 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="940" height="1030" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A06 · BORU HATTI</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Analiz işçisi ve değerlendirme düzeneği</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A06 · PIPELINE</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Analysis worker and evaluation harness</text>
 <polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<text x="20" y="112" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Üretim işçisi (vocalscope-worker, her iş için)</text>
+<text x="20" y="112" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Production worker (vocalscope-worker, for every job)</text>
 <rect x="20" y="130" width="440" height="96" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="240" y="162.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">1 İş kapma</text>
+<text x="240" y="162.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">1 Claim job</text>
 <text x="240" y="186.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">SELECT … FOR UPDATE SKIP LOCKED; lease_token,</text>
-<text x="240" y="206.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">lease_until = şimdi + 60 s; heartbeat 20 s</text>
+<text x="240" y="206.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">lease_until = now + 60 s; heartbeat 20 s</text>
 <rect x="20" y="262" width="440" height="76" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="240" y="294.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">2 Çözme</text>
-<text x="240" y="318.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ffmpeg: mono PCM, 16 kHz, 10 ms ızgara</text>
+<text x="240" y="294.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">2 Decode</text>
+<text x="240" y="318.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ffmpeg: mono PCM, 16 kHz, 10 ms grid</text>
 <polyline points="240,226 240,262" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="20" y="380" width="210" height="100" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="125" y="414.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">3a Kendi kaydı</text>
-<text x="125" y="438.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">librosa 1.0 pYIN perde,</text>
-<text x="125" y="458.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">sesli olasılığı</text>
+<text x="125" y="414.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">3a Own recording</text>
+<text x="125" y="438.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">librosa 1.0 pYIN pitch,</text>
+<text x="125" y="458.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">voiced probability</text>
 <rect x="250" y="380" width="210" height="100" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="355" y="404.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">3b Referans</text>
-<text x="355" y="428.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">hazır melodi</text>
-<text x="355" y="448.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">reference_track_segments</text>
-<text x="355" y="468.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">tablosundan okunur</text>
+<text x="355" y="394.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">3b Reference</text>
+<text x="355" y="418.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ready melody is read from</text>
+<text x="355" y="438.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">the</text>
+<text x="355" y="458.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">reference_track_segments</text>
+<text x="355" y="478.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">table</text>
 <rect x="20" y="516" width="210" height="100" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="125" y="540.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">4 Konuşma</text>
-<text x="125" y="564.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Silero VAD durakları; hece</text>
-<text x="125" y="584.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">çekirdeği hızı (kendi</text>
-<text x="125" y="604.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">kodumuz)</text>
+<text x="125" y="540.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">4 Speech</text>
+<text x="125" y="564.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Silero VAD pauses;</text>
+<text x="125" y="584.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">syllable-nucleus rate (our</text>
+<text x="125" y="604.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">own code)</text>
 <rect x="250" y="516" width="210" height="100" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="355" y="550.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">5 Eşleme</text>
-<text x="355" y="574.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ton ve oktav kaydırma, iki</text>
-<text x="355" y="594.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ankrajla pasaj eşleme</text>
+<text x="355" y="540.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">5 Alignment</text>
+<text x="355" y="564.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">key and octave shift,</text>
+<text x="355" y="584.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">passage alignment with two</text>
+<text x="355" y="604.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">anchors</text>
 <polyline points="130,338 125,380" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="350,338 355,380" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="125,480 125,516" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="355,480 355,516" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="230,566 250,566" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="20" y="656" width="440" height="96" rx="8" fill="#e3f4e1" stroke="#344e6e" stroke-width="1.7"/>
-<text x="240" y="688.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">6 Kanıt yayını (tek işlem)</text>
-<text x="240" y="712.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">evidence_windows, measurements, findings yazılır;</text>
-<text x="240" y="732.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">lease_token eşleşmezse sonuç atılır.</text>
+<text x="240" y="688.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">6 Evidence publication (single transaction)</text>
+<text x="240" y="712.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">evidence_windows, measurements, findings are written; if</text>
+<text x="240" y="732.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">lease_token does not match, the result is discarded.</text>
 <polyline points="355,616 355,656" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<rect x="486" y="370" width="220" height="185" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
-<text x="596" y="394.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Referans hazırlama işi</text>
-<text x="596" y="418.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[ayrı iş, bir kez]</text>
-<text x="498" y="442.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• reference_versions</text>
-<text x="498" y="462.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   kuyruğu</text>
-<text x="498" y="482.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• ffmpeg → RMVPE melodisi</text>
-<text x="498" y="502.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[0..1 htdemucs, yalnız eval]</text>
-<text x="498" y="522.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• yazar:</text>
-<text x="498" y="542.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   reference_track_segments</text>
+<rect x="486" y="370" width="220" height="165" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="596" y="394.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Reference-preparation job</text>
+<text x="596" y="418.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[separate job, once]</text>
+<text x="498" y="442.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• reference_versions queue</text>
+<text x="498" y="462.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• ffmpeg → RMVPE melody</text>
+<text x="498" y="482.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[0..1 htdemucs, eval only]</text>
+<text x="498" y="502.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• writes:</text>
+<text x="498" y="522.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   reference_track_segments</text>
 <polyline points="486,430 460,430" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<rect x="486" y="567" width="220" height="125" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="596" y="591.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Bakım döngüsü</text>
-<text x="596" y="615.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[saatlik]</text>
-<text x="498" y="639.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• zaman aşımı süpürücüsü</text>
-<text x="498" y="659.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• silme temizliği: bekleyen</text>
-<text x="498" y="679.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   bütün tombstone'lar</text>
+<rect x="486" y="547" width="220" height="145" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="596" y="571.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Maintenance loop</text>
+<text x="596" y="595.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[hourly]</text>
+<text x="498" y="619.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• timeout sweeper</text>
+<text x="498" y="639.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• deletion cleanup: all</text>
+<text x="498" y="659.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   pending deletion</text>
+<text x="498" y="679.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   tombstones</text>
 <path d="M 720 124 A 100 12 0 0 1 920 124 L 920 244 A 100 12 0 0 1 720 244 Z" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <path d="M 720 124 A 100 12 0 0 0 920 124" fill="none" stroke="#344e6e" stroke-width="1.7"/>
 <text x="820" y="170.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">PostgreSQL 18</text>
-<text x="820" y="194.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">kuyruk: analyses,</text>
+<text x="820" y="194.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">queue: analyses,</text>
 <text x="820" y="214.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">reference_versions,</text>
 <text x="820" y="234.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">analysis_reference_inputs</text>
 <polygon points="720,284 720,272 790,272 802,284 920,284 920,358 720,358" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
@@ -81,53 +83,56 @@
 <text x="820" y="329.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">attempt-audio,</text>
 <text x="820" y="349.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">reference-audio</text>
 <polyline points="460,178 720,178" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="590" y="170" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">SQL: kapma, heartbeat</text>
+<text x="590" y="170" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">SQL: claim, heartbeat</text>
 <polyline points="720,316 460,316" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
 <text x="590" y="308" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">S3 GET</text>
-<polygon points="720,376 905,376 920,391 920,560 720,560" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="720,376 905,376 920,391 920,600 720,600" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="905,376 905,391 920,391" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="732" y="400" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Kira ve hata</text>
-<text x="732" y="420" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Kirası dolan processing</text>
-<text x="732" y="440" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">satırını başka işçi yeni</text>
-<text x="732" y="460" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">lease_token ile</text>
-<text x="732" y="480" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">doğrudan yeniden kapar;</text>
-<text x="732" y="500" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">eski işçinin yayını atılır.</text>
-<text x="732" y="520" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Hata: state = failed ve</text>
-<text x="732" y="540" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">neden kodu.</text>
+<text x="732" y="400" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Lease and failure</text>
+<text x="732" y="420" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Another worker directly</text>
+<text x="732" y="440" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">re-claims a processing</text>
+<text x="732" y="460" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">row whose lease has</text>
+<text x="732" y="480" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">expired, with a new</text>
+<text x="732" y="500" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">lease_token; the old</text>
+<text x="732" y="520" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">worker's publication is</text>
+<text x="732" y="540" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">discarded.</text>
+<text x="732" y="560" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Failure: state = failed</text>
+<text x="732" y="580" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">and a reason code.</text>
 <polyline points="460,730 930,730 930,200 920,200" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
 <text x="820" y="722" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">COMMIT, state = ready</text>
 <polyline points="20,780 920,780" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<text x="20" y="810" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Çevrimdışı değerlendirme düzeneği (eval/, her sürüm adayı için)</text>
+<text x="20" y="810" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Offline evaluation harness (eval/, for every release candidate)</text>
 <rect x="20" y="830" width="210" height="170" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="125" y="857.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Etiketli setler</text>
-<text x="125" y="881.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[set sürümü]</text>
-<text x="32" y="905.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• temiz vokal</text>
-<text x="32" y="925.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• çalgılı vokal</text>
-<text x="32" y="945.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• konuşma</text>
-<text x="32" y="965.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• negatifler: sessizlik, yalnız</text>
-<text x="32" y="985.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   çalgı</text>
+<text x="125" y="857.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Labelled sets</text>
+<text x="125" y="881.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[set version]</text>
+<text x="32" y="905.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• clean vocals</text>
+<text x="32" y="925.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• accompanied vocals</text>
+<text x="32" y="945.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• speech</text>
+<text x="32" y="965.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• negatives: silence,</text>
+<text x="32" y="985.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   accompaniment only</text>
 <rect x="255" y="830" width="200" height="170" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="355" y="879.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Çalıştırıcı</text>
-<text x="355" y="903.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Aynı boru hattı; kişi ve</text>
-<text x="355" y="923.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">şarkı ayrımlı kapalı set.</text>
-<text x="355" y="943.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Rapor eval/reports altına</text>
-<text x="355" y="963.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">yazılır.</text>
+<text x="355" y="879.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Runner</text>
+<text x="355" y="903.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Same pipeline; closed set</text>
+<text x="355" y="923.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">split by person and song.</text>
+<text x="355" y="943.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Report is written under</text>
+<text x="355" y="963.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">eval/reports.</text>
 <rect x="480" y="830" width="210" height="170" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="585" y="857.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Ölçütler</text>
-<text x="585" y="881.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[mir_eval, kendi kodu]</text>
-<text x="492" y="905.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• perde: ≤ 50 cent oranı</text>
-<text x="492" y="925.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• durak: ±150 ms eşleme</text>
-<text x="492" y="945.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• negatif yanlış perde</text>
-<text x="492" y="965.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• parselmouth yalnız</text>
-<text x="492" y="985.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   referans</text>
+<text x="585" y="857.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Metrics</text>
+<text x="585" y="881.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[mir_eval, own code]</text>
+<text x="492" y="905.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• pitch: ≤ 50 cent rate</text>
+<text x="492" y="925.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• pause: ±150 ms matching</text>
+<text x="492" y="945.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• negative false pitch</text>
+<text x="492" y="965.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• parselmouth reference</text>
+<text x="492" y="985.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   only</text>
 <rect x="715" y="830" width="205" height="170" rx="8" fill="#e3f4e1" stroke="#344e6e" stroke-width="1.7"/>
-<text x="817.5" y="859.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Sürüm kararı</text>
-<text x="727" y="883.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• KAB-11, 12, 13 eşikleri</text>
-<text x="727" y="903.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• geçerse</text>
-<text x="727" y="923.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   processor_version =</text>
-<text x="727" y="943.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   paket sürümü + model</text>
-<text x="727" y="963.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   SHA-256</text>
-<text x="727" y="983.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• geçmezse yayın yok</text>
+<text x="817.5" y="849.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Release decision</text>
+<text x="727" y="873.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• KAB-11, 12, 13</text>
+<text x="727" y="893.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   thresholds</text>
+<text x="727" y="913.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• if passed,</text>
+<text x="727" y="933.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   processor_version =</text>
+<text x="727" y="953.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   package version + model</text>
+<text x="727" y="973.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   SHA-256</text>
+<text x="727" y="993.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• if failed, no release</text>
 <polyline points="230,915 255,915" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="455,915 480,915" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="690,915 715,915" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>

@@ -24,9 +24,9 @@ from pathlib import Path
 SVG_NS = "{http://www.w3.org/2000/svg}"
 BASE_PLATES = [f"U{i:02d}" for i in range(1, 16)] + ["E01", "E02"]
 PLATE_HEADING = re.compile(r"^### ([UE]\d\d[b-z]?) · (.+)$")
-CAPTION = re.compile(r"^(Şekil|Tablo) (\d+)\. (.+)$")
+CAPTION = re.compile(r"^(Figure|Table) (\d+)\. (.+)$")
 IMAGE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)$")
-VERSION = re.compile(r"^\*\*Aşama (\d+) · Sürüm (\d+\.\d+) · ([^*]+?)\*\*")
+VERSION = re.compile(r"^\*\*Phase (\d+) · Version (\d+\.\d+) · ([^*]+?)\*\*")
 REQ_ID = re.compile(r"\*\*((?:FR|OLC|VER|SRV|NFR|KST)-\d\d) ·")
 CODE_IN_CELL = re.compile(r"(?<![A-Za-z0-9])([UE]\d\d[b-z]?)(?![A-Za-z0-9])")
 HTTP_METHODS = {"get", "put", "post", "delete", "patch", "head", "options"}
@@ -127,7 +127,7 @@ def norm(s):
 
 
 def captions(doc):
-    out = {"Şekil": [], "Tablo": []}
+    out = {"Figure": [], "Table": []}
     for i, p in enumerate(doc.paras):
         m = CAPTION.match(p.text)
         if m and "\n" not in p.text:
@@ -139,17 +139,17 @@ _CONT_STOP = r"(?![\d.,]*\s*(?:ms|saniye|s\b|yol|işlem|tablo|satır|%))"
 
 
 def cited_numbers(text, kind):
-    """`Şekil 3`, `Şekil 3 ve Şekil 4`, `Şekil 3–5`, `Tablo 2'de`, `Tablo 2,` biçimleri."""
+    """`Figure 3`, `Figure 3 ve Figure 4`, `Figure 3–5`, `Table 2'de`, `Table 2,` biçimleri."""
     pat = re.compile(
-        rf"{kind}(?:ler(?:i|de|inde)?)?\s+(\d+)"
-        rf"((?:(?:\s*(?:,|ve|ile|ila)\s*(?:{kind}\s+)?|\s*[–—-]\s*){_CONT_STOP}\d+(?!\d))*)"
+        rf"{kind}s?\s+(\d+)"
+        rf"((?:(?:\s*(?:,|and|to)\s*(?:{kind}\s+)?|\s*[–—-]\s*){_CONT_STOP}\d+(?!\d))*)"
     )
     nums = []
     for m in pat.finditer(text):
         first = int(m.group(1))
         nums.append(first)
         prev = first
-        for sep, n in re.findall(rf"(\s*(?:,|ve|ile|ila)\s*(?:{kind}\s+)?|\s*[–—-]\s*)(\d+)", m.group(2)):
+        for sep, n in re.findall(rf"(\s*(?:,|and|to)\s*(?:{kind}\s+)?|\s*[–—-]\s*)(\d+)", m.group(2)):
             n = int(n)
             if re.search(r"[–—-]|ila", sep) and n > prev:
                 nums.extend(range(prev + 1, n + 1))
@@ -164,7 +164,7 @@ def check_sequences(doc):
     res = []
     caps = captions(doc)
     cap_idx = {i for lst in caps.values() for _, i, _ in lst}
-    for kind in ("Şekil", "Tablo"):
+    for kind in ("Figure", "Table"):
         lst = caps[kind]
         nums = [n for n, _, _ in lst]
         if not nums:
@@ -201,17 +201,17 @@ def check_sequences(doc):
         if lst and not uncited:
             res.append(ok(f"{len(lst)} {kind.lower()} numarasının tümü metinde anılıyor"))
     # biçim: şekil başlığından önce görsel, tablo başlığından sonra tablo
-    for n, i, _ in caps["Şekil"]:
+    for n, i, _ in caps["Figure"]:
         if i == 0 or not IMAGE.match(doc.paras[i - 1].text):
-            res.append(fail(f"Şekil {n} başlığından hemen önce görsel yok (satır {doc.paras[i].line})"))
-    for n, i, _ in caps["Tablo"]:
+            res.append(fail(f"Figure {n} başlığından hemen önce görsel yok (satır {doc.paras[i].line})"))
+    for n, i, _ in caps["Table"]:
         if i + 1 >= len(doc.paras) or not is_table(doc.paras[i + 1]):
-            res.append(fail(f"Tablo {n} başlığından hemen sonra tablo yok (satır {doc.paras[i].line})"))
+            res.append(fail(f"Table {n} başlığından hemen sonra tablo yok (satır {doc.paras[i].line})"))
     for i, p in enumerate(doc.paras):
         if IMAGE.match(p.text) and (i + 1 >= len(doc.paras) or not CAPTION.match(doc.paras[i + 1].text)
-                                    or not doc.paras[i + 1].text.startswith("Şekil")):
-            res.append(fail(f"Görselin ardında 'Şekil N.' başlığı yok (satır {p.line})"))
-        if is_table(p) and (i == 0 or not doc.paras[i - 1].text.startswith("Tablo ")
+                                    or not doc.paras[i + 1].text.startswith("Figure")):
+            res.append(fail(f"Görselin ardında 'Figure N.' başlığı yok (satır {p.line})"))
+        if is_table(p) and (i == 0 or not doc.paras[i - 1].text.startswith("Table ")
                             or not CAPTION.match(doc.paras[i - 1].text)):
             res.append(fail(f"Başlıksız tablo (satır {p.line})"))
     if not any(r.level == "FAIL" for r in res):
@@ -281,8 +281,8 @@ def check_plates(doc, root):
                 if not mi:
                     errs.append(f"{im + 1}. paragraf görsel değil")
                     continue
-                if not mc or mc.group(1) != "Şekil":
-                    errs.append(f"{cap + 1}. paragraf 'Şekil N.' başlığı değil")
+                if not mc or mc.group(1) != "Figure":
+                    errs.append(f"{cap + 1}. paragraf 'Figure N.' başlığı değil")
                 target = mi.group(2)
                 want = f"tasarim/{folder}/{stem}.svg"
                 if folder == "uml" and target != want:
@@ -294,7 +294,7 @@ def check_plates(doc, root):
                 if not (docs_dir / urllib.parse.unquote(target)).exists():
                     errs.append(f"görsel dosyası yok: {target}")
                 if mc and plain(mi.group(1)).strip() != plain(mc.group(3)).strip():
-                    res.append(warn(f"{code}: Şekil {mc.group(2)} alt metni başlıktan farklı"))
+                    res.append(warn(f"{code}: Figure {mc.group(2)} alt metni başlıktan farklı"))
             if len(b) == 7:
                 n1, n2 = CAPTION.match(b[4]), CAPTION.match(b[6])
                 if n1 and n2 and int(n2.group(2)) != int(n1.group(2)) + 1:
@@ -754,7 +754,7 @@ def check_pdf(doc):
         elif lst:
             res.append(ok(f"{len(lst)} {kind.lower()} başlığının tümü PDF metninde"))
     vm = next((VERSION.match(p.text) for p in doc.paras if VERSION.match(p.text)), None)
-    if vm and norm(f"Sürüm {vm.group(2)}") not in full:
+    if vm and norm(f"Version {vm.group(2)}") not in full:
         res.append(fail(f"PDF'te 'Sürüm {vm.group(2)}' yazmıyor (md ile farklı sürüm)"))
     return res
 
@@ -783,7 +783,7 @@ def run(root, only, strict):
             continue
         load(d)
         checks = [("Sürüm satırı", check_version(d, d.key == "03")),
-                  ("Şekil ve tablo dizileri", check_sequences(d))]
+                  ("Figure ve tablo dizileri", check_sequences(d))]
         if d.key == "03":
             checks += [("Levhalar", check_plates(d, root)), ("İz tablosu", check_trace(d, root))]
         else:

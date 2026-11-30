@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-09 aciklama-09">
-  <title id="baslik-09">Sesim nerede kalır, dışarıya ne gider?</title>
-  <desc id="aciklama-09">Masaüstü tarayıcı kaydını alır, masaüstü ve telefon tarayıcısı kendi hesabındaki geçmiş ve sesi açar. Özel ses uygulamanın korumalı deposunda kalır ve yalnız sahibi erişebilir. İsteğe bağlı dış açıklama hizmetine yalnız gerekli sayısal değerler, sabit birim adları ve önceden tanımlı kimliksiz hedef kodu gönderilir.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-09 aciklama-09">
+  <title id="baslik-09">What stays, and what leaves the app?</title>
+  <desc id="aciklama-09">The desktop browser captures the recording; the desktop and phone browsers open the history and audio of your own account. Private audio stays in the app's protected store and only its owner can access it. Only required numeric values, fixed unit names and a predefined anonymous target code are sent to the optional external explanation service.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,16 +26,16 @@
     <pattern id="p09" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Sesim nerede kalır, dışarıya ne gider?</text>
+<text x="42" y="59" class="heading" text-anchor="start">What stays, and what leaves the app?</text>
 <g id="09-tarayicilar">
 <rect x="44" y="113" width="176" height="102" rx="12" class="surface"/>
 <path transform="translate(62 130) scale(1.55)" d="M1.5 4h21v14h-21zM12 18v3m-5 0h10" class="tealLine"/>
-<text x="108" y="151" class="strong" text-anchor="start">Masaüstü</text>
-<text x="62" y="191" class="small" text-anchor="start">Kaydet ve aç</text>
+<text x="108" y="151" class="strong" text-anchor="start">Desktop</text>
+<text x="62" y="191" class="small" text-anchor="start">Record and open</text>
 <rect x="44" y="246" width="176" height="102" rx="12" class="surface"/>
 <path transform="translate(63 262) scale(1.43)" d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2zm3 17.5h4" class="tealLine"/>
-<text x="108" y="285" class="strong" text-anchor="start">Telefon</text>
-<text x="62" y="324" class="small" text-anchor="start">Geçmişi aç</text>
+<text x="108" y="285" class="strong" text-anchor="start">Phone</text>
+<text x="62" y="324" class="small" text-anchor="start">Open history</text>
 <path d="M220 164h28v34h34" class="line" marker-end="url(#a09)"/>
 <path d="M220 297h28v-32h34" class="line" marker-end="url(#a09)"/>
 </g>
@@ -44,22 +44,22 @@
 <rect x="301" y="122" width="203" height="167" rx="12" class="tealOutline"/>
 <circle cx="402" cy="160" r="29" class="tealWash"/>
 <path transform="translate(385 143) scale(1.4)" d="M6 11V8a6 6 0 0 1 12 0v3M4 11h16v10H4zm8 4v2.5" class="tealLine"/>
-<text x="402" y="220" class="label inverse" text-anchor="middle">Korumalı ses</text>
-<text x="402" y="246" class="label inverse" text-anchor="middle">deposu</text>
+<text x="402" y="220" class="label inverse" text-anchor="middle">Protected audio</text>
+<text x="402" y="246" class="label inverse" text-anchor="middle">store</text>
 <path class="waveWhite" transform="translate(0 -36)" d="M335 304.4v3.2 M340 302.2v7.6 M344.9 303.4v5.2 M349.9 299.9v12.2 M354.9 295.6v20.8 M359.8 300.1v11.8 M364.8 293.4v25.2 M369.7 291.6v28.8 M374.7 299.1v13.8 M379.7 301v10 M384.6 298v16 M389.6 292.7v26.6 M394.6 290v32 M399.5 295.6v20.8 M404.5 301.4v9.2 M409.4 299.8v12.4 M414.4 296.4v19.2 M419.4 292.9v26.2 M424.3 299.8v12.4 M429.3 303.9v4.2 M434.3 300.2v11.6 M439.2 297v18 M444.2 294v24 M449.1 299.6v12.8 M454.1 303.1v5.8 M459.1 302.2v7.6 M464 303.3v5.4 M469 304.1v3.8"/>
 </g>
 <g id="09-izinli-olculer">
 <path d="M530 100L530 359" class="plumDash"/>
-<text x="309" y="336" class="bold plum" text-anchor="start">İzinli ölçüler</text>
+<text x="309" y="336" class="bold plum" text-anchor="start">Allowed data</text>
 <path d="M433 329h127" class="line" marker-end="url(#a09)"/>
 <path d="M564 113h175q16 0 16 16v202q0 17-17 17H581q-17 0-17-17Z" class="plumWash"/>
 <path transform="translate(582 130) scale(1.07)" d="M2 5h20v14H2zm0 0 10 8 10-8" class="plumLine"/>
-<text x="616" y="150" class="label plum" text-anchor="start">Dış hizmet</text>
-<text x="585" y="188" class="bold plum" text-anchor="start">Gidebilenler</text>
-<text x="585" y="225" class="small" text-anchor="start">• Sayısal ölçü</text>
-<text x="585" y="254" class="small" text-anchor="start">• Birim adı</text>
-<text x="585" y="283" class="small" text-anchor="start">• Kimliksiz hedef</text>
-<text x="602" y="309" class="small" text-anchor="start">kodu</text>
+<text x="616" y="150" class="label plum" text-anchor="start">External</text>
+<text x="585" y="188" class="bold plum" text-anchor="start">May be sent</text>
+<text x="585" y="225" class="small" text-anchor="start">• Numeric value</text>
+<text x="585" y="254" class="small" text-anchor="start">• Unit name</text>
+<text x="585" y="283" class="small" text-anchor="start">• Anonymous target</text>
+<text x="602" y="309" class="small" text-anchor="start">code</text>
 </g>
-<text x="400" y="414" class="body" text-anchor="middle">Özel sesini yalnız kendi hesabından açarsın.</text>
+<text x="400" y="414" class="body" text-anchor="middle">You open your private audio only from your own account.</text>
 </svg>

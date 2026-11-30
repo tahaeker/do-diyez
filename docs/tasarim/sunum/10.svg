@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-10 aciklama-10">
-  <title id="baslik-10">Kilit ve kulaklık işaretleri ne anlatır?</title>
-  <desc id="aciklama-10">Kilitli dalga şeridi, yalnızca kayıt sahibinin geçerli oturumuyla açılan özel kaydı gösterir. Kulaklık, bir bulgunun dayanağına götürür. Örnekte bulunan nota geçişinin 24,00–24,80 saniye arasındaki sesi açılır ve bulgu dinlenerek kontrol edilir.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-10 aciklama-10">
+  <title id="baslik-10">What do the lock and headphones mean?</title>
+  <desc id="aciklama-10">The locked waveform strip shows a private recording that opens only with the recording owner's valid session. The headphones lead to a finding's evidence. In the example, the audio between 24.00 and 24.80 s of the found note change opens, and the finding is checked by listening.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,25 +26,25 @@
     <pattern id="p10" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Kilit ve kulaklık işaretleri ne anlatır?</text>
+<text x="42" y="59" class="heading" text-anchor="start">What do the lock and headphones mean?</text>
 <g id="10-kilit-isareti">
 <rect x="44" y="118" width="433" height="106" rx="14" class="dark"/>
 <circle cx="88" cy="171" r="26" class="tealWash"/>
 <path transform="translate(74 157) scale(1.18)" d="M6 11V8a6 6 0 0 1 12 0v3M4 11h16v10H4zm8 4v2.5" class="tealLine"/>
-<text x="130" y="157" class="label inverse" text-anchor="start">İlk denemem</text>
+<text x="130" y="157" class="label inverse" text-anchor="start">My first attempt</text>
 <path class="waveWhite" d="M132 186v4 M143.4 183.1v9.8 M154.8 180v16 M166.2 177.1v21.8 M177.6 181.6v12.8 M189 176.4v23.2 M200.4 174.3v27.4 M211.9 178.6v18.8 M223.3 182.7v10.6 M234.7 180.6v14.8 M246.1 178.9v18.2 M257.5 176.2v23.6 M268.9 183v10 M280.3 185.9v4.2 M291.7 184.6v6.8 M303.1 182.1v11.8 M314.5 176.9v22.2 M325.9 175v26 M337.3 181.6v12.8 M348.7 184.6v6.8 M360.1 181.1v13.8 M371.6 178.9v18.2 M383 183.1v9.8 M394.4 180v16 M405.8 181.6v12.8 M417.2 183.9v8.2 M428.6 185.3v5.4 M440 186.5v3"/>
 <path d="M88 144v-42h432v36" class="line" marker-end="url(#a10)"/>
-<text x="526" y="166" class="label teal" text-anchor="start">Özel kayıt</text>
-<text x="526" y="195" class="body" text-anchor="start"><tspan x="526" dy="0">Oturum açtığında</tspan><tspan x="526" dy="26">yalnız sen dinlersin.</tspan></text>
+<text x="526" y="166" class="label teal" text-anchor="start">Private recording</text>
+<text x="526" y="195" class="body" text-anchor="start"><tspan x="526" dy="0">Only you can play it</tspan><tspan x="526" dy="26">when signed in.</tspan></text>
 </g>
 <g id="10-kulaklik-isareti">
 <rect x="44" y="295" width="433" height="119" rx="14" class="surface"/>
 <circle cx="88" cy="356" r="26" class="plumWash"/>
 <path transform="translate(74 342) scale(1.18)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="plumLine"/>
-<text x="130" y="342" class="strong" text-anchor="start">Nota geçişi 220 ms sonra</text>
-<text x="130" y="377" class="small" text-anchor="start">Kendi sesim · 24,00–24,80 sn</text>
+<text x="130" y="342" class="strong" text-anchor="start">Note change 220 ms later</text>
+<text x="130" y="377" class="small" text-anchor="start">My voice · 24.00–24.80 s</text>
 <path d="M88 330v-56h432v37" class="plumLine" marker-end="url(#a10)"/>
-<text x="526" y="338" class="label plum" text-anchor="start">Dayanağı açık bulgu</text>
-<text x="526" y="367" class="body" text-anchor="start"><tspan x="526" dy="0">Bulgunun duyulduğu</tspan><tspan x="526" dy="26">bölümü açıp dinlersin.</tspan></text>
+<text x="526" y="338" class="label plum" text-anchor="start">Finding with evidence</text>
+<text x="526" y="367" class="body" text-anchor="start"><tspan x="526" dy="0">Open and play the passage</tspan><tspan x="526" dy="26">where it is heard.</tspan></text>
 </g>
 </svg>

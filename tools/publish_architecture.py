@@ -24,10 +24,10 @@ from publish_common import (IMAGE, TABLE_RULE, browser_path, check_sequences, es
 ROOT = Path(__file__).resolve().parents[1]
 SVG_NS = "{http://www.w3.org/2000/svg}"
 SOURCE_NAME = "04-yazilim-mimarisi-ve-araclar.md"
-TITLE = "VocalScope · Yazılım Mimarisi ve Geliştirme Araçları Raporu"
+TITLE = "VocalScope · Software Architecture and Development Tools Report"
 AUTHOR = "Sude Yıldırım, Yasin Taha Eker"
-SUBJECT = "Aşama 4 · Yazılım Mimarisi ve Geliştirme Araçları"
-EDITION = re.compile(r"^\*\*(Aşama 4 · .+?)\*\*", re.MULTILINE)
+SUBJECT = "Phase 4 · Software Architecture and Development Tools"
+EDITION = re.compile(r"^\*\*(Phase 4 · .+?)\*\*", re.MULTILINE)
 # Tables with this many columns print at 11 pt; all other text stays Times 12 pt.
 DENSE_COLUMNS = 5
 
@@ -101,7 +101,7 @@ def parse_source(project):
             figures.append(figure_info(project, *image.groups()))
         elif paragraph.startswith("|"):
             tables.append(paragraph)
-    if any("İçindekiler" in s["plain"] for s in sections):
+    if any("Contents" in s["plain"] for s in sections):
         toc = False
     else:
         toc = len(sections) >= 3
@@ -188,7 +188,7 @@ def describe_figures(html, figures):
 
     def replace(match):
         figure = next(found)
-        number = re.match(r"Şekil (\d+)\.", re.sub(r"<[^>]+>", "", match[4] or ""))
+        number = re.match(r"Figure (\d+)\.", re.sub(r"<[^>]+>", "", match[4] or ""))
         ident = f' id="sekil-{number[1]}"' if number else ""
         return (f'<figure{ident}><img src="{match[1]}" alt="{esc(figure["desc"])}">'
                 f'{match[3] or ""}</figure>')
@@ -201,7 +201,7 @@ def tables_by_order(html, tables, render):
     def replace(match):
         caption, columns, inner = match[1], int(match[2]), match[3]
         widths = column_widths(next(found))
-        number = re.match(r"Tablo (\d+)\.", re.sub(r"<[^>]+>", "", caption or ""))
+        number = re.match(r"Table (\d+)\.", re.sub(r"<[^>]+>", "", caption or ""))
         return render(caption, columns, inner, widths, number[1] if number else None)
     return TABLE_HTML.sub(replace, html)
 
@@ -215,7 +215,7 @@ def colgroup(widths):
 # ---------------------------------------------------------------------------
 
 PRINT_CSS = """
-.title-block {border-top:2.2pt solid #142e36;padding-top:9mm;margin:0 0 11mm;}
+.title-block {border-top:2.2pt solid #000;padding-top:9mm;margin:0 0 11mm;}
 .title-block h1 {font-size:24pt;margin-bottom:8pt;}
 .title-block p {margin:0 0 3pt;}
 .toc-title {font-size:15pt;font-weight:bold;margin:0 0 5pt;line-height:1.3;}
@@ -248,7 +248,7 @@ def toc_html(sections, pages):
         # the heading text on the contents page.
         items.append(f'<li><span class="n">{esc(n)}</span><span class="t">{inline(title)}</span>'
                      f'<span class="p">{page}</span></li>')
-    return f'<nav class="toc" aria-label="İçindekiler"><p class="toc-title">İçindekiler</p><ol>{"".join(items)}</ol></nav>'
+    return f'<nav class="toc" aria-label="Contents"><p class="toc-title">Contents</p><ol>{"".join(items)}</ol></nav>'
 
 
 def print_table(caption, columns, inner, widths, number):
@@ -328,10 +328,10 @@ def site_figures(html, figures):
 
     def replace(match):
         figure = next(found)
-        number = re.match(r"Şekil (\d+)\.", re.sub(r"<[^>]+>", "", match[4] or ""))
+        number = re.match(r"Figure (\d+)\.", re.sub(r"<[^>]+>", "", match[4] or ""))
         ident = f' id="sekil-{number[1]}"' if number else ""
         url = esc("../" + figure["path"])
-        label = f"Şekil {number[1]}" if number else "Şekil"
+        label = f"Figure {number[1]}" if number else "Figure"
         caption = match[4] or ""
         return (f'<figure{ident}><a class="figure-image" href="{url}">'
                 f'<img src="{match[1]}" alt="{esc(figure["desc"])}" loading="lazy"></a>'
@@ -344,7 +344,7 @@ def site_table(caption, columns, inner, widths, number):
     ident = f"tablo-{number}" if number else None
     head = f'<p class="table-caption" id="{ident}">{caption}</p>' if caption is not None and ident else (
         f'<p class="table-caption">{caption}</p>' if caption is not None else "")
-    label = f'aria-labelledby="{ident}"' if ident else f'aria-label="Tablo"'
+    label = f'aria-labelledby="{ident}"' if ident else f'aria-label="Table"'
     return (f'<div class="table-block">{head}<div class="table-scroll" tabindex="0" role="region" {label}>'
             f'<table class="cols-{columns}">{colgroup(widths)}{inner}</table></div></div>')
 

@@ -195,22 +195,22 @@ FONT = 14          # sütun satırı yazı boyu
 HEAD = 15          # tablo adı
 ZONES = {
     # bölge: (arka plan, başlık dolgusu, etiket rengi)
-    "Kimlik": ("#f4f6f9", "#dde4ee", "#3c516b"),
-    "Katalog": ("#f7f5fc", "#e4def3", "#4f4277"),
-    "Referans": ("#fffaf0", "#fbe5bd", "#7a5414"),
-    "Deneme ve analiz": ("#f1f7fd", "#d3e6f8", "#1f5288"),
-    "Kanıt": ("#f0f9f5", "#cdebe0", "#1d5e4b"),
-    "Geçmiş": ("#f5f9ee", "#dfecc9", "#4a5d22"),
-    "İşletim": ("#fcf4f3", "#f3d8d3", "#8a3b2f"),
+    "Identity": ("#f4f6f9", "#dde4ee", "#3c516b"),
+    "Catalog": ("#f7f5fc", "#e4def3", "#4f4277"),
+    "Reference": ("#fffaf0", "#fbe5bd", "#7a5414"),
+    "Attempts": ("#f1f7fd", "#d3e6f8", "#1f5288"),
+    "Evidence": ("#f0f9f5", "#cdebe0", "#1d5e4b"),
+    "History": ("#f5f9ee", "#dfecc9", "#4a5d22"),
+    "Operations": ("#fcf4f3", "#f3d8d3", "#8a3b2f"),
 }
 TABLE_ZONE = {
-    "accounts": "Kimlik", "sessions": "Kimlik", "goals": "Katalog",
-    "reference_sources": "Referans", "reference_versions": "Referans", "reference_track_segments": "Referans",
-    "attempts": "Deneme ve analiz", "attempt_audio": "Deneme ve analiz", "analyses": "Deneme ve analiz",
-    "analysis_reference_inputs": "Deneme ve analiz", "analysis_track_segments": "Deneme ve analiz",
-    "evidence_windows": "Kanıt", "measurements": "Kanıt", "findings": "Kanıt",
-    "history_summaries": "Geçmiş", "summary_evidence": "Geçmiş",
-    "idempotency_records": "İşletim", "deletion_tombstones": "İşletim",
+    "accounts": "Identity", "sessions": "Identity", "goals": "Catalog",
+    "reference_sources": "Reference", "reference_versions": "Reference", "reference_track_segments": "Reference",
+    "attempts": "Attempts", "attempt_audio": "Attempts", "analyses": "Attempts",
+    "analysis_reference_inputs": "Attempts", "analysis_track_segments": "Attempts",
+    "evidence_windows": "Evidence", "measurements": "Evidence", "findings": "Evidence",
+    "history_summaries": "History", "summary_evidence": "History",
+    "idempotency_records": "Operations", "deletion_tombstones": "Operations",
 }
 PATH = "#e0662f"        # KAB-24 sorgu yolu
 PATH_ROW = "#fde6da"
@@ -381,13 +381,14 @@ E01_COLS = {
 def physical_er():
     S = schema()
     W, H = 1240, 700
-    d = Diagram("E01", "Fiziksel varlık–ilişki", "Kanıt zinciri",
-                "PostgreSQL şemasında bir bulgudan hesaba giden kanıt zinciri; tablo, sütun, tür ve anahtarlar "
-                "veri-modeli.sql dosyasından üretilir. findings, measurements ve evidence_windows sahip, deneme "
-                "ve analiz kimliğini birlikte taşıyan bileşik yabancı anahtarlarla bağlanır, analyses özgün "
-                "sesin süresini attempt_audio üzerinden sabitler ve attempts ile attempt_audio ertelenmiş ters "
-                "FK ile bire birdir. Turuncu yol KAB-24 sorgusunun bulgu, ölçüm, aralık, analiz, ses, deneme ve "
-                "hesap birleşimidir; analiz başına en çok bir referans girdisi reference_versions sürümüne bağlanır.",
+    d = Diagram("E01", "Entity–relationship", "Evidence chain",
+                "The evidence chain from a finding to an account in the PostgreSQL schema; tables, columns, types "
+                "and keys are generated from veri-modeli.sql. findings, measurements and evidence_windows are "
+                "linked by composite foreign keys that carry the owner, attempt and analysis IDs together, "
+                "analyses pins the duration of the original audio through attempt_audio, and attempts and "
+                "attempt_audio are one-to-one through a deferred reverse FK. The orange path is the KAB-24 query "
+                "join of finding, measurement, window, analysis, audio, attempt and account; at most one "
+                "reference input per analysis links to a reference_versions version.",
                 H, width=W)
     cols = {k: v or [c.name for c in S[k].columns] for k, v in E01_COLS.items()}
     width = lambda names: max(natural_width(S, n, cols[n]) for n in names)
@@ -450,11 +451,11 @@ def physical_er():
 
     # Lejant
     lx = 520
-    d.text(lx, 36, "PK birincil · FKn aynı numaralı sütunlar tek bileşik FK · UK benzersiz · NN boş olamaz",
+    d.text(lx, 36, "PK primary · FKn columns with the same number form one composite FK · UK unique · NN not null",
            14, color=MUTED)
     d.items.append(f'<line x1="{lx + 4}" y1="56" x2="{lx + 40}" y2="56" stroke="{PATH}" stroke-width="8" '
                    f'stroke-opacity="0.38" stroke-linecap="round"/>')
-    d.text(lx + 50, 61, "KAB-24 sorgu yolu: bulgu → ölçüm → aralık → analiz → ses → deneme → hesap", 14)
+    d.text(lx + 50, 61, "KAB-24 query path: finding → measurement → window → analysis → audio → attempt → account", 14)
 
     checks = [
         ("analyses", r"start_ms >= 0 AND end_ms > start_ms AND end_ms <= attempt_duration_ms",
@@ -463,7 +464,7 @@ def physical_er():
          ["evidence_windows:", "   analysis_start_ms ≤ start_ms < end_ms ≤ analysis_end_ms"]),
         ("evidence_windows", r"num_nonnulls\(reference_version_id, reference_duration_ms, reference_start_ms, "
                              r"reference_end_ms\) IN \(0, 4\)",
-         ["   dört reference_* alanı ya hep boş ya hep dolu"]),
+         ["   the four reference_* fields are all null or all set"]),
         ("evidence_windows", r"reference_start_ms >= 0 AND reference_end_ms > reference_start_ms "
                              r"AND reference_end_ms <= reference_duration_ms",
          ["   0 ≤ reference_start_ms < reference_end_ms", "   reference_end_ms ≤ reference_duration_ms"]),
@@ -472,7 +473,7 @@ def physical_er():
         ("analysis_reference_inputs", r"reference_anchor_ms >= 0 AND reference_anchor_ms < reference_duration_ms",
          ["   0 ≤ reference_anchor_ms < reference_duration_ms"]),
         ("measurements", r"code = 'transition_delay' AND unit = 'ms'",
-         ["measurements: code ile unit eşleşir (transition_delay → ms)"]),
+         ["measurements: code and unit match (transition_delay → ms)"]),
     ]
     nx, ny = 16, AN.bottom + 24
     nw = AU.right + 26 - nx
@@ -480,7 +481,7 @@ def physical_er():
     for tname, pattern, textlines in checks:
         require_check(S[tname], pattern)
         lines += textlines
-    d.note_on(nx, ny, nw, "CHECK kısıtları (veri-modeli.sql)", *lines, size=14)
+    d.note_on(nx, ny, nw, "CHECK constraints (veri-modeli.sql)", *lines, size=14)
     d.write()
 
 
@@ -503,96 +504,97 @@ def _store(d, x, y, w, sid, label, sub=None, *, h=52):
 
 def external_dfd():
     W, H = 1240, 700
-    d = Diagram("E02", "Veri akışı", "Dış açıklama sınırı",
-                "Gane–Sarson düzey 1 veri akışı: sunucu ölçümü ve kesiti PostgreSQL'den seçer, izin listesi "
-                "kataloğuyla yeni bir yük kurar ve dış açıklama hizmetine yalnız goalCode ve "
-                "transitionDelay{value, unit} alanlarını gönderir, örneğin {\"goalCode\":\"note_transition\","
-                "\"transitionDelay\":{\"value\":220,\"unit\":\"ms\"}}. Veri depoları DS1–DS4 olarak "
-                "adlandırılır. Dönen önerilen metin JSON olarak gelir ve gönderilen ölçüyle "
-                "doğrulanır; aykırı değer veya yön atılır, 4 saniyelik süre aşımı ya da kapalı hizmet yerel "
-                "şablona düşer. Özel ses Garage'dan yalnız yetkili kesit olarak aynı kökenden sunulur, "
-                "denetim günlüğü içerik değil anonim sayaç tutar.", H, width=W)
-    d.text(470, 36, "Gane–Sarson: yuvarlak kutu süreç · açık uçlu kutu veri deposu · gölgeli kutu dış varlık",
+    d = Diagram("E02", "Data flow", "External explanation boundary",
+                "Gane–Sarson level 1 data flow: the server selects the measurement and clip from PostgreSQL, "
+                "builds a new payload with the allow-list catalogue, and sends the external explanation "
+                "service only the goalCode and transitionDelay{value, unit} fields, for example "
+                "{\"goalCode\":\"note_transition\",\"transitionDelay\":{\"value\":220,\"unit\":\"ms\"}}. "
+                "The data stores are named DS1–DS4. The suggested text comes back as JSON and is checked "
+                "against the measurement that was sent; an inconsistent value or direction is discarded, and a "
+                "4-second timeout or a disabled service falls back to the local template. Private audio is "
+                "served from Garage only as an authorised clip from the same origin; the audit log keeps "
+                "anonymous counters, not content.", H, width=W)
+    d.text(470, 36, "Gane–Sarson: rounded box process · open-ended box data store · shadowed box external entity",
            14, color=MUTED)
-    d.text(470, 58, "Kesik kırmızı çerçeve: VocalScope güven sınırı. Dış hizmete giden tek akış izinli yüktür.",
+    d.text(470, 58, "Dashed red frame: VocalScope trust boundary. The only flow to the external service is the allowed payload.",
            14, color=MUTED)
-    d.trust_boundary(212, 86, 806, 606, "VocalScope güven sınırı (sunucu ve özel depolar)")
+    d.trust_boundary(212, 86, 806, 606, "VocalScope trust boundary (server and private stores)")
     pw, ph = 190, 92
     P = {"1.0": (250, 214), "2.0": (540, 214), "3.0": (800, 214), "5.0": (540, 364), "6.0": (250, 512),
          "4.0": (800, 512)}
-    labels = {"1.0": ["Kesit ve", "ölçüm seç"], "2.0": ["İzin listesiyle", "yük kur"],
-              "3.0": ["Dış çağrı", "(süre sınırı 4 s)"], "4.0": ["Yanıtı", "doğrula"],
-              "5.0": ["Yerel", "şablon"], "6.0": ["Açıklamayı ve kanıt", "bağlantısını sun"]}
+    labels = {"1.0": ["Select clip and", "measurement"], "2.0": ["Build payload", "with allow-list"],
+              "3.0": ["External call", "(time limit 4 s)"], "4.0": ["Verify", "the response"],
+              "5.0": ["Local", "template"], "6.0": ["Present explanation", "and clip link"]}
     for k, (x, y) in P.items():
         d.dfd_process(x, y, pw, ph, k, labels[k], fill=TEAL if k in ("5.0", "6.0") else BLUE)
-    _store(d, 250, 120, 250, "DS1", "PostgreSQL", "ölçümler, bulgular, aralıklar")
-    _store(d, 540, 120, 250, "DS3", "İzin listesi kataloğu", "hedef kodu, ölçü adı, birim")
-    _store(d, 250, 636, 230, "DS2", "Garage", "özel ses (attempt-audio)")
-    _store(d, 760, 636, 230, "DS4", "Denetim günlüğü", "anonim sayaçlar, içerik yok")
-    d.dfd_external(22, 330, 168, 80, "Kayıt sahibi", "(tarayıcı)")
-    d.dfd_external(1058, 214, 160, 92, "Dış açıklama", "hizmeti")
+    _store(d, 250, 120, 250, "DS1", "PostgreSQL", "measurements, findings")
+    _store(d, 540, 120, 250, "DS3", "Allow-list catalogue", "goal code, measure name, unit")
+    _store(d, 250, 636, 230, "DS2", "Garage", "private audio")
+    _store(d, 760, 636, 230, "DS4", "Audit log", "anonymous counters")
+    d.dfd_external(22, 330, 168, 80, "Recording owner", "(browser)")
+    d.dfd_external(1058, 214, 160, 92, "External", "explanation", "service")
 
     def L(x, y, text, anchor="middle", size=15):
         d.label(x, y, text, size, anchor=anchor)
 
     # Kayıt sahibi ↔ süreçler
     d.data_flow([(150, 330), (150, 252), (250, 252)])
-    L(142, 228, "açıklama isteği", "end", 14)
+    L(142, 228, "explanation request", "end", 14)
     L(142, 245, "(findingId)", "end", 14)
     d.data_flow([(250, 576), (62, 576), (62, 415)])
-    L(70, 470, "açıklama metni,", "start", 14)
-    L(70, 487, "kesit bağlantısı", "start", 14)
-    L(70, 504, "(/api/v1 yolu)", "start", 14)
+    L(70, 470, "explanation text,", "start", 14)
+    L(70, 487, "clip link", "start", 14)
+    L(70, 504, "(/api/v1 path)", "start", 14)
     # Depolardan okuma
     d.data_flow([(345, 172), (345, 214)])
-    L(353, 199, "yetkili ölçüm", "start", 14)
+    L(353, 199, "authorised measurement", "start", 14)
     d.data_flow([(665, 172), (665, 214)])
-    L(673, 199, "izinli alanlar", "start", 14)
+    L(673, 199, "allowed fields", "start", 14)
     # Ana hat
     d.data_flow([(440, 252), (540, 252)])
-    L(490, 244, "seçili ölçüm", size=14)
+    L(490, 244, "selected measurement", size=14)
     d.data_flow([(730, 252), (800, 252)])
-    L(765, 244, "izinli yük", size=14)
+    L(765, 244, "allowed payload", size=14)
     # Sınırı geçen akışlar
     d.data_flow([(990, 240), (1058, 240)])
     L(1138, 166, "goalCode,", size=15)
     L(1138, 186, "transitionDelay{value, unit}", size=15)
-    L(1138, 204, "(yalnız dışa)", size=14)
+    L(1138, 204, "(outbound only)", size=14)
     d.data_flow([(1058, 284), (990, 284)])
-    L(1138, 330, "önerilen metin", size=15)
+    L(1138, 330, "suggested text", size=15)
     L(1138, 349, "(JSON)", size=15)
     # Süre aşımı, doğrulama, ret
     d.data_flow([(830, 306), (830, 396), (730, 396)])
-    L(838, 334, "süre aşımı (4 s)", "start", 14)
-    L(838, 351, "veya hata", "start", 14)
+    L(838, 334, "timeout (4 s)", "start", 14)
+    L(838, 351, "or error", "start", 14)
     d.data_flow([(960, 306), (960, 512)])
-    L(952, 420, "önerilen metin,", "end", 14)
-    L(952, 437, "gönderilen ölçü", "end", 14)
+    L(952, 420, "suggested text,", "end", 14)
+    L(952, 437, "measurement sent", "end", 14)
     d.data_flow([(800, 534), (764, 534), (764, 428), (730, 428)])
-    L(772, 484, "aykırı değer/yön → at", "start", 14)
+    L(772, 484, "inconsistent value/direction → discard", "start", 14)
     d.data_flow([(635, 306), (635, 364)])
-    L(643, 340, "hizmet kapalı", "start", 14)
+    L(643, 340, "service disabled", "start", 14)
     # Yerel yol
     d.data_flow([(410, 306), (410, 382), (540, 382)])
-    L(475, 374, "geçerli yerel ölçüm", size=14)
+    L(475, 374, "valid local measurement", size=14)
     d.data_flow([(540, 436), (380, 436), (380, 512)])
-    L(460, 456, "yerel açıklama", size=14)
+    L(460, 456, "local explanation", size=14)
     d.data_flow([(290, 306), (290, 512)])
-    L(298, 404, "kesit", "start", 14)
-    L(298, 421, "aralığı", "start", 14)
+    L(298, 404, "clip", "start", 14)
+    L(298, 421, "window", "start", 14)
     d.data_flow([(800, 572), (440, 572)])
-    L(620, 564, "doğrulanmış metin", size=14)
+    L(620, 564, "verified text", size=14)
     # Ses ve sayaçlar
     d.data_flow([(345, 636), (345, 604)])
-    L(355, 626, "yetkili kesit (aynı köken)", "start", 14)
+    L(355, 626, "authorised clip (same origin)", "start", 14)
     d.data_flow([(895, 604), (895, 636)])
-    L(903, 626, "kabul/ret sayacı", "start", 14)
+    L(903, 626, "accept/reject counter", "start", 14)
     d.data_flow([(700, 456), (700, 662), (760, 662)])
-    L(708, 604, "düşüş sayacı", "start", 14)
+    L(708, 604, "fallback counter", "start", 14)
     # Yasak alanlar
-    d.note_on(1026, 392, 196, "Sınırı geçmez:", "ham ses, döküm,", "serbest hedef metni,", "dosya adı, zaman",
-              "aralığı, kimlikler,", "bağlantılar", size=14, fill="#fff0ee")
-    d.note_on(1026, 540, 196, "Örnek yük (tam biçim):", '{"goalCode":', '"note_transition",',
+    d.note_on(1026, 392, 196, "Never crosses:", "raw audio, transcript,", "free goal text,", "file name, time",
+              "interval, IDs,", "links", size=14, fill="#fff0ee")
+    d.note_on(1026, 540, 196, "Example payload (exact form):", '{"goalCode":', '"note_transition",',
               '"transitionDelay":', '{"value":220,', '"unit":"ms"}}', size=14)
     d.write()
 
@@ -601,7 +603,7 @@ def external_dfd():
 # E03 ve E03b · 18 tablonun tamamı (iki levha)
 # ---------------------------------------------------------------------------
 
-LEGEND = "PK birincil · FKn aynı numaralı sütunlar tek bileşik FK (SQL sırası) · UK benzersiz · NN boş olamaz"
+LEGEND = "PK primary · FKn same-number columns = one composite FK (SQL order) · UK unique · NN not null"
 
 
 def zone_poly(d, points, zone, label=None, at=None):
@@ -614,13 +616,14 @@ def zone_poly(d, points, zone, label=None, at=None):
 def all_tables_1():
     S = schema()
     W, H = 900, 1176
-    d = Diagram("E03", "Fiziksel varlık–ilişki", "18 tablo (1/2): kimlik, referans, deneme",
-                "PostgreSQL şemasının 18 tablosundan kimlik, katalog, referans ve deneme-analiz bölgelerindeki "
-                "11 tablo bütün sütunları, SQL türleri ve PK, FK, UK, NN işaretleriyle; içerik veri-modeli.sql "
-                "dosyasından üretilir. accounts oturumların, denemelerin ve yüklenen referansların sahibidir; "
-                "attempts ile attempt_audio bire bir bağlıdır, analyses sesin süresini bileşik FK ile sabitler, "
-                "analiz izi ve en çok bir referans girdisi analize, referans iz parçaları reference_versions "
-                "sürümüne bağlanır. Kanıt, geçmiş ve işletim tabloları E03b levhasındadır.", H, width=W)
+    d = Diagram("E03", "Entity–relationship", "18 tables (1/2): identity, reference, attempt",
+                "Of the 18 tables of the PostgreSQL schema, the 11 tables in the identity, catalog, reference and "
+                "attempt-analysis zones, with all columns, SQL types and PK, FK, UK, NN marks; the content is "
+                "generated from veri-modeli.sql. accounts owns sessions, attempts and uploaded references; "
+                "attempts and attempt_audio are one-to-one, analyses pins the audio duration with a composite FK, "
+                "the analysis trace and at most one reference input link to the analysis, and the reference "
+                "track segments link to a reference_versions version. The evidence, history and operations "
+                "tables are on plate E03b.", H, width=W)
     T = {}
     full = lambda n: [c.name for c in S[n].columns]
     nw = lambda n: natural_width(S, n)
@@ -629,8 +632,8 @@ def all_tables_1():
                              "analysis_reference_inputs"))
     xl, xr = 66, W - 60 - wr
     # Üst bant: Katalog ve Kimlik
-    zone_box(d, 10, 88, 250, 160, "Katalog")
-    zone_box(d, 268, 88, W - 10 - 268, 160, "Kimlik")
+    zone_box(d, 10, 88, 250, 160, "Catalog")
+    zone_box(d, 268, 88, W - 10 - 268, 160, "Identity")
     T["goals"] = draw_table(d, S, "goals", 20, 112, 230)
     ga = nw("accounts")
     T["accounts"] = draw_table(d, S, "accounts", 282, 112, ga)
@@ -639,8 +642,8 @@ def all_tables_1():
     yz = 266
     ref_bottom = 838
     zone_poly(d, [(10, yz), (xr - 20, yz), (xr - 20, ref_bottom + 12), (W - 10, ref_bottom + 12),
-                  (W - 10, H - 46), (10, H - 46)], "Deneme ve analiz")
-    zone_box(d, xr - 12, yz, W - 10 - (xr - 12), ref_bottom - yz, "Referans", right=True)
+                  (W - 10, H - 46), (10, H - 46)], "Attempts")
+    zone_box(d, xr - 12, yz, W - 10 - (xr - 12), ref_bottom - yz, "Reference", right=True)
     y = yz + 26
     for n in ("attempts", "attempt_audio", "analyses", "analysis_track_segments"):
         T[n] = draw_table(d, S, n, xl, y, wl)
@@ -688,23 +691,24 @@ def all_tables_1():
          tag_at=(RI.right + 4, RI.ry("reference_version_id") + 18, "start"))
     R.check("E03")
     d.text(14, H - 24, LEGEND, 14, color=MUTED)
-    d.text(14, H - 6, "E03b: kanıt, geçmiş ve işletim tabloları accounts, goals, reference_versions, analyses "
-                      "ve analysis_reference_inputs tablolarına bağlanır.", 14, color=MUTED)
+    d.text(14, H - 6, "E03b: the evidence, history and operations tables link to accounts, goals, reference_versions, "
+                      "analyses and analysis_reference_inputs.", 14, color=MUTED)
     d.write()
 
 
 def all_tables_2():
     S = schema()
     W, H = 1240, 700
-    d = Diagram("E03b", "Fiziksel varlık–ilişki", "18 tablo (2/2): kanıt, geçmiş, işletim",
-                "PostgreSQL şemasının kalan 7 tablosu, kanıt, geçmiş ve işletim bölgeleri, bütün sütunları, SQL "
-                "türleri ve PK, FK, UK, NN işaretleriyle; içerik veri-modeli.sql dosyasından üretilir. "
-                "evidence_windows analize ve isteğe bağlı referans girdisine, measurements aralığa, findings "
-                "ölçüme bileşik FK ile bağlanır; summary_evidence özeti ve bulguyu aynı sahibin aynı denemesinde "
-                "birleştirir. Kesik çerçeveli tablolar E03 levhasındaki hedeflerin yalnız birincil anahtarıdır.",
+    d = Diagram("E03b", "Entity–relationship", "18 tables (2/2): evidence, history, operations",
+                "The remaining 7 tables of the PostgreSQL schema, in the evidence, history and operations zones, "
+                "with all columns, SQL types and PK, FK, UK, NN marks; the content is generated from "
+                "veri-modeli.sql. evidence_windows links to the analysis and the optional reference input, "
+                "measurements to the window, and findings to the measurement by composite FKs; summary_evidence "
+                "joins the summary and the finding within the same owner's same attempt. Tables with dashed "
+                "frames show only the primary key of targets on plate E03.",
                 H, width=W)
     d.text(560, 36, LEGEND, 14, color=MUTED)
-    d.text(560, 58, "Kesik çerçeve: E03'teki hedef tablo. resource_id, scope_id, result_id FK değildir.", 14,
+    d.text(760, 58, "Dashed: E03 target table. resource_id, scope_id, result_id are not FKs.", 14,
            color=MUTED)
     T = {}
     nw = lambda n, stub=False: natural_width(S, n, [S[n].pk[0]] if stub else None, stub=stub)
@@ -722,7 +726,7 @@ def all_tables_2():
         return draw_table(d, S, name, x, y, w, [S[name].pk[0]], stub="E03")
 
     T["accounts"] = stub("accounts", x1, 96, w1)
-    zone_box(d, x1 - 12, 166, w1 + 24, 384, "İşletim")
+    zone_box(d, x1 - 12, 166, w1 + 24, 384, "Operations")
     T["idempotency_records"] = draw_table(d, S, "idempotency_records", x1, 196, w1)
     T["deletion_tombstones"] = draw_table(d, S, "deletion_tombstones", x1, T["idempotency_records"].bottom + 16, w1)
     assert T["deletion_tombstones"].bottom <= 550 - 8
@@ -730,16 +734,16 @@ def all_tables_2():
     T["reference_versions"] = stub("reference_versions", x1, T["goals"].bottom + 16, w1)
     T["analyses"] = stub("analyses", x2, 96, w2)
     T["analysis_reference_inputs"] = stub("analysis_reference_inputs", x2, 158, w2)
-    zone_box(d, x2 - 12, 220, w2 + 24, 372, "Geçmiş")
+    zone_box(d, x2 - 12, 220, w2 + 24, 372, "History")
     T["history_summaries"] = draw_table(d, S, "history_summaries", x2, 246, w2)
     T["summary_evidence"] = draw_table(d, S, "summary_evidence", x2, T["history_summaries"].bottom + 16, w2)
     assert T["summary_evidence"].bottom <= 592 - 8
-    zone_box(d, x3 - 12, 86, w3 + 24, 606, "Kanıt")
+    zone_box(d, x3 - 12, 86, w3 + 24, 606, "Evidence")
     T["evidence_windows"] = draw_table(d, S, "evidence_windows", x3, 112, w3)
     T["measurements"] = draw_table(d, S, "measurements", x3, T["evidence_windows"].bottom + 16, w3)
     T["findings"] = draw_table(d, S, "findings", x3, T["measurements"].bottom + 16, w3)
     assert T["findings"].bottom <= 692 - 6, T["findings"].bottom
-    R = Router(S, set(T), [n for n in T if TABLE_ZONE[n] in ("Kanıt", "Geçmiş", "İşletim")])
+    R = Router(S, set(T), [n for n in T if TABLE_ZONE[n] in ("Evidence", "History", "Operations")])
     A, G, RV = T["accounts"], T["goals"], T["reference_versions"]
     IR, DT = T["idempotency_records"], T["deletion_tombstones"]
     N, RI, HS, SE = T["analyses"], T["analysis_reference_inputs"], T["history_summaries"], T["summary_evidence"]

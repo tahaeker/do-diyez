@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="900" viewBox="0 0 940 900" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">A14 · CI/CD · CI/CD hattı ve kalite kapıları</title>
-<desc id="aciklama">Her PR'de lint, birim, sözleşme, göç, uçtan uca, güvenlik ve imaj derleme işleri paralel çalışır ve hepsi zorunlu durum denetimidir. main'e birleşme imajı GHCR'ye özetle iter, staging'e SSH ile dağıtır ve duman testi koşar. v* etiketi elle onaydan sonra aynı özeti üretime çıkarır; sağlık denetimi başarısızsa önceki özete otomatik döner.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="900" viewBox="0 0 940 900" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">A14 · CI/CD · CI/CD pipeline and quality gates</title>
+<desc id="aciklama">On every PR, the lint, unit, contract, migration, end-to-end, security and image-build jobs run in parallel, and all are required status checks. A merge to main pushes the image to GHCR by digest, deploys to staging over SSH and runs a smoke test. After manual approval, a v* tag promotes the same digest to production; if the health check fails, it rolls back automatically to the previous digest.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -15,106 +15,107 @@
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="940" height="900" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
 <text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A14 · CI/CD</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">CI/CD hattı ve kalite kapıları</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">CI/CD pipeline and quality gates</text>
 <polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="20" y="96" width="280" height="40" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="160" y="122" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">PR açıldığında</text>
+<text x="160" y="122" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">On PR open</text>
 <rect x="330" y="96" width="280" height="40" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="470" y="122" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">main'e birleşmede</text>
+<text x="470" y="122" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">On merge to main</text>
 <rect x="640" y="96" width="280" height="40" rx="8" fill="#e3f4e1" stroke="#344e6e" stroke-width="1.7"/>
-<text x="780" y="122" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">v* etiketinde</text>
+<text x="780" y="122" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">On v* tag</text>
 <rect x="40" y="160" width="260" height="70" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="170" y="188.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">lint</text>
 <text x="170" y="212.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ruff, mypy, eslint, tsc</text>
 <rect x="40" y="244" width="260" height="70" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="170" y="272.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">birim</text>
+<text x="170" y="272.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">unit</text>
 <text x="170" y="296.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">pytest, vitest</text>
 <rect x="40" y="328" width="260" height="70" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="170" y="356.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">sözleşme</text>
+<text x="170" y="356.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">contract</text>
 <text x="170" y="380.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Spectral, oasdiff, Schemathesis</text>
 <rect x="40" y="412" width="260" height="70" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="170" y="430.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">göç</text>
+<text x="170" y="430.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">migration</text>
 <text x="170" y="454.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">alembic upgrade/downgrade,</text>
 <text x="170" y="474.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">postgres:18</text>
 <rect x="40" y="496" width="260" height="70" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="170" y="514.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">uçtan uca</text>
+<text x="170" y="514.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">end-to-end</text>
 <text x="170" y="538.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Playwright + axe; Chromium,</text>
 <text x="170" y="558.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">WebKit</text>
 <rect x="40" y="580" width="260" height="70" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="170" y="608.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">güvenlik</text>
+<text x="170" y="608.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">security</text>
 <text x="170" y="632.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Trivy fs, pip-audit, pnpm audit</text>
 <rect x="40" y="664" width="260" height="70" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="170" y="692.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">imaj derleme</text>
-<text x="170" y="716.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">api, worker; itme yok</text>
+<text x="170" y="692.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">image build</text>
+<text x="170" y="716.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">api, worker; no push</text>
 <polyline points="30,160 30,734" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
-<text x="36" y="760" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">paralel; hepsi zorunlu</text>
+<text x="36" y="760" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">parallel; all required</text>
 <rect x="20" y="778" width="280" height="84" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="160" y="814.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kapı: birleştirme</text>
-<text x="160" y="838.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">7 denetim yeşil + diğer üyenin onayı</text>
+<text x="160" y="804.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Gate: merge</text>
+<text x="160" y="828.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">7 checks green + the other member's</text>
+<text x="160" y="848.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">approval</text>
 <rect x="350" y="160" width="260" height="84" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="480" y="185.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">imajı it</text>
-<text x="480" y="209.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">GHCR, cosign imzası;</text>
-<text x="480" y="229.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">özet kaydedilir</text>
+<text x="480" y="185.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">push image</text>
+<text x="480" y="209.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">GHCR, cosign signature;</text>
+<text x="480" y="229.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">digest recorded</text>
 <rect x="350" y="276" width="260" height="84" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="480" y="301.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">staging dağıtımı</text>
+<text x="480" y="301.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">staging deployment</text>
 <text x="480" y="325.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">SSH: docker compose pull;</text>
 <text x="480" y="345.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">up -d --wait</text>
 <polyline points="480,244 480,276" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="350" y="392" width="260" height="84" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="480" y="417.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">duman testi</text>
+<text x="480" y="417.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">smoke test</text>
 <text x="480" y="441.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Playwright @smoke,</text>
-<text x="480" y="461.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">staging.&lt;alan-adı&gt;</text>
+<text x="480" y="461.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">staging.&lt;domain&gt;</text>
 <polyline points="480,360 480,392" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="330" y="518" width="280" height="84" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="470" y="554.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kapı: staging yeşil</text>
-<text x="470" y="578.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">duman testi geçmezse etiket açılmaz</text>
+<text x="470" y="554.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Gate: staging green</text>
+<text x="470" y="578.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">no tag if the smoke test fails</text>
 <polyline points="480,476 480,518" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="660" y="160" width="260" height="84" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="790" y="185.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">elle onay</text>
+<text x="790" y="185.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">manual approval</text>
 <text x="790" y="209.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">GitHub Environment production;</text>
-<text x="790" y="229.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">onaylayan diğer üye</text>
+<text x="790" y="229.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">approved by the other member</text>
 <rect x="660" y="276" width="260" height="84" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="790" y="301.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">göç</text>
-<text x="790" y="325.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">migrate işi; genişlet-daralt uyumlu</text>
-<text x="790" y="345.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">şema</text>
+<text x="790" y="301.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">migration</text>
+<text x="790" y="325.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">migrate job; expand-contract</text>
+<text x="790" y="345.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">compatible schema</text>
 <polyline points="790,244 790,276" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="660" y="392" width="260" height="84" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="790" y="417.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">üretim dağıtımı</text>
-<text x="790" y="441.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">aynı özet;</text>
+<text x="790" y="417.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">production deployment</text>
+<text x="790" y="441.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">same digest;</text>
 <text x="790" y="461.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">up -d --wait</text>
 <polyline points="790,360 790,392" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="660" y="508" width="260" height="84" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="790" y="543.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">sağlık denetimi</text>
-<text x="790" y="567.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">/healthz ve duman testi, 5 dk</text>
+<text x="790" y="543.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">health check</text>
+<text x="790" y="567.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">/healthz and smoke test, 5 min</text>
 <polyline points="790,476 790,508" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polygon points="790,617 809,630 790,643 771,630" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="790,592 790,617" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="660" y="684" width="120" height="56" rx="8" fill="#e3f4e1" stroke="#344e6e" stroke-width="1.7"/>
-<text x="720" y="717.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">sürüm notu</text>
+<text x="720" y="717.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">release notes</text>
 <rect x="800" y="684" width="120" height="56" rx="8" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
-<text x="860" y="717.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">geri dönüş</text>
+<text x="860" y="717.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">rollback</text>
 <polyline points="771,630 720,630 720,684" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="712" y="664" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[yeşil]</text>
+<text x="712" y="664" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[green]</text>
 <polyline points="809,630 860,630 860,684" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="868" y="664" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[hata]</text>
+<text x="868" y="664" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[failure]</text>
 <polygon points="640,764 905,764 920,779 920,888 640,888" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="905,764 905,779 920,779" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="652" y="788" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Otomatik geri dönüş</text>
-<text x="652" y="808" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Geri dönüş önceki imaj özetini</text>
-<text x="652" y="828" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">yeniden başlatır; şema</text>
-<text x="652" y="848" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">genişlet-daralt kuralıyla eski sürüme</text>
-<text x="652" y="868" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">uyumlu kalır.</text>
+<text x="652" y="788" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Automatic rollback</text>
+<text x="652" y="808" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Rollback restarts the previous image</text>
+<text x="652" y="828" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">digest; with the expand-contract rule</text>
+<text x="652" y="848" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">the schema stays compatible with</text>
+<text x="652" y="868" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">the old version.</text>
 <polyline points="315,146 315,880" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <polyline points="625,146 625,880" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <polyline points="300,116 330,116" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="610,116 640,116" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polygon points="330,638 595,638 610,653 610,782 330,782" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="595,638 595,653 610,653" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="342" y="662" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Tedarik zinciri</text>
-<text x="342" y="682" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Bütün aksiyonlar tam commit</text>
-<text x="342" y="702" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">SHA'sıyla sabittir; güncellemeleri</text>
-<text x="342" y="722" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Dependabot açar. Sırlar GitHub</text>
-<text x="342" y="742" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Environments'ta, ortam başına</text>
-<text x="342" y="762" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">ayrıdır.</text>
+<text x="342" y="662" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Supply chain</text>
+<text x="342" y="682" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">All actions are pinned by full commit</text>
+<text x="342" y="702" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">SHA; Dependabot opens the</text>
+<text x="342" y="722" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">updates. Secrets live in GitHub</text>
+<text x="342" y="742" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Environments, separate for each</text>
+<text x="342" y="762" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">environment.</text>
 </g>
 </svg>

@@ -280,7 +280,7 @@ class Diagram:
         self._extra_markers = []
         self.items = [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-            f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">',
+            f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="baslik aciklama" xml:lang="en">',
             f'<title id="baslik">{code} · {escape(kind)} · {escape(title)}</title>',
             f'<desc id="aciklama">{escape(desc)}</desc>',
             f'''<defs>
@@ -298,7 +298,7 @@ class Diagram:
         ]
         self.number = number
         self.rect(0, 0, width, height, PAPER, stroke="none")
-        upper_kind = kind.replace("i", "İ").upper()
+        upper_kind = kind.upper()
         self.text(25, 29, f"{code} · {upper_kind}", size=15, weight=700, color=MUTED)
         self.text(25, 60, title, size=29, weight=700)
         self.line([(25, 77), (width - 25, 77)], color="#cfdae7", width=1)

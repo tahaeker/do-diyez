@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-12 aciklama-12">
-  <title id="baslik-12">Aynı nota geçişini iki seste nasıl dinlerim?</title>
-  <desc id="aciklama-12">Kendi kaydındaki kesit 24,00–24,80 saniye, şarkıdaki eşlenen kesit 40,00–40,80 saniyedir. Her oynatma şeridi kendi kaynağının zamanını gösterir. Şarkı ikinci notaya kendi kesitinin başında, sen ise kendi kesitinin başlangıcından 220 milisaniye sonra, 24,22 saniyede geçersin.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-12 aciklama-12">
+  <title id="baslik-12">Hearing the note change in both voices</title>
+  <desc id="aciklama-12">The clip in your own recording is 24.00–24.80 s; the matched clip in the song is 40.00–40.80 s. Each playback strip shows its own source's time. The song reaches the second note at the start of its clip, while you reach it 220 ms after the start of yours, at 24.22 s.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,37 +26,37 @@
     <pattern id="p12" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="480" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Aynı nota geçişini iki seste nasıl dinlerim?</text>
+<text x="42" y="59" class="heading" text-anchor="start">Hearing the note change in both voices</text>
 <g id="12-sesim">
 <rect x="43" y="94" width="714" height="133" rx="13" class="tealWash"/>
 <circle cx="74" cy="124" r="17" class="tealFill"/>
 <path transform="translate(61 111) scale(1.05)" d="M9 5l11 7-11 7Z" class="whiteLine"/>
-<text x="104" y="132" class="label teal" text-anchor="start">Kendi sesim</text>
+<text x="104" y="132" class="label teal" text-anchor="start">My voice</text>
 <path d="M196 185L703 185" class="guide"/>
 <path d="M196 171h139v-22h368" class="tealLine"/>
 <path d="M196 172L196 190" class="tealLine"/>
 <path d="M335 150L335 193" class="tealLine"/>
 <path d="M703 152L703 190" class="tealLine"/>
 <circle cx="335" cy="149" r="5" class="tealFill"/>
-<text x="173" y="212" class="small" text-anchor="start">24,00 sn</text>
-<text x="335" y="212" class="bold teal" text-anchor="middle">24,22 sn</text>
-<text x="707" y="212" class="small" text-anchor="end">24,80 sn</text>
-<text x="360" y="135" class="small teal" text-anchor="start">İkinci nota burada başlıyor</text>
+<text x="173" y="212" class="small" text-anchor="start">24.00 s</text>
+<text x="335" y="212" class="bold teal" text-anchor="middle">24.22 s</text>
+<text x="707" y="212" class="small" text-anchor="end">24.80 s</text>
+<text x="360" y="135" class="small teal" text-anchor="start">Note 2 starts here</text>
 </g>
 <g id="12-sarki">
 <rect x="43" y="247" width="714" height="133" rx="13" class="plumWash"/>
 <circle cx="74" cy="277" r="17" class="plumFill"/>
 <path transform="translate(61 264) scale(1.05)" d="M9 5l11 7-11 7Z" class="whiteLine"/>
-<text x="104" y="285" class="label plum" text-anchor="start">Şarkı</text>
+<text x="104" y="285" class="label plum" text-anchor="start">Song</text>
 <path d="M196 338L703 338" class="guide"/>
 <path d="M196 324v-22h507" class="plumDash"/>
 <path d="M196 302L196 346" class="plumLine"/>
 <path d="M703 306L703 344" class="plumLine"/>
 <circle cx="196" cy="302" r="5" class="plumFill"/>
-<text x="170" y="364" class="bold plum" text-anchor="start">40,00 sn</text>
-<text x="707" y="364" class="small" text-anchor="end">40,80 sn</text>
-<text x="220" y="288" class="small plum" text-anchor="start">İkinci nota burada başlıyor</text>
+<text x="170" y="364" class="bold plum" text-anchor="start">40.00 s</text>
+<text x="707" y="364" class="small" text-anchor="end">40.80 s</text>
+<text x="220" y="288" class="small plum" text-anchor="start">Note 2 starts here</text>
 </g>
 <rect x="43" y="400" width="714" height="50" rx="11" class="dark"/>
-<text x="400" y="431" class="strong inverse" text-anchor="middle">Kendi sesin ikinci notaya 220 ms sonra geçiyor.</text>
+<text x="400" y="431" class="strong inverse" text-anchor="middle">Your voice reaches note 2 after 220 ms.</text>
 </svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="840" viewBox="0 0 940 840" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">A12 · Depo · Monorepo yapısı</title>
-<desc id="aciklama">Tek depo web uygulamasını, API'yi, işçiyi, paylaşılan alan paketini, sözleşmeleri, altyapıyı, değerlendirme düzeneğini ve raporları birlikte sürümler. Sözleşmeler contracts/ altında tek kaynaktır; web istemcisi tiplerini, API ise şema denetimini buradan alır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="840" viewBox="0 0 940 840" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">A12 · Repository · Monorepo structure</title>
+<desc id="aciklama">A single repository versions the web application, API, worker, shared domain package, contracts, infrastructure, evaluation harness and reports together. The contracts under contracts/ are the single source; the web client takes its types from there, and the API takes its schema checks.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,8 +14,8 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="940" height="840" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A12 · DEPO</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Monorepo yapısı</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A12 · REPOSITORY</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Monorepo structure</text>
 <polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="20" y="100" width="440" height="500" rx="10" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.2"/>
 <rect x="480" y="100" width="440" height="500" rx="10" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.2"/>
@@ -24,7 +24,7 @@
 <text x="140.53" y="130" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">React 19.3 + Vite 8</text>
 <polygon points="60,143 66,143 68,146 76,146 76,156 60,156" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="82" y="154" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">src/routes/</text>
-<text x="162.02" y="154" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">sayfalar (React Router 8)</text>
+<text x="162.02" y="154" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">pages (React Router 8)</text>
 <polygon points="60,167 66,167 68,170 76,170 76,180 60,180" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="82" y="178" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">src/audio/</text>
 <text x="157.03" y="178" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">CaptureWorklet, PitchWorker</text>
@@ -39,10 +39,10 @@
 <text x="158.06" y="250" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">FastAPI, Python 3.14</text>
 <polygon points="60,263 66,263 68,266 76,266 76,276 60,276" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="82" y="274" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">app/http/</text>
-<text x="150.38" y="274" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">yönlendiriciler, ara katman</text>
+<text x="150.38" y="274" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">routers, middleware</text>
 <polygon points="60,287 66,287 68,290 76,290 76,300 60,300" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="82" y="298" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">app/application/</text>
-<text x="197.06" y="298" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">use case servisleri</text>
+<text x="197.06" y="298" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">use case services</text>
 <polygon points="60,311 66,311 68,314 76,314 76,324 60,324" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="82" y="322" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">app/adapters/</text>
 <text x="183.72" y="322" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Postgres, S3, Anthropic</text>
@@ -57,22 +57,22 @@
 <text x="185.57" y="394" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">vocalscope-worker</text>
 <polygon points="60,407 66,407 68,410 76,410 76,420 60,420" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="82" y="418" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">pipeline/</text>
-<text x="147.86" y="418" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">iş kapma, yayın</text>
+<text x="147.86" y="418" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">job claiming, publication</text>
 <polygon points="60,431 66,431 68,434 76,434 76,444 60,444" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="82" y="442" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">measurement/</text>
 <text x="187.87" y="442" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">pYIN, RMVPE, VAD</text>
 <polygon points="60,455 66,455 68,458 76,458 76,468 60,468" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="82" y="466" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">alignment/</text>
-<text x="161.19" y="466" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">ton, ankraj eşleme</text>
+<text x="161.19" y="466" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">key, anchor alignment</text>
 <polygon points="60,479 66,479 68,482 76,482 76,492 60,492" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="82" y="490" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">tests/</text>
 <text x="127.85" y="490" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">pytest</text>
 <polygon points="36,503 42,503 44,506 52,506 52,516 36,516" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="58" y="514" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">packages/domain-py/</text>
-<text x="220.55" y="514" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">api ve worker için ortak</text>
+<text x="220.55" y="514" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">shared by api and worker</text>
 <polygon points="60,527 66,527 68,530 76,530 76,540 60,540" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="82" y="538" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">domain/</text>
-<text x="145.35" y="538" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">varlıklar, kurallar</text>
+<text x="145.35" y="538" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">entities, rules</text>
 <polygon points="60,551 66,551 68,554 76,554 76,564 60,564" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="82" y="562" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">ports/</text>
 <text x="129.51" y="562" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">AttemptRepository, JobQueue …</text>
@@ -93,16 +93,16 @@
 <polyline points="44,518 44,558 54,558" fill="none" stroke="#9aaabb" stroke-width="1.1" stroke-linecap="round"/>
 <polygon points="496,119 502,119 504,122 512,122 512,132 496,132" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="518" y="130" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">contracts/</text>
-<text x="599.68" y="130" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">tek kaynak</text>
+<text x="599.68" y="130" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">single source</text>
 <polygon points="522,142 530,142 534,146 534,156 522,156" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="542" y="154" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">openapi.yaml</text>
 <text x="641.21" y="154" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">/api/v1</text>
 <polygon points="522,166 530,166 534,170 534,180 522,180" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="542" y="178" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">veri-modeli.sql</text>
-<text x="648.67" y="178" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">18 tablo</text>
+<text x="648.67" y="178" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">18 tables</text>
 <polygon points="496,191 502,191 504,194 512,194 512,204 496,204" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="518" y="202" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">infra/</text>
-<text x="564.67" y="202" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">dağıtım</text>
+<text x="564.67" y="202" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">deployment</text>
 <polygon points="520,215 526,215 528,218 536,218 536,228 520,228" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="542" y="226" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">compose/</text>
 <text x="617.02" y="226" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">prod, staging, ops</text>
@@ -120,19 +120,19 @@
 <text x="641.21" y="322" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">SOPS + age</text>
 <polygon points="496,335 502,335 504,338 512,338 512,348 496,348" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="518" y="346" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">eval/</text>
-<text x="561.36" y="346" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">değerlendirme</text>
+<text x="561.36" y="346" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">evaluation</text>
 <polygon points="520,359 526,359 528,362 536,362 536,372 520,372" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="542" y="370" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">sets/</text>
-<text x="583.68" y="370" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">etiketli set manifestleri</text>
+<text x="583.68" y="370" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">labelled set manifests</text>
 <polygon points="520,383 526,383 528,386 536,386 536,396 520,396" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="542" y="394" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">harness/</text>
-<text x="609.52" y="394" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">çalıştırıcı, ölçütler</text>
+<text x="609.52" y="394" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">runner, metrics</text>
 <polygon points="520,407 526,407 528,410 536,410 536,420 520,420" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="542" y="418" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">reports/</text>
-<text x="602.85" y="418" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">sürüm raporları</text>
+<text x="602.85" y="418" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">release reports</text>
 <polygon points="496,431 502,431 504,434 512,434 512,444 496,444" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="518" y="442" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">docs/</text>
-<text x="567.18" y="442" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">raporlar, runbooks</text>
+<text x="567.18" y="442" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">reports, runbooks</text>
 <polygon points="496,455 502,455 504,458 512,458 512,468 496,468" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="518" y="466" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">.github/</text>
 <polygon points="520,479 526,479 528,482 536,482 536,492 520,492" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
@@ -140,10 +140,10 @@
 <text x="622" y="490" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">pr, main, release</text>
 <polygon points="522,502 530,502 534,506 534,516 522,516" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="542" y="514" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">CODEOWNERS</text>
-<text x="662.84" y="514" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">zorunlu inceleme</text>
+<text x="662.84" y="514" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">required review</text>
 <polygon points="496,527 502,527 504,530 512,530 512,540 496,540" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="518" y="538" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">tools/</text>
-<text x="568" y="538" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">şekil ve rapor üreticileri</text>
+<text x="568" y="538" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">figure and report generators</text>
 <polyline points="504,134 504,150 514,150" fill="none" stroke="#9aaabb" stroke-width="1.1" stroke-linecap="round"/>
 <polyline points="504,134 504,174 514,174" fill="none" stroke="#9aaabb" stroke-width="1.1" stroke-linecap="round"/>
 <polyline points="504,206 504,222 514,222" fill="none" stroke="#9aaabb" stroke-width="1.1" stroke-linecap="round"/>
@@ -157,17 +157,17 @@
 <polyline points="504,470 504,486 514,486" fill="none" stroke="#9aaabb" stroke-width="1.1" stroke-linecap="round"/>
 <polyline points="504,470 504,510 514,510" fill="none" stroke="#9aaabb" stroke-width="1.1" stroke-linecap="round"/>
 <rect x="20" y="630" width="440" height="150" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="240" y="654.92" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kural: bağımlılık yönü</text>
-<text x="32" y="678.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• apps/web → contracts (üretilmiş tipler)</text>
+<text x="240" y="654.92" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Rule: dependency direction</text>
+<text x="32" y="678.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• apps/web → contracts (generated types)</text>
 <text x="32" y="698.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• services/api → packages/domain-py, contracts</text>
 <text x="32" y="718.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• services/worker → packages/domain-py</text>
-<text x="32" y="738.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• domain-py hiçbir çerçeveyi içe aktarmaz (import-linter)</text>
+<text x="32" y="738.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• domain-py imports no framework (import-linter)</text>
 <rect x="480" y="630" width="440" height="150" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="700" y="654.92" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Araçlar</text>
-<text x="492" y="678.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• pnpm 12 çalışma alanı (apps/*)</text>
-<text x="492" y="698.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• uv çalışma alanı (services/*, packages/*)</text>
+<text x="700" y="654.92" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Tools</text>
+<text x="492" y="678.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• pnpm 12 workspace (apps/*)</text>
+<text x="492" y="698.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• uv workspace (services/*, packages/*)</text>
 <text x="492" y="718.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Node 26 LTS, Python 3.14</text>
-<text x="492" y="738.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• tek kök: Makefile ve .devcontainer/</text>
-<text x="20" y="816" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Klasör adları İngilizce koddur; açıklamalar Türkçedir. Raporlar docs/ altında, şekil kaynakları tools/ altında kalır.</text>
+<text x="492" y="738.92" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• single root: Makefile and .devcontainer/</text>
+<text x="20" y="816" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Folder names are code identifiers. Reports stay under docs/, figure sources under tools/.</text>
 </g>
 </svg>

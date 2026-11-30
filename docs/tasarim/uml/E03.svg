@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1176" viewBox="0 0 900 1176" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">E03 · Fiziksel varlık–ilişki · 18 tablo (1/2): kimlik, referans, deneme</title>
-<desc id="aciklama">PostgreSQL şemasının 18 tablosundan kimlik, katalog, referans ve deneme-analiz bölgelerindeki 11 tablo bütün sütunları, SQL türleri ve PK, FK, UK, NN işaretleriyle; içerik veri-modeli.sql dosyasından üretilir. accounts oturumların, denemelerin ve yüklenen referansların sahibidir; attempts ile attempt_audio bire bir bağlıdır, analyses sesin süresini bileşik FK ile sabitler, analiz izi ve en çok bir referans girdisi analize, referans iz parçaları reference_versions sürümüne bağlanır. Kanıt, geçmiş ve işletim tabloları E03b levhasındadır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1176" viewBox="0 0 900 1176" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">E03 · Entity–relationship · 18 tables (1/2): identity, reference, attempt</title>
+<desc id="aciklama">Of the 18 tables of the PostgreSQL schema, the 11 tables in the identity, catalog, reference and attempt-analysis zones, with all columns, SQL types and PK, FK, UK, NN marks; the content is generated from veri-modeli.sql. accounts owns sessions, attempts and uploaded references; attempts and attempt_audio are one-to-one, analyses pins the audio duration with a composite FK, the analysis trace and at most one reference input link to the analysis, and the reference track segments link to a reference_versions version. The evidence, history and operations tables are on plate E03b.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -32,13 +32,13 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="900" height="1176" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">E03 · FİZİKSEL VARLIK–İLİŞKİ</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">18 tablo (1/2): kimlik, referans, deneme</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">E03 · ENTITY–RELATIONSHIP</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">18 tables (1/2): identity, reference, attempt</text>
 <polyline points="25,77 875,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="10" y="88" width="250" height="160" rx="12" fill="#f7f5fc" stroke="#4f4277" stroke-width="1.1"/>
-<text x="22" y="107" font-size="15" font-weight="700" text-anchor="start" fill="#4f4277">Katalog</text>
+<text x="22" y="107" font-size="15" font-weight="700" text-anchor="start" fill="#4f4277">Catalog</text>
 <rect x="268" y="88" width="622" height="160" rx="12" fill="#f4f6f9" stroke="#3c516b" stroke-width="1.1"/>
-<text x="280" y="107" font-size="15" font-weight="700" text-anchor="start" fill="#3c516b">Kimlik</text>
+<text x="280" y="107" font-size="15" font-weight="700" text-anchor="start" fill="#3c516b">Identity</text>
 <rect x="20" y="112" width="230" height="62" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="20" y="112" width="230" height="26" rx="0" fill="#e4def3" stroke="#344e6e" stroke-width="1.2"/>
 <text x="135.0" y="130.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">goals</text>
@@ -98,9 +98,9 @@
 <text x="678" y="233.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">revoked_at</text>
 <text x="844" y="233.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">timestamptz</text>
 <polygon points="10,266 512,266 512,850 890,850 890,1130 10,1130" fill="#f1f7fd" stroke="#1f5288" stroke-width="1.7"/>
-<text x="22" y="285" font-size="15" font-weight="700" text-anchor="start" fill="#1f5288">Deneme ve analiz</text>
+<text x="22" y="285" font-size="15" font-weight="700" text-anchor="start" fill="#1f5288">Attempts</text>
 <rect x="520" y="266" width="370" height="572" rx="12" fill="#fffaf0" stroke="#7a5414" stroke-width="1.1"/>
-<text x="878" y="285" font-size="15" font-weight="700" text-anchor="end" fill="#7a5414">Referans</text>
+<text x="878" y="285" font-size="15" font-weight="700" text-anchor="end" fill="#7a5414">Reference</text>
 <rect x="66" y="292" width="339" height="126" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="66" y="292" width="339" height="26" rx="0" fill="#d3e6f8" stroke="#344e6e" stroke-width="1.2"/>
 <text x="235.5" y="310.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">attempts</text>
@@ -399,7 +399,7 @@
 <polyline points="840,492 864,492 864,328 840,328" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_0n_bas)" marker-end="url(#kaz_1_son)"/>
 <polyline points="840,974 864,974 864,572 840,572" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_0n_bas)" marker-end="url(#kaz_1_son)"/>
 <text x="844" y="992.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">FK2</text>
-<text x="14" y="1152" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">PK birincil · FKn aynı numaralı sütunlar tek bileşik FK (SQL sırası) · UK benzersiz · NN boş olamaz</text>
-<text x="14" y="1170" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">E03b: kanıt, geçmiş ve işletim tabloları accounts, goals, reference_versions, analyses ve analysis_reference_inputs tablolarına bağlanır.</text>
+<text x="14" y="1152" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">PK primary · FKn same-number columns = one composite FK (SQL order) · UK unique · NN not null</text>
+<text x="14" y="1170" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">E03b: the evidence, history and operations tables link to accounts, goals, reference_versions, analyses and analysis_reference_inputs.</text>
 </g>
 </svg>

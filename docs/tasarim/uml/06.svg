@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-06 · Paket · Kod paketleri ve bağımlılık kuralı</title>
-<desc id="aciklama">Tarayıcı paketi web, sunucu paketi api, ayrı süreç olan worker ve ortak shared paketi ayrıdır. Port arayüzleri shared.ports içindedir (packages/domain-py): AttemptRepository, ReferenceRepository, JobQueue, ObjectStore, ExplanationProvider, Clock ve IdGenerator. api içinde http application'ı, application domain'i ve shared.ports'u, adapters shared.ports'u içe alır; worker da shared.ports'u içe alır ve api paketine bağlı değildir. domain yalnız saf shared.model'e bağlıdır. «import» adları içe alan pakette görünür kılar, «access» ise yalnız o pakette kullanır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-06 · Package · Code packages and the dependency rule</title>
+<desc id="aciklama">The browser package web, the server package api, the separate process worker and the common package shared are distinct. The port interfaces live in shared.ports (packages/domain-py): AttemptRepository, ReferenceRepository, JobQueue, ObjectStore, ExplanationProvider, Clock and IdGenerator. Within api, http imports application, application imports domain and shared.ports, and adapters imports shared.ports; worker also imports shared.ports and does not depend on the api package. domain depends only on the pure shared.model. «import» makes names visible in the importing package, while «access» only uses them there.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,15 +14,15 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-06 · PAKET</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kod paketleri ve bağımlılık kuralı</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-06 · PACKAGE</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Code packages and the dependency rule</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <polygon points="20,122 20,96 77,96 77,122 310,122 310,390 20,390" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="20,122 77,122" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="32" y="115" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">web</text>
 <polygon points="40,152 40,140 84,140 84,152 290,152 290,198 40,198" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="165.0" y="171.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">routes</text>
-<text x="165.0" y="190.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Kayıt · İnceleme · Geçmiş</text>
+<text x="165.0" y="190.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Record · Review · History</text>
 <polygon points="40,248 40,236 84,236 84,248 155,248 155,290 40,290" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="97.5" y="274.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">audio</text>
 <polygon points="175,248 175,236 219,236 219,248 290,248 290,290 175,290" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
@@ -41,7 +41,7 @@
 <text x="735.0" y="190.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Postgres · S3 · Anthropic</text>
 <polygon points="370,248 370,236 414,236 414,248 530,248 530,294 370,294" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="450.0" y="267.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">application</text>
-<text x="450.0" y="286.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">use case servisleri</text>
+<text x="450.0" y="286.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">use-case services</text>
 <polygon points="560,328 560,316 604,316 604,328 720,328 720,374 560,374" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="640.0" y="356.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">domain</text>
 <polygon points="880,122 880,96 960,96 960,122 1220,122 1220,396 880,396" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
@@ -60,7 +60,7 @@
 <text x="352" y="445" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">shared</text>
 <polygon points="360,492 360,480 404,480 404,492 540,492 540,544 360,544" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="450.0" y="514.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">contracts</text>
-<text x="450.0" y="533.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">openapi.yaml'dan üretilir</text>
+<text x="450.0" y="533.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">generated from openapi.yaml</text>
 <polygon points="560,492 560,480 604,480 604,492 740,492 740,544 560,544" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="650.0" y="514.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">model</text>
 <text x="650.0" y="533.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">MsInterval · MetricCode …</text>
@@ -110,11 +110,11 @@
 <text x="930" y="652" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
 <polygon points="20,560 295,560 310,575 310,690 20,690" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="295,560 295,575 310,575" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="32" y="583" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ Bağımlılık içe doğrudur: domain</text>
-<text x="32" y="602" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">ve shared hiçbir çerçeve, depo ya da</text>
-<text x="32" y="621" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">ağ paketine bağlı değildir; adapters</text>
-<text x="32" y="640" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">shared.ports'u gerçekleştirir. }</text>
-<text x="32" y="659" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">«import» geçişli ve dışa açıktır,</text>
-<text x="32" y="678" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">«access» yalnız alan pakete özeldir.</text>
+<text x="32" y="583" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ Dependencies point inwards: domain</text>
+<text x="32" y="602" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">and shared depend on no framework,</text>
+<text x="32" y="621" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">repository or network package; adapters</text>
+<text x="32" y="640" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">implements shared.ports. }</text>
+<text x="32" y="659" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">«import» is transitive and public,</text>
+<text x="32" y="678" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">«access» is private to the accessing package.</text>
 </g>
 </svg>

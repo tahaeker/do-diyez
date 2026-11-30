@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-11 aciklama-11">
-  <title id="baslik-11">Kaydetme yanıtı gelmezse ne olur?</title>
-  <desc id="aciklama-11">Bitir ve kaydet dediğinde ilk saklama tamamlanır ancak bağlantı koptuğu için yanıt sana ulaşmaz. Yeniden dene, aynı kaydetme işleminin sonucunu getirir. Tek bir ilk okuyuş, geçmişte bir deneme olarak görünür.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-11 aciklama-11">
+  <title id="baslik-11">What if the save reply never arrives?</title>
+  <desc id="aciklama-11">When you finish and save, the first storage completes but the reply never reaches you because the connection dropped. Retrying returns the result of the same save operation. A single first reading appears as one attempt in history.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,7 +26,7 @@
     <pattern id="p11" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Kaydetme yanıtı gelmezse ne olur?</text>
+<text x="42" y="59" class="heading" text-anchor="start">What if the save reply never arrives?</text>
 <g id="11-kaydetme-yolu">
 <path d="M149 153h92m30 0h69" class="dash"/>
 <path d="M425 153h119" class="line" marker-end="url(#a11)"/>
@@ -36,19 +36,19 @@
 <path transform="translate(368 139) scale(1.2)" d="M12 7v6m0 4v.2M3.5 19 11 4.2a1.1 1.1 0 0 1 2 0L20.5 19a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z" class="plumLine"/>
 <circle cx="588" cy="153" r="32" class="tealWash"/>
 <path transform="translate(573 137) scale(1.27)" d="M6 9a7 7 0 1 1 1 8M6 4v6h6" class="tealLine"/>
-<text x="111" y="218" class="label" text-anchor="middle">Bitir ve kaydet</text>
-<text x="111" y="250" class="small" text-anchor="middle"><tspan x="111" dy="0">İlk okuyuşunu</tspan><tspan x="111" dy="24">saklamak istersin.</tspan></text>
-<text x="382" y="218" class="label plum" text-anchor="middle">Yanıt gelmedi</text>
-<text x="382" y="250" class="small" text-anchor="middle"><tspan x="382" dy="0">Kayıt saklandı.</tspan><tspan x="382" dy="24">Bağlantı koptu.</tspan></text>
-<text x="588" y="218" class="label teal" text-anchor="middle">Yeniden dene</text>
-<text x="588" y="250" class="small" text-anchor="middle"><tspan x="588" dy="0">Aynı işlemin</tspan><tspan x="588" dy="24">sonucunu alırsın.</tspan></text>
+<text x="111" y="218" class="label" text-anchor="middle">Finish and save</text>
+<text x="111" y="250" class="small" text-anchor="middle"><tspan x="111" dy="0">You want to keep</tspan><tspan x="111" dy="24">your first reading.</tspan></text>
+<text x="382" y="218" class="label plum" text-anchor="middle">No reply</text>
+<text x="382" y="250" class="small" text-anchor="middle"><tspan x="382" dy="0">Recording stored.</tspan><tspan x="382" dy="24">Connection lost.</tspan></text>
+<text x="588" y="218" class="label teal" text-anchor="middle">Retry</text>
+<text x="588" y="250" class="small" text-anchor="middle"><tspan x="588" dy="0">You get the result</tspan><tspan x="588" dy="24">of the same operation.</tspan></text>
 <path d="M588 287v23" class="line" marker-end="url(#a11)"/>
 </g>
 <g id="11-gecmis-makbuzu">
 <path d="M295 322h451q13 0 13 13v82l-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-14-8-14 8-17-9Z" class="dark"/>
 <path class="waveWhite" d="M322 366.1v3.8 M327.1 363.4v9.2 M332.3 365v6 M337.4 360.8v14.4 M342.6 355.6v24.8 M347.7 361v14 M352.9 353v30 M358 350.9v34.2 M363.2 359.8v16.4 M368.3 362.1v11.8 M373.5 358.5v19 M378.6 352.2v31.6 M383.8 349v38 M388.9 355.6v24.8 M394.1 362.5v11 M399.2 360.6v14.8 M404.4 356.6v22.8 M409.5 352.4v31.2 M414.7 360.6v14.8 M419.8 365.5v5 M425 361.2v13.6 M430.1 357.4v21.2 M435.3 353.7v28.6 M440.4 360.4v15.2 M445.6 364.6v6.8 M450.7 363.4v9.2 M455.9 364.8v6.4 M461 365.7v4.6"/>
-<text x="493" y="348" class="strong inverse" text-anchor="start">Geçmişimde</text>
-<text x="493" y="393" class="count inverse" text-anchor="start">1 deneme</text>
+<text x="493" y="348" class="strong inverse" text-anchor="start">In my history</text>
+<text x="493" y="393" class="count inverse" text-anchor="start">1 attempt</text>
 <path transform="translate(686 348) scale(1.9)" d="M5 12l4 4 10-10" class="whiteLine"/>
 </g>
 </svg>
