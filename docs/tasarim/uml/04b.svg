@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1180" viewBox="0 0 900 1180" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-04b · Sınıf · Referans ve eşleme</title>
+<desc id="aciklama">Katalog referansının sahibi yoktur, yüklenen referansın tek sahibi vardır; her kaynak bir veya daha çok sürüm, her sürüm kendi saatinde iz parçaları taşır. Analiz sürümü en çok bir referans dalı açar; dal iki bağımsız ankrajla deneme saatini referans saatine bağlar ve yerel geçiş farkını hesaplar. Değer nesneleri yarı açık milisaniye aralığını, yarım ses kaydırmasını, cent farkını ve perde karesini tanımlar.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+  <marker id="elmas_dolu" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 6 L 11 1 L 21 6 L 11 11 Z" fill="#344e6e" stroke="#344e6e" stroke-width="1.4" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="900" height="1180" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-04b · SINIF</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Referans ve eşleme</text>
+<polyline points="25,77 875,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="20" y="200" width="180" height="52" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="110.0" y="223" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Account</text>
+<text x="110.0" y="243" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Şekil 04</text>
+<rect x="20" y="340" width="180" height="52" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="110.0" y="363" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Attempt</text>
+<text x="110.0" y="383" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Şekil 04</text>
+<rect x="20" y="470" width="180" height="52" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="110.0" y="493" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Analysis</text>
+<text x="110.0" y="513" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Şekil 04</text>
+<rect x="320" y="100" width="170" height="102" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="405" y="121" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«enumeration»</text>
+<text x="405" y="145" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">ReferenceKind</text>
+<polyline points="320,156 490,156" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="330" y="174" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">catalog</text>
+<text x="330" y="193" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">uploaded</text>
+<rect x="630" y="100" width="250" height="179" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="755" y="126" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">ReferenceSource</text>
+<polyline points="630,137 880,137" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="640" y="155" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- id: UUID</text>
+<text x="640" y="174" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- kind: ReferenceKind</text>
+<text x="640" y="193" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- displayLabel: String</text>
+<text x="640" y="212" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- deletedAt: Instant [0..1]</text>
+<polyline points="630,221 880,221" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="630,233 880,233" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
+<text x="640" y="251" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ kind = catalog ⇒ owner = null }</text>
+<text x="640" y="270" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ kind = uploaded ⇒ owner ≠ null }</text>
+<rect x="630" y="350" width="250" height="346" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="755" y="376" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">ReferenceVersion</text>
+<polyline points="630,387 880,387" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="640" y="405" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- id: UUID</text>
+<text x="640" y="424" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- version: int {&gt; 0}</text>
+<text x="640" y="443" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- state: WorkState</text>
+<text x="640" y="462" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- objectKey: String {unique}</text>
+<text x="640" y="481" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- mediaType: MediaType</text>
+<text x="640" y="500" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- durationMs: int [0..1]</text>
+<text x="640" y="519" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- methodVersion: String</text>
+<text x="640" y="538" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- leaseToken: UUID [0..1]</text>
+<text x="640" y="557" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- leaseUntil: Instant [0..1]</text>
+<text x="640" y="576" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- errorCode: String [0..1]</text>
+<polyline points="630,585 880,585" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="640" y="603" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ claim(worker, until): UUID</text>
+<text x="640" y="622" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ publish(leaseToken: UUID)</text>
+<polyline points="630,631 880,631" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
+<text x="640" y="649" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ state ∈ {ready, insufficient} ⇒ }</text>
+<text x="640" y="668" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{     durationMs ≠ null }</text>
+<text x="640" y="687" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ (source, version) benzersiz }</text>
+<rect x="630" y="768" width="250" height="179" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="755" y="794" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">ReferenceTrackSegment</text>
+<polyline points="630,805 880,805" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="640" y="823" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- range: MsInterval</text>
+<text x="640" y="842" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- reason: GapReason [0..1]</text>
+<text x="640" y="861" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- frames: PitchFrame [0..*]</text>
+<polyline points="630,870 880,870" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="630,882 880,882" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
+<text x="640" y="900" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ range.endMs ≤ version.durationMs }</text>
+<text x="640" y="919" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ reason = null ⇔ frames ≠ ∅ }</text>
+<text x="640" y="938" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ reason ≠ unaligned }</text>
+<rect x="290" y="440" width="310" height="251" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="445" y="466" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">AnalysisReferenceInput</text>
+<polyline points="290,477 600,477" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="300" y="495" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- attemptAnchorMs: int</text>
+<text x="300" y="514" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- referenceAnchorMs: int</text>
+<text x="300" y="533" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- state: WorkState</text>
+<text x="300" y="552" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- leaseToken: UUID [0..1]</text>
+<text x="300" y="571" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- leaseUntil: Instant [0..1]</text>
+<text x="300" y="590" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- errorCode: String [0..1]</text>
+<polyline points="290,599 600,599" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="300" y="617" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ toReferenceMs(tAttempt: int): int</text>
+<text x="300" y="636" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ localDelay(tAttempt: int, tRef: int): int</text>
+<polyline points="290,645 600,645" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="663" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ 0 ≤ attemptAnchorMs &lt; attempt süresi }</text>
+<text x="300" y="682" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ 0 ≤ referenceAnchorMs &lt; version.durationMs }</text>
+<rect x="20" y="600" width="230" height="179" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="135" y="626" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">AnalysisTrackSegment</text>
+<polyline points="20,637 250,637" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="30" y="655" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- range: MsInterval</text>
+<text x="30" y="674" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- reason: GapReason [0..1]</text>
+<text x="30" y="693" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- frames: PitchFrame [0..*]</text>
+<polyline points="20,702 250,702" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="20,714 250,714" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="732" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ range ⊆ analysis aralığı }</text>
+<text x="30" y="751" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ reason = null ⇔ frames ≠ ∅ }</text>
+<text x="30" y="770" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ reason ≠ unaligned }</text>
+<rect x="340" y="760" width="210" height="52" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
+<text x="445.0" y="783" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">EvidenceWindow</text>
+<text x="445.0" y="803" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Şekil 04</text>
+<polyline points="200,226 630,226" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="208" y="219" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">0..1</text>
+<text x="208" y="243.64" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">owner</text>
+<text x="622" y="219" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">0..*</text>
+<text x="622" y="243.64" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">uploads</text>
+<polyline points="755,279 755,350" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#elmas_dolu)"/>
+<text x="762" y="319.64" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="762" y="339" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1..*</text>
+<text x="748" y="339" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">versions</text>
+<polyline points="755,696 755,768" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#elmas_dolu)"/>
+<text x="762" y="736.64" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="762" y="757" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="748" y="757" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">track</text>
+<polyline points="200,366 630,366" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="208" y="359" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="622" y="359" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">0..1</text>
+<text x="622" y="383.64" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">selectedReference</text>
+<polyline points="200,496 290,496" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#elmas_dolu)"/>
+<text x="228" y="489" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="282" y="489" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">0..1</text>
+<text x="282" y="513.64" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">reference</text>
+<polyline points="530,440 530,410 630,410" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="537" y="429" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="622" y="403" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">1</text>
+<text x="622" y="427.64" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">version</text>
+<polyline points="110,522 110,600" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#elmas_dolu)"/>
+<text x="117" y="562.64" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1</text>
+<text x="117" y="589" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="103" y="589" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">track</text>
+<polyline points="445,760 445,691" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="452" y="749" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
+<text x="452" y="711.64" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">0..1</text>
+<text x="438" y="711.64" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">referenceBranch</text>
+<polygon points="20,838 565,838 580,853 580,911 20,911" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="565,838 565,853 580,853" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="32" y="861" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Eşleme: t_ref = referenceAnchorMs + (t_attempt − attemptAnchorMs)</text>
+<text x="32" y="880" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Yerel fark: (t_attempt − attemptAnchorMs) − (t_ref − referenceAnchorMs)</text>
+<text x="32" y="899" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Örnek: (24220 − 23900) − (40000 − 39900) = +220 ms</text>
+<rect x="20" y="965" width="232" height="175" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="136" y="986" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«dataType»</text>
+<text x="136" y="1010" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">MsInterval</text>
+<polyline points="20,1021 252,1021" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="30" y="1039" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- startMs: int</text>
+<text x="30" y="1058" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- endMs: int</text>
+<polyline points="20,1067 252,1067" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="30" y="1085" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ contains(ms: int): Boolean</text>
+<text x="30" y="1104" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ overlaps(o: MsInterval): Boolean</text>
+<polyline points="20,1113 252,1113" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
+<text x="30" y="1131" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ 0 ≤ startMs &lt; endMs }</text>
+<rect x="264" y="965" width="177" height="137" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="352.5" y="986" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«dataType»</text>
+<text x="352.5" y="1010" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Semitones</text>
+<polyline points="264,1021 441,1021" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="274" y="1039" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- value: int</text>
+<polyline points="264,1048 441,1048" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="274" y="1066" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ transpose(hz: Hz): Hz</text>
+<polyline points="264,1075 441,1075" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
+<text x="274" y="1093" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ hz′ = hz · 2^(value/12) }</text>
+<rect x="453" y="965" width="265" height="137" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="585.5" y="986" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«dataType»</text>
+<text x="585.5" y="1010" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Cents</text>
+<polyline points="453,1021 718,1021" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="463" y="1039" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- value: float</text>
+<polyline points="453,1048 718,1048" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="463" y="1066" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ from(measured: Hz, target: Hz)</text>
+<polyline points="453,1075 718,1075" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
+<text x="463" y="1093" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ value = 1200 · log2(measured/target) }</text>
+<rect x="730" y="965" width="134" height="160" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="797" y="986" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«dataType»</text>
+<text x="797" y="1010" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">PitchFrame</text>
+<polyline points="730,1021 864,1021" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="740" y="1039" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- timeMs: int</text>
+<text x="740" y="1058" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- hz: Hz</text>
+<polyline points="730,1067 864,1067" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="730,1079 864,1079" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
+<text x="740" y="1097" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ hz &gt; 0 }</text>
+<text x="740" y="1116" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ unit = Hz }</text>
+</g>
+</svg>

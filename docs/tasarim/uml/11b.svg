@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1180" viewBox="0 0 900 1180" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-11b · Sıra · İşçi kirası ve yayın</title>
+<desc id="aciklama">İşçi 1 bekleyen A2 işini FOR UPDATE SKIP LOCKED ile seçer, lease_token T1 ve 60 s kirayla alır ve işlerken kirayı yeniler. Durursa kira dolar ve İşçi 2 aynı satırı T2 ile kiralar. İşçi 1'in geç yayını T1 koşulunda 0 satır bulup atılır; İşçi 2 kirayı ve denemenin silinmediğini doğrulayıp kanıtı ve ready durumunu tek işlemde yayımlar.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ok_bas" viewBox="0 0 12 12" refX="1" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 11 1 L 1 6 L 11 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="900" height="1180" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-11b · SIRA</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">İşçi kirası ve yayın</text>
+<polyline points="25,77 875,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="18" y="92" width="864" height="1072" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="18,92 280,92 280,109 267,121 18,121" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="27" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Analiz işini kirala ve yayımla</text>
+<rect x="29" y="128" width="114" height="48" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="86" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Nesne deposu</text>
+<text x="86" y="167" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">: Garage</text>
+<polyline points="86,176 86,1150" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="169.5" y="128" width="141" height="48" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="240" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">vocalscope-worker</text>
+<text x="240" y="167" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">İşçi 1</text>
+<polyline points="240,176 240,1150" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="417" y="128" width="126" height="48" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="480" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Veritabanı</text>
+<text x="480" y="167" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">: PostgreSQL</text>
+<polyline points="480,176 480,1150" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<rect x="644.5" y="128" width="141" height="48" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="715" y="147" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">vocalscope-worker</text>
+<text x="715" y="167" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">İşçi 2</text>
+<polyline points="715,176 715,1150" fill="none" stroke="#7b8ca1" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="240,271 480,271" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="250" y="229" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">BEGIN · SELECT id FROM analyses WHERE state = 'pending'</text>
+<text x="250" y="246" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">OR (state = 'processing' AND lease_until &lt; now())</text>
+<text x="250" y="263" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">ORDER BY queued_at FOR UPDATE SKIP LOCKED LIMIT 1</text>
+<polyline points="480,294 240,294" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="254" y="286" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">A2 satırı (kilitli satırı başka işçi atlar) ya da boş</text>
+<rect x="160" y="188" width="700" height="114" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="160,188 224,188 224,205 211,217 160,217" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="169" y="209" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">loop</text>
+<text x="234" y="209" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[her 2 s · iş bulunana dek]</text>
+<polyline points="240,342 480,342" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="250" y="317" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">UPDATE analyses SET state = 'processing', lease_token = T1,</text>
+<text x="250" y="334" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">lease_until = now() + 60 s · COMMIT</text>
+<rect x="235" y="342" width="10" height="183" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.3"/>
+<polyline points="235,365 86,365" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="225" y="357" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">GET attempt-audio/{D1}</text>
+<polyline points="86,388 235,388" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="160.5" y="380" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">özgün ses</text>
+<polyline points="245,438 271,438 271,454 245,454" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="279" y="451" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">ffmpeg ile çöz → pYIN perde → ölçümler</text>
+<polyline points="245,494 480,494" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="255" y="469" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">UPDATE analyses SET lease_until = now() + 60 s</text>
+<text x="255" y="486" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">WHERE id = A2 AND lease_token = T1</text>
+<polyline points="480,517 245,517" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="259" y="509" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">1 satır</text>
+<rect x="160" y="400" width="700" height="125" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="160,400 224,400 224,417 211,429 160,429" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="169" y="421" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">loop</text>
+<text x="234" y="421" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[işlerken · kira dolmadan]</text>
+<polygon points="270,535 599,535 614,550 614,570 270,570" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="599,535 599,550 614,550" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="282" y="558" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">İşçi 1 durur (bellek, ağ kesintisi): kira yenilenmez.</text>
+<polyline points="270,552.5 246,541" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="199,519 211,519" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="199,573 211,573" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="205,519 205,573" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-start="url(#ok_bas)" marker-end="url(#ok)"/>
+<text x="195" y="551.4" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{60 s}</text>
+<text x="60" y="595" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">lease_until &lt; now()</text>
+<polyline points="715,621 480,621" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="705" y="596" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">SELECT … FOR UPDATE SKIP LOCKED LIMIT 1</text>
+<text x="705" y="613" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">→ A2 (processing, kirası dolmuş)</text>
+<polyline points="715,661 480,661" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="705" y="636" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">UPDATE analyses SET lease_token = T2,</text>
+<text x="705" y="653" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">lease_until = now() + 60 s · COMMIT</text>
+<rect x="710" y="661" width="10" height="412" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.3"/>
+<polyline points="710,684 86,684" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="700" y="676" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">GET attempt-audio/{D1}</text>
+<polyline points="86,707 710,707" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="398" y="699" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">özgün ses</text>
+<polyline points="720,719 746,719 746,735 720,735" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="754" y="723.5" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">çöz → ölç</text>
+<text x="754" y="740.5" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">(kira T2 yenilenir)</text>
+<polyline points="240,825 480,825" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="250" y="800" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">BEGIN · UPDATE analyses SET state = 'ready' …</text>
+<text x="250" y="817" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">WHERE id = A2 AND lease_token = T1</text>
+<polyline points="480,848 240,848" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="254" y="840" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">0 satır (belirteç artık T2)</text>
+<polyline points="240,860 266,860 266,876 240,876" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="274" y="873" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">ROLLBACK · geç sonuç atılır, hiçbir satır yazılmaz</text>
+<rect x="160" y="759" width="530" height="125" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="160,759 215,759 215,776 202,788 160,788" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="169" y="780" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">opt</text>
+<text x="225" y="780" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[İşçi 1 geç döner]</text>
+<polyline points="710,924 480,924" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="700" y="899" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">BEGIN · kilitle accounts(O)</text>
+<text x="700" y="916" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">→ attempts(D1) → analyses(A2)</text>
+<polyline points="710,964 480,964" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="700" y="939" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">doğrula: lease_token = T2 ∧ lease_until &gt; now()</text>
+<text x="700" y="956" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">∧ deleted_at IS NULL ∧ tombstone yok</text>
+<polyline points="710,1004 480,1004" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="700" y="979" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">INSERT analysis_track_segments, evidence_windows,</text>
+<text x="700" y="996" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">measurements, findings</text>
+<polyline points="710,1044 480,1044" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="700" y="1019" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">UPDATE state = 'ready', finished_at = now(),</text>
+<text x="700" y="1036" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">lease_token = NULL, lease_until = NULL · COMMIT</text>
+<polyline points="480,1067 710,1067" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="696" y="1059" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kanıt ve durum birlikte görünür</text>
+<polyline points="732,918 740,918 740,1050 732,1050" fill="none" stroke="#9b3a2f" stroke-width="2" stroke-linecap="round"/>
+<text x="750" y="989" font-size="14" font-weight="400" text-anchor="start" fill="#9b3a2f" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">tek işlem</text>
+<polygon points="40,1081 476,1081 491,1096 491,1135 40,1135" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="476,1081 476,1096 491,1096" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="52" y="1104" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Kira zaman aşımı üst sınırı tükenirse son durum failed, error_code</text>
+<text x="52" y="1123" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">processing_timed_out olur. Yarım kanıt hiçbir okumada görünmez.</text>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+/* Mimari ve araçlar sayfasına özgü kurallar; ortak görünüm alan.css ve tasarim.css'ten gelir. */
+.architecture-hero h1 { font-size: clamp(2.3rem, 4.6vw, 3.7rem); }
+.byline { color: var(--muted); font-size: .95rem; margin-bottom: .35rem; }
+.architecture-hero .intro { margin-top: 1rem; }
+.hero-example img { max-height: 32rem; object-fit: contain; }
+.directory ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.report { min-width: 0; }
+.report-section { padding: clamp(2rem, 4.6vw, 3.6rem) 0 1.4rem; border-top: 1px solid var(--line); }
+.report-section > h2 { max-width: 34ch; }
+.report-section > p, .report-section > ul, .report-section > ol, .report > p { max-width: 80ch; }
+.report h3 { font-size: 1.3rem; margin: 2rem 0 .6rem; }
+.report h4 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }
+.report ul, .report ol { padding-left: 1.35rem; margin: 0 0 1rem; }
+.report li { margin-bottom: .3rem; }
+.report li > ul, .report li > ol { margin: .3rem 0 0; }
+.report code { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: .88em;
+  background: var(--wash); border-radius: .25rem; padding: .05em .3em; overflow-wrap: anywhere; }
+.report pre { margin: 1rem 0 1.3rem; padding: .9rem 1.05rem; max-width: 100%; overflow-x: auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: .5rem;
+  font: .86rem/1.5 ui-monospace, Consolas, "Courier New", monospace; tab-size: 4; }
+.report pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+
+.report figure { margin: 1.6rem 0 1.9rem; max-width: 50rem; background: var(--surface);
+  border: 1px solid var(--line); border-radius: .6rem; overflow: hidden; }
+.report .figure-image { display: block; padding: .75rem; }
+.report figure img { display: block; width: 100%; height: auto; margin-inline: auto; }
+.report figcaption { margin: 0; padding: .75rem 1rem .8rem; border-top: 1px solid var(--line); }
+.report figcaption span { display: block; color: var(--ink); font-weight: 600; }
+.report figcaption .original { display: inline-block; margin-top: .3rem; font-size: .87rem; }
+
+.table-block { margin: 1.4rem 0 1.8rem; }
+.report .table-caption { font-weight: 650; margin-bottom: .5rem; max-width: 80ch; }
+.table-scroll { max-width: 100%; overflow-x: auto; background: var(--surface);
+  border: 1px solid var(--line); border-radius: .5rem; }
+.table-scroll table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .93rem; line-height: 1.45; }
+.table-scroll table.cols-3 { min-width: 34rem; }
+.table-scroll table.cols-4 { min-width: 42rem; }
+.table-scroll table.cols-5 { min-width: 50rem; }
+.table-scroll th, .table-scroll td { padding: .55rem .75rem; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+.table-scroll th { background: var(--wash); font-weight: 650; }
+.table-scroll tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 58rem) { .directory ol { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 46rem) {
+  .report .figure-image { padding: .4rem; }
+  .report pre { font-size: .8rem; }
+}
+@media print {
+  .report-section { break-before: auto; }
+  .table-scroll { overflow: visible; border: 0; }
+  .table-scroll table { min-width: 0 !important; }
+}

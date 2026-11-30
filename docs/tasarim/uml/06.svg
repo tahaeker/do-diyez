@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="452" viewBox="0 0 880 452" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-06 · Paket · Tasarım sorumluluklarının bağımlılıkları</title>
-<desc id="aciklama">Arayüz kayıt, geçmiş ve incelemeye bağımlıdır. Geçmiş inceleme modelini kullanır. İnceleme analiz ile açıklamaya, analiz kayıt modeline, açıklama ve çevre uygulayıcıları analiz veya kayıt tarafındaki sözleşmelere bağımlıdır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-06 · Paket · Kod paketleri ve bağımlılık kuralı</title>
+<desc id="aciklama">Tarayıcı paketi web, sunucu paketi api, ayrı süreç olan worker ve ortak shared paketi ayrıdır. Port arayüzleri shared.ports içindedir (packages/domain-py): AttemptRepository, ReferenceRepository, JobQueue, ObjectStore, ExplanationProvider, Clock ve IdGenerator. api içinde http application'ı, application domain'i ve shared.ports'u, adapters shared.ports'u içe alır; worker da shared.ports'u içe alır ve api paketine bağlı değildir. domain yalnız saf shared.model'e bağlıdır. «import» adları içe alan pakette görünür kılar, «access» ise yalnız o pakette kullanır.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -13,40 +13,108 @@
   </marker>
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
-<rect x="0" y="0" width="880" height="452" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
 <text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-06 · PAKET</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Tasarım sorumluluklarının bağımlılıkları</text>
-<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<polygon points="30,131 30,109 133,109 133,131 247,131 247,188 30,188" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="30,131 133,131" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="42" y="161" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Kullanıcı arayüzü</text>
-<polygon points="329,131 329,109 432,109 432,131 534,131 534,188 329,188" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="329,131 432,131" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="341" y="161" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Kişisel geçmiş</text>
-<polygon points="619,131 619,109 722,109 722,131 848,131 848,188 619,188" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="619,131 722,131" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="631" y="161" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">İnceleme ve kesit</text>
-<polygon points="30,273 30,251 133,251 133,273 247,273 247,330 30,330" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="30,273 133,273" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="42" y="303" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Kayıt ve referans</text>
-<polygon points="329,273 329,251 432,251 432,273 534,273 534,330 329,330" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="329,273 432,273" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="341" y="303" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Analiz ve ölçüm</text>
-<polygon points="619,273 619,251 722,251 722,273 848,273 848,330 619,330" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="619,273 722,273" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="631" y="303" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Olgusal açıklama</text>
-<polygon points="329,379 329,357 432,357 432,379 556,379 556,431 329,431" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="329,379 432,379" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="341" y="409" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">Depolama uyarlaması</text>
-<polyline points="247,151 329,151" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<polyline points="534,151 619,151" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<polyline points="138,188 138,251" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<polyline points="119,109 119,92 703,92 703,109" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<polyline points="734,188 734,273" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<polyline points="619,176 435,225 435,251" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<polyline points="329,291 247,291" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<polyline points="619,291 534,291" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<polyline points="329,397 136,397 136,330" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="570" y="400" font-size="17" font-weight="400" text-anchor="start" fill="#4a5f76">Kesik ok bağımlılığa gider.</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kod paketleri ve bağımlılık kuralı</text>
+<polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<polygon points="20,122 20,96 77,96 77,122 310,122 310,390 20,390" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="20,122 77,122" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="32" y="115" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">web</text>
+<polygon points="40,152 40,140 84,140 84,152 290,152 290,198 40,198" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="165.0" y="171.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">routes</text>
+<text x="165.0" y="190.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Kayıt · İnceleme · Geçmiş</text>
+<polygon points="40,248 40,236 84,236 84,248 155,248 155,290 40,290" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="97.5" y="274.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">audio</text>
+<polygon points="175,248 175,236 219,236 219,248 290,248 290,290 175,290" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="232.5" y="274.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">a11y</text>
+<polygon points="40,328 40,316 84,316 84,328 290,328 290,374 40,374" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="165.0" y="347.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">api-client</text>
+<text x="165.0" y="366.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">openapi-fetch</text>
+<polygon points="340,122 340,96 389,96 389,122 840,122 840,396 340,396" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="340,122 389,122" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="352" y="115" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">api</text>
+<polygon points="370,152 370,140 414,140 414,152 530,152 530,198 370,198" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="450.0" y="171.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">http</text>
+<text x="450.0" y="190.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">FastAPI routers</text>
+<polygon points="650,152 650,140 694,140 694,152 820,152 820,198 650,198" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="735.0" y="171.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">adapters</text>
+<text x="735.0" y="190.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Postgres · S3 · Anthropic</text>
+<polygon points="370,248 370,236 414,236 414,248 530,248 530,294 370,294" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="450.0" y="267.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">application</text>
+<text x="450.0" y="286.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">use case servisleri</text>
+<polygon points="560,328 560,316 604,316 604,328 720,328 720,374 560,374" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="640.0" y="356.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">domain</text>
+<polygon points="880,122 880,96 960,96 960,122 1220,122 1220,396 880,396" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="880,122 960,122" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="892" y="115" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">worker</text>
+<polygon points="900,152 900,140 944,140 944,152 1040,152 1040,198 900,198" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="970.0" y="180.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">pipeline</text>
+<polygon points="1065,152 1065,140 1109,140 1109,152 1205,152 1205,198 1065,198" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="1135.0" y="180.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">measurement</text>
+<polygon points="900,272 900,260 944,260 944,272 1040,272 1040,318 900,318" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="970.0" y="300.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">publisher</text>
+<polygon points="1065,272 1065,260 1109,260 1109,272 1205,272 1205,318 1065,318" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="1135.0" y="300.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">alignment</text>
+<polygon points="340,452 340,426 420,426 420,452 1220,452 1220,690 340,690" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="340,452 420,452" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="352" y="445" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">shared</text>
+<polygon points="360,492 360,480 404,480 404,492 540,492 540,544 360,544" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="450.0" y="514.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">contracts</text>
+<text x="450.0" y="533.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">openapi.yaml'dan üretilir</text>
+<polygon points="560,492 560,480 604,480 604,492 740,492 740,544 560,544" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="650.0" y="514.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">model</text>
+<text x="650.0" y="533.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">MsInterval · MetricCode …</text>
+<polygon points="760,492 760,480 804,480 804,492 1200,492 1200,584 760,584" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="980.0" y="516.8" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">ports</text>
+<text x="980.0" y="535.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">AttemptRepository · ReferenceRepository</text>
+<text x="980.0" y="554.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">JobQueue · ObjectStore · Clock</text>
+<text x="980.0" y="573.8" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">ExplanationProvider · IdGenerator</text>
+<polygon points="20,442 20,416 81,416 81,442 310,442 310,546 20,546" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="20,442 81,442" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="32" y="435" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">infra</text>
+<text x="36" y="466" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">compose.yaml: edge, internal,</text>
+<text x="36" y="488" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">egress, ops · Caddyfile · backup/</text>
+<text x="36" y="510" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">migrations/ (Alembic)</text>
+<text x="36" y="532" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">«access» api.adapters</text>
+<polyline points="80,198 80,248" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="88" y="222" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="230,198 230,248" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="236" y="222" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="165,198 165,328" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="165" y="308" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="290,357 325,357 325,512 360,512" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="325" y="408" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="450,198 450,248" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="458" y="222" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="370,172 355,172 355,410 450,410 450,492" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="456" y="466" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="430,294 430,351 560,351" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="436" y="322" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="530,277 780,277 780,492" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="655" y="269" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="800,198 800,492" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="794" y="236" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="640,374 640,492" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="646" y="414" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="1040,175 1065,175" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="1052" y="168" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="950,198 950,272" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="958" y="238" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="1010,198 1010,232 1125,232 1125,272" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="1072" y="226" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="970,318 970,492" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="976" y="446" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polyline points="1205,169 1212,169 1212,660" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="1205,301 1212,301" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="1212,660 650,660 650,544" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="930" y="652" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«import»</text>
+<polygon points="20,560 295,560 310,575 310,690 20,690" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="295,560 295,575 310,575" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="32" y="583" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ Bağımlılık içe doğrudur: domain</text>
+<text x="32" y="602" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">ve shared hiçbir çerçeve, depo ya da</text>
+<text x="32" y="621" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">ağ paketine bağlı değildir; adapters</text>
+<text x="32" y="640" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">shared.ports'u gerçekleştirir. }</text>
+<text x="32" y="659" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">«import» geçişli ve dışa açıktır,</text>
+<text x="32" y="678" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">«access» yalnız alan pakete özeldir.</text>
 </g>
 </svg>

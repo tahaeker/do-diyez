@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="880" viewBox="0 0 940 880" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">A01 · C4 bağlam · VocalScope ve çevresindeki kişi ve sistemler</title>
+<desc id="aciklama">VocalScope; kayıt sahibi, oturumsuz ziyaretçi ve geliştirici ekibin kullandığı tek yazılım sistemidir. Sistem isteğe bağlı açıklama için Anthropic API'ye yalnız izinli sayısal ölçümleri gönderir, şifreli yedeği uzak depoya yazar, TLS sertifikasını ACME ile alır ve GitHub üzerinden dağıtılır. E-posta gönderilmez.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="940" height="880" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A01 · C4 BAĞLAM</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">VocalScope ve çevresindeki kişi ve sistemler</text>
+<polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<ellipse cx="150" cy="120" rx="24" ry="24" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="40" y="144" width="220" height="110" rx="22" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="150" y="171.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kayıt sahibi</text>
+<text x="150" y="195.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Kişi]</text>
+<text x="150" y="219.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Sesini kaydeder, canlı izi ve</text>
+<text x="150" y="239.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">kanıtı inceler.</text>
+<ellipse cx="440" cy="120" rx="24" ry="24" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="340" y="144" width="200" height="110" rx="22" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="440" y="171.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Ziyaretçi</text>
+<text x="440" y="195.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Kişi]</text>
+<text x="440" y="219.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Oturumsuz; tanıtım,</text>
+<text x="440" y="239.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">hesap açma ve giriş.</text>
+<ellipse cx="800" cy="120" rx="24" ry="24" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="700" y="144" width="200" height="110" rx="22" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="800" y="171.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Geliştirici</text>
+<text x="800" y="195.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Kişi]</text>
+<text x="800" y="219.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">İki kişilik ekip; kodu yazar,</text>
+<text x="800" y="239.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">yayına alır.</text>
+<rect x="40" y="370" width="560" height="116" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="320" y="400.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">VocalScope</text>
+<text x="320" y="424.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Yazılım sistemi]</text>
+<text x="320" y="448.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Tarayıcıda canlı perde izi; sunucuda kayıt saklama, kanıt aralıklı analiz, kesit</text>
+<text x="320" y="468.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">dinleme ve geçmiş özeti. Tek VPS üzerinde Docker Compose ile çalışır.</text>
+<rect x="715" y="375" width="200" height="116" rx="8" fill="#cfdae7" stroke="none" stroke-width="1.7"/>
+<rect x="710" y="370" width="200" height="116" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="2"/>
+<text x="810" y="400.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">GitHub</text>
+<text x="810" y="424.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Yazılım sistemi, dış]</text>
+<text x="810" y="448.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Kaynak depo, Actions</text>
+<text x="810" y="468.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">CI/CD, GHCR imaj kaydı.</text>
+<polyline points="150,254 150,370" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="158" y="307.4" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Kaydeder, dinler</text>
+<text x="158" y="327.4" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[HTTPS, tarayıcı]</text>
+<polyline points="440,254 440,370" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="432" y="300" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Hesap açar, girer</text>
+<text x="432" y="320" font-size="15" font-weight="400" text-anchor="end" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[HTTPS]</text>
+<polyline points="800,254 800,370" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="792" y="296" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Kod, PR,</text>
+<text x="792" y="316" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">sürüm etiketi</text>
+<text x="792" y="336" font-size="15" font-weight="400" text-anchor="end" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[git]</text>
+<polyline points="700,200 570,200 570,370" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="578" y="300" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">İzler, işletir</text>
+<text x="578" y="320" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[HTTPS, SSH]</text>
+<polyline points="710,428 600,428" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="655" y="420" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Dağıtır</text>
+<text x="655" y="440" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[SSH]</text>
+<rect x="25" y="605" width="205" height="124" rx="8" fill="#cfdae7" stroke="none" stroke-width="1.7"/>
+<rect x="20" y="600" width="205" height="124" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="2"/>
+<text x="122.5" y="624.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Anthropic API</text>
+<text x="122.5" y="648.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Yazılım sistemi, dış]</text>
+<text x="122.5" y="672.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">İsteğe bağlı açıklama;</text>
+<text x="122.5" y="692.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">yalnız izinli sayısal</text>
+<text x="122.5" y="712.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ölçümler gider.</text>
+<rect x="255" y="605" width="205" height="124" rx="8" fill="#cfdae7" stroke="none" stroke-width="1.7"/>
+<rect x="250" y="600" width="205" height="124" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="2"/>
+<text x="352.5" y="624.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Uzak yedek deposu</text>
+<text x="352.5" y="648.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Yazılım sistemi, dış]</text>
+<text x="352.5" y="672.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Storage Box; şifreli; en</text>
+<text x="352.5" y="692.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">eski yedek ≤ 28 gün (sınır</text>
+<text x="352.5" y="712.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">30 gün).</text>
+<rect x="485" y="605" width="205" height="124" rx="8" fill="#cfdae7" stroke="none" stroke-width="1.7"/>
+<rect x="480" y="600" width="205" height="124" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="2"/>
+<text x="582.5" y="634.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">DNS sağlayıcı</text>
+<text x="582.5" y="658.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Yazılım sistemi, dış]</text>
+<text x="582.5" y="682.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Alan adı ve A/AAAA</text>
+<text x="582.5" y="702.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">kayıtları.</text>
+<rect x="715" y="605" width="205" height="124" rx="8" fill="#cfdae7" stroke="none" stroke-width="1.7"/>
+<rect x="710" y="600" width="205" height="124" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="2"/>
+<text x="812.5" y="644.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Let's Encrypt</text>
+<text x="812.5" y="668.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Yazılım sistemi, dış]</text>
+<text x="812.5" y="692.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ACME sertifika yetkilisi.</text>
+<polyline points="122.5,486 122.5,600" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="130.5" y="520" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Açıklama ister</text>
+<text x="130.5" y="540" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[HTTPS, JSON şema, 4 s]</text>
+<polyline points="352.5,486 352.5,600" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="360.5" y="520" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Yedek, silme defteri</text>
+<text x="360.5" y="540" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[SFTP, şifreli]</text>
+<polyline points="582.5,600 582.5,486" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="590.5" y="510" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Ad çözümü</text>
+<text x="590.5" y="530" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[DNS]</text>
+<polyline points="600,470 650,470 650,560 812.5,560 812.5,600" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="820.5" y="520" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Sertifika alır</text>
+<text x="820.5" y="540" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[ACME]</text>
+<polygon points="20,755 475,755 490,770 490,859 20,859" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="475,755 475,770 490,770" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="32" y="779" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">E-posta yok</text>
+<text x="32" y="799" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">E-posta yalnız giriş kimliğidir. Sistem e-posta göndermez:</text>
+<text x="32" y="819" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">doğrulama, parola sıfırlama ve bildirim postası yoktur, SMTP</text>
+<text x="32" y="839" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">hizmeti bağlanmaz.</text>
+<rect x="700" y="745" width="178" height="118" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.2"/>
+<text x="712" y="769" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Gösterim</text>
+<rect x="712" y="785" width="30" height="16" rx="3" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.2"/>
+<text x="752" y="798" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Kişi / iç sistem</text>
+<rect x="712" y="811" width="30" height="16" rx="3" fill="#fff3dc" stroke="#344e6e" stroke-width="1.2"/>
+<text x="752" y="824" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Dış kişi / sistem</text>
+<polyline points="712,845 742,845" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="752" y="850" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">İlişki [teknoloji]</text>
+</g>
+</svg>

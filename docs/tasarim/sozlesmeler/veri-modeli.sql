@@ -1,5 +1,8 @@
 -- VocalScope · Aşama 3 · PostgreSQL fiziksel veri modeli
 -- Erişim, kilit sırası ve yazma koşulları için veri-sozlugu.md dosyasına bakın.
+-- Söz dizimi PostgreSQL 15 ve üstüyle uyumludur, hedef çalışma sürümü PostgreSQL 18'dir.
+-- Kimlikleri uygulama üretir. PostgreSQL 18'in uuidv7() işlevi ileride varsayılan değer olarak
+-- kullanılabilir. Bu şema ona bağlı değildir.
 
 BEGIN;
 
@@ -12,16 +15,33 @@ CREATE TYPE deletion_kind AS ENUM ('attempt', 'reference');
 CREATE TYPE summary_direction AS ENUM ('toward', 'stable', 'away', 'mixed');
 CREATE TYPE request_operation AS ENUM ('save_attempt', 'upload_reference', 'start_analysis');
 
+-- E-posta kırpılmış ve küçük harfe çevrilmiş biçimde saklanır, benzersizlik bu biçimde denetlenir.
+-- v1'de hesap silme durumu yoktur, bu yüzden benzersizlik koşulsuzdur.
+-- Parola yalnız Argon2id PHC dizisi olarak saklanır. Parametreler dizinin içinde taşınır.
 CREATE TABLE accounts (
     id uuid PRIMARY KEY,
-    created_at timestamptz NOT NULL DEFAULT now()
+    email text NOT NULL UNIQUE
+        CHECK (email = lower(btrim(email))
+            AND length(email) BETWEEN 3 AND 254
+            AND position('@' in email) > 1),
+    password_hash text NOT NULL CHECK (starts_with(password_hash, '$argon2id$')),
+    password_changed_at timestamptz NOT NULL DEFAULT now(),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (password_changed_at >= created_at)
 );
 
+-- Çerez yalnız rastgele belirteci taşır, tabloda belirtecin SHA-256 özeti durur.
+-- expires_at mutlak sınırdır (en çok 30 gün). Boşta kalma sınırı last_seen_at + 7 gündür.
 CREATE TABLE sessions (
     token_sha256 bytea PRIMARY KEY CHECK (octet_length(token_sha256) = 32),
     owner_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    last_seen_at timestamptz NOT NULL DEFAULT now(),
     expires_at timestamptz NOT NULL,
-    revoked_at timestamptz
+    revoked_at timestamptz,
+    CHECK (expires_at > created_at AND expires_at <= created_at + interval '720 hours'),
+    CHECK (last_seen_at >= created_at),
+    CHECK (revoked_at IS NULL OR revoked_at >= created_at)
 );
 
 CREATE TABLE goals (
@@ -100,7 +120,7 @@ CREATE TABLE attempt_audio (
     attempt_id uuid PRIMARY KEY,
     owner_id uuid NOT NULL,
     object_key text NOT NULL UNIQUE,
-    media_type text NOT NULL CHECK (media_type IN ('audio/wav', 'audio/mpeg', 'audio/webm', 'audio/ogg', 'audio/mp4')),
+    media_type text NOT NULL CHECK (media_type = 'audio/wav'),
     sha256 bytea NOT NULL CHECK (octet_length(sha256) = 32),
     duration_ms integer NOT NULL CHECK (duration_ms > 0),
     FOREIGN KEY (attempt_id, owner_id) REFERENCES attempts(id, owner_id) ON DELETE CASCADE,
@@ -305,6 +325,7 @@ CREATE TABLE deletion_tombstones (
 );
 
 CREATE INDEX sessions_expiry ON sessions (expires_at);
+CREATE INDEX sessions_owner_active ON sessions (owner_id) WHERE revoked_at IS NULL;
 CREATE INDEX attempts_owner_history ON attempts (owner_id, saved_at DESC, id DESC) WHERE deleted_at IS NULL;
 CREATE INDEX attempts_selected_reference ON attempts (selected_reference_version_id) WHERE selected_reference_version_id IS NOT NULL;
 CREATE INDEX reference_sources_owner_catalog ON reference_sources (owner_id, created_at DESC, id DESC) WHERE deleted_at IS NULL;

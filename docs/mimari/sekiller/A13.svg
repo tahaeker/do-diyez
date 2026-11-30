@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="760" viewBox="0 0 940 760" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">A13 · Sürüm akışı · Dal ve sürüm akışı (trunk tabanlı)</title>
+<desc id="aciklama">main korumalı tek gövdedir; kısa ömürlü özellik dalları PR, diğer üyenin onayı ve yeşil CI ile squash birleştirilir ve her birleşme staging'e gider. vMAJOR.MINOR.PATCH etiketi elle onaydan sonra üretime çıkar; acil düzeltme etiketten açılan dalda yapılır ve main'e geri taşınır.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="940" height="760" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A13 · SÜRÜM AKIŞI</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Dal ve sürüm akışı (trunk tabanlı)</text>
+<polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<polyline points="60,330 900,330" fill="none" stroke="#192c42" stroke-width="4" stroke-linecap="round"/>
+<text x="20" y="335" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">main</text>
+<ellipse cx="100" cy="330" rx="9" ry="9" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="230" cy="330" rx="9" ry="9" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="380" cy="330" rx="9" ry="9" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="520" cy="330" rx="9" ry="9" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="640" cy="330" rx="9" ry="9" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="800" cy="330" rx="9" ry="9" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="100,330 130,170 330,170 380,330" fill="none" stroke="#344e6e" stroke-width="2.4" stroke-linecap="round"/>
+<ellipse cx="170" cy="170" rx="7" ry="7" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="230" cy="170" rx="7" ry="7" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="290" cy="170" rx="7" ry="7" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="230" y="154" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">feat/IS-02-live-trace</text>
+<ellipse cx="380" cy="330" rx="11" ry="11" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="380,330 410,240 470,240 520,330" fill="none" stroke="#344e6e" stroke-width="2.4" stroke-linecap="round"/>
+<ellipse cx="430" cy="240" rx="7" ry="7" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="470" cy="240" rx="7" ry="7" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="460" y="224" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">fix/IS-02-gap-reason</text>
+<ellipse cx="520" cy="330" rx="11" ry="11" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="486,352 554,352 554,376 486,376" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="520" y="370" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">v0.3.0</text>
+<polygon points="766,352 834,352 834,376 766,376" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="800" y="370" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">v0.4.0</text>
+<polyline points="520,376 520,470 680,470" fill="none" stroke="#9b3a2f" stroke-width="2.4" stroke-linecap="round"/>
+<ellipse cx="600" cy="470" rx="7" ry="7" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="680" cy="470" rx="9" ry="9" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
+<text x="600" y="496" font-size="15" font-weight="700" text-anchor="middle" fill="#9b3a2f" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">hotfix/v0.3.1</text>
+<polygon points="646,430 714,430 714,454 646,454" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="680" y="448" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">v0.3.1</text>
+<polyline points="680,430 680,410 640,410 640,340" fill="none" stroke="#9b3a2f" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="700" y="406" font-size="15" font-weight="400" text-anchor="start" fill="#9b3a2f" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">cherry-pick → main</text>
+<text x="352" y="308" font-size="15" font-weight="400" text-anchor="end" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">squash</text>
+<polygon points="560,110 905,110 920,125 920,234 560,234" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="905,110 905,125 920,125" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="572" y="134" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Birleştirme koşulu</text>
+<text x="572" y="154" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">PR: diğer üyenin onayı + bütün CI denetimleri</text>
+<text x="572" y="174" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">yeşil.</text>
+<text x="572" y="194" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Squash başlığı Conventional Commit:</text>
+<text x="572" y="214" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">feat(IS-02): canlı iz boşluk nedeni</text>
+<polyline points="20,544 920,544" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="20" y="560" width="212" height="96" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="126" y="591.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Her birleşme</text>
+<text x="126" y="615.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">main imajı GHCR'ye,</text>
+<text x="126" y="635.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">staging'e otomatik</text>
+<rect x="248" y="560" width="212" height="96" rx="8" fill="#e3f4e1" stroke="#344e6e" stroke-width="1.7"/>
+<text x="354" y="591.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">v* etiketi</text>
+<text x="354" y="615.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">elle onay → üretim; aynı</text>
+<text x="354" y="635.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">imaj özeti</text>
+<rect x="476" y="560" width="212" height="96" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="582" y="591.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Sürüm notu</text>
+<text x="582" y="615.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">commit başlıklarından</text>
+<text x="582" y="635.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">git-cliff ile</text>
+<rect x="704" y="560" width="212" height="96" rx="8" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
+<text x="810" y="591.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Acil düzeltme</text>
+<text x="810" y="615.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">etiketten dal, PATCH artar,</text>
+<text x="810" y="635.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">main'e taşınır</text>
+<text x="20" y="696" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Dallar en çok iki gün yaşar; uzun iş özellik bayrağı arkasında main'e parça parça girer.</text>
+<text x="20" y="718" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">main'e doğrudan itme, zorla itme ve imzasız etiket kapalıdır.</text>
+</g>
+</svg>

@@ -21,6 +21,7 @@
 .study h2 { max-width: 35ch; margin-bottom: .5rem; }
 .study .reading, .study .variant { max-width: 84ch; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; margin: 1.3rem 0; align-items: start; }
+.pair.single { grid-template-columns: minmax(0, 1fr); max-width: 58rem; }
 .pair figure { background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; overflow: hidden; }
 .pair figcaption { display: flex; flex-direction: column; padding: .75rem 1rem .65rem; border-bottom: 1px solid var(--line); margin: 0; }
 .pair figcaption strong { color: var(--ink); }

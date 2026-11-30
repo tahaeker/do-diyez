@@ -11,6 +11,12 @@ info:
     ait, var olmayan ve silinmiş kaynaklar aynı 404 biçimini alır. Bilinen silmenin
     sahibi DELETE tekrarında 204 alır. Hesap kimliği istemciden alınmaz.
 
+    Hesap açma (`POST /accounts`) ve giriş (`POST /session`) oturum gerektirmez, ama
+    `Origin` denetimi bunlarda ve çıkışta (`DELETE /session`) da uygulanır. Böylece başka
+    bir site kullanıcıyı kendi hesabına sokamaz veya oturumunu kapatamaz. Hesap açma ve
+    giriş kenar katmanında ve uygulamada hız sınırına tabidir. Sınır aşılınca 429 ve
+    `Retry-After` döner. Hesap ve oturum yanıtları da `Cache-Control: no-store` ile gelir.
+
     Tüm aralıklar kaynak dosyanın ilk çözümlenmiş örneğinden itibaren tam sayı ms
     cinsinden [startMs, endMs) biçimindedir ve kaynak süresine sığar. Sıfır başlangıç
     geçerlidir. İstemci kayıt sırasında kendi izini yerelde çalıştırır. Hazır referans
@@ -20,6 +26,113 @@ servers:
 security:
   - SessionCookie: []
 paths:
+  /accounts:
+    post:
+      operationId: createAccount
+      summary: E-posta ve parolayla hesap aç
+      description: |
+        Sunucu e-postanın baştaki ve sondaki boşluğunu kırpar, harflerini küçültür. Örneğin
+        `Ayse@Example.com` girişi `ayse@example.com` olarak saklanır ve aranır. Parola 12–128 karakterdir. Büyük harf, rakam
+        veya simge zorunluluğu yoktur, boşluk dahil her karakter kabul edilir ve parola
+        kırpılmaz. Ürün isteğe bağlı olarak parolayı bilinen sızıntı listesinde arar ve
+        bulunursa 422 verir. Parola Argon2id ile özetlenir.
+
+        Yanıt, e-posta yeni de olsa kayıtlı da olsa aynı 202 gövdesidir ve oturum açmaz.
+        Kayıtlı e-postada yeni hesap açılmaz, mevcut hesabın parolası değişmez. Böylece kayıt
+        formu bir e-postanın üründe kullanılıp kullanılmadığını açığa vurmaz. İki durumda da
+        aynı Argon2id hesabı yapılır ve yanıt süresi farkı da bilgi vermez. Arayüz ardından
+        aynı bilgilerle `POST /session` çağırır. Yeni hesabın sahibi bu adımda oturum alır,
+        başka birinin e-postasını deneyen kişi ise girişte genel 401 görür.
+
+        Tekrar gönderim yeni hesap açmaz, çünkü e-posta benzersizdir. Bu yüzden
+        `Idempotency-Key` gerekmez.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AccountRequest'}
+            example: {email: ayse@example.com, password: uzun ve akılda kalan cümle}
+      responses:
+        '202':
+          description: İstek alındı. Hesap yeni açılmış veya e-posta zaten kayıtlı olabilir. Çerez verilmez.
+          headers:
+            Cache-Control: {$ref: '#/components/headers/NoStore'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AccountRequestAccepted'}
+              example: {nextStep: sign_in, message: İsteğiniz alındı. Aynı e-posta ve parolayla oturum açın.}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '403': {$ref: '#/components/responses/OriginRejected'}
+        '422': {$ref: '#/components/responses/AccountInputRejected'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /session:
+    post:
+      operationId: signIn
+      summary: E-posta ve parolayla oturum aç
+      description: |
+        Bilgiler doğruysa sunucu 32 baytlık yeni rastgele belirteç üretir, özetini
+        `sessions` tablosuna yazar ve çerezi ayarlar. İstekte eski bir oturum çerezi varsa
+        o oturum iptal edilir ve belirteç hiçbir zaman yeniden kullanılmaz. Bilinmeyen
+        e-posta ile yanlış parola aynı 401 gövdesini alır. Bilinmeyen e-postada da sahte bir
+        Argon2id doğrulaması yapılır, böylece yanıt süresi de iki durumu ayırt ettirmez. Saklanan özetin parametreleri güncel ayarın altındaysa
+        başarılı girişte parola yeni ayarla yeniden özetlenir.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/SignInRequest'}
+            example: {email: ayse@example.com, password: uzun ve akılda kalan cümle}
+      responses:
+        '200':
+          description: Yeni oturum açıldı. Çerez yanıtla birlikte ayarlanır.
+          headers:
+            Set-Cookie: {$ref: '#/components/headers/SetSessionCookie'}
+            Cache-Control: {$ref: '#/components/headers/NoStore'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Session'}
+              example: {email: ayse@example.com, expiresAt: '2026-12-02T14:10:00Z'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/InvalidCredentials'}
+        '403': {$ref: '#/components/responses/OriginRejected'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+    get:
+      operationId: getSession
+      summary: Geçerli oturumun e-postasını ve bitiş zamanını oku
+      description: |
+        Arayüz sayfa açılışında kullanıcının oturumda olup olmadığını bu çağrıyla öğrenir.
+        Hesap kimliği dönmez. `expiresAt`, boşta kalma sınırı ile mutlak sınırdan erken olanıdır.
+      responses:
+        '200':
+          description: Oturum geçerli.
+          headers:
+            Cache-Control: {$ref: '#/components/headers/NoStore'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Session'}
+              example: {email: ayse@example.com, expiresAt: '2026-12-02T14:10:00Z'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+    delete:
+      operationId: signOut
+      summary: Oturumu kapat ve çerezi sil
+      description: |
+        Sunucudaki oturuma `revoked_at` yazılır ve açık oynatma akışları durur. 204 yanıtı
+        çerezi siler. Oturumu zaten kapalı, süresi bitmiş veya çerezi olmayan istek de 204
+        alır. İptal yazılamazsa 503 döner ve çerez silinmez, kullanıcı çıkışı yeniden dener.
+      security:
+        - SessionCookie: []
+        - {}
+      responses:
+        '204':
+          description: Oturum kapalı. Tekrar aynı sonucu verir.
+          headers:
+            Set-Cookie: {$ref: '#/components/headers/ClearSessionCookie'}
+        '403': {$ref: '#/components/responses/OriginRejected'}
+        '503': {$ref: '#/components/responses/Unavailable'}
   /attempts:
     post:
       operationId: saveAttempt
@@ -39,7 +152,7 @@ paths:
                 goalCode: {$ref: '#/components/schemas/GoalCode'}
                 referenceVersionId: {$ref: '#/components/schemas/Id'}
             encoding:
-              audio: {contentType: 'audio/webm, audio/ogg, audio/mp4, audio/wav, audio/mpeg'}
+              audio: {contentType: 'audio/wav'}
       responses:
         '201':
           description: Özgün ses ve deneme kalıcı olarak kabul edildi.
@@ -494,7 +607,27 @@ components:
       type: apiKey
       in: cookie
       name: __Host-vocalscope_session
-      description: Opak oturum çerezi Secure, HttpOnly, SameSite=Lax ve Path=/ ile ayarlanır. Sunucudaki oturum iptal edilebilir.
+      description: |
+        Opak oturum çerezi Secure, HttpOnly, SameSite=Lax ve Path=/ ile, Domain olmadan
+        ayarlanır. `__Host-` öneki bu özellikleri tarayıcıda zorunlu kılar. Çerez 32 baytlık
+        rastgele belirteci taşır, sunucu yalnız SHA-256 özetini saklar. Oturum 7 gün
+        kullanılmazsa veya açılışından 30 gün geçerse biter. Sunucudaki oturum iptal edilebilir.
+  headers:
+    NoStore:
+      description: Hesap ve oturum yanıtları önbelleğe alınmaz.
+      schema: {type: string, const: no-store}
+    SetSessionCookie:
+      description: Yeni oturum çerezi. `Max-Age` mutlak sınır olan 30 günü verir, boşta kalma sınırını sunucu denetler.
+      schema: {type: string}
+      example: __Host-vocalscope_session=q3J0b2tlbi1vcm5lZ2k; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000
+    ClearSessionCookie:
+      description: Oturum çerezini tarayıcıdan siler.
+      schema: {type: string}
+      example: __Host-vocalscope_session=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0
+    RetryAfter:
+      description: Yeni denemeden önce beklenecek saniye.
+      schema: {type: integer, minimum: 1}
+      example: 60
   parameters:
     IdempotencyKey:
       name: Idempotency-Key
@@ -552,6 +685,25 @@ components:
             range: {value: {code: invalid_range, message: Bitiş başlangıçtan büyük ve kaynak süresi içinde olmalıdır.}}
             audio: {value: {code: audio_unreadable, message: Ses dosyası okunamadı.}}
             sameAttempt: {value: {code: same_attempt, message: A ve B için iki ayrı deneme seçin.}}
+    InvalidCredentials:
+      description: E-posta veya parola hatalı. Bilinmeyen e-posta ile yanlış parola aynı gövdeyi alır.
+      headers:
+        Cache-Control: {$ref: '#/components/headers/NoStore'}
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: invalid_credentials, message: E-posta veya parola hatalı.}}}
+    AccountInputRejected:
+      description: E-posta biçimi veya parola kuralı karşılanmadı. Bu yanıt e-postanın kayıtlı olup olmadığını söylemez.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Problem'}
+          examples:
+            email: {value: {code: invalid_email, message: Geçerli bir e-posta adresi girin.}}
+            passwordLength: {value: {code: invalid_password, message: Parola 12 ile 128 karakter arasında olmalıdır.}}
+            breached: {value: {code: invalid_password, message: Bu parola bilinen bir veri sızıntısında yer alıyor. Başka bir parola seçin.}}
+    TooManyRequests:
+      description: Hesap açma veya giriş için hız sınırı aşıldı.
+      headers:
+        Retry-After: {$ref: '#/components/headers/RetryAfter'}
+      content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: rate_limited, message: Çok fazla deneme yapıldı. Biraz bekleyip yeniden deneyin.}}}
     Unavailable:
       description: Geçici servis sorunu. Yazma isteği aynı işlem anahtarı ve içerikle tekrar denenebilir.
       content: {application/json: {schema: {$ref: '#/components/schemas/Problem'}, example: {code: temporarily_unavailable, message: Geçici sorun. İşlemi yeniden deneyin.}}}
@@ -589,8 +741,50 @@ components:
       additionalProperties: false
       required: [code, message]
       properties:
-        code: {type: string, enum: [bad_request, unauthenticated, origin_rejected, not_found, idempotency_conflict, reference_unavailable, upload_too_large, unsupported_media, invalid_range, audio_unreadable, same_attempt, invalid_byte_range, temporarily_unavailable]}
+        code: {type: string, enum: [bad_request, unauthenticated, invalid_credentials, origin_rejected, not_found, idempotency_conflict, reference_unavailable, upload_too_large, unsupported_media, invalid_range, audio_unreadable, same_attempt, invalid_email, invalid_password, invalid_byte_range, rate_limited, temporarily_unavailable]}
         message: {type: string}
+    Email:
+      type: string
+      format: email
+      minLength: 3
+      maxLength: 254
+      description: İstemci kırpılmış değer gönderir. Sunucu yine de baştaki ve sondaki boşluğu kırpar, harfleri küçültür ve bu biçimde arar.
+    AccountRequest:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email: {$ref: '#/components/schemas/Email'}
+        password:
+          type: string
+          minLength: 12
+          maxLength: 128
+          description: Uzunluk dışında bileşim kuralı yoktur. Kırpılmaz.
+    SignInRequest:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email: {$ref: '#/components/schemas/Email'}
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: Kısa veya yanlış parola aynı 401 yanıtını alır.
+    AccountRequestAccepted:
+      type: object
+      additionalProperties: false
+      required: [nextStep, message]
+      properties:
+        nextStep: {type: string, const: sign_in}
+        message: {type: string}
+    Session:
+      type: object
+      additionalProperties: false
+      required: [email, expiresAt]
+      properties:
+        email: {$ref: '#/components/schemas/Email'}
+        expiresAt: {type: string, format: date-time}
     TimeRange:
       type: object
       additionalProperties: false

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="860" viewBox="0 0 940 860" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">A09 · Ortamlar · Ortamlar ve yükseltme yolu</title>
+<desc id="aciklama">Kod yerelde devcontainer ve docker compose ile geliştirilir, her PR geçici CI ortamında sınanır. CI'nin bir kez derlediği değişmez imaj özeti main birleşince staging'e, v* etiketi ve elle onayla üretime terfi eder. Yapılandırma ortam dosyalarında, sırlar SOPS ve age ile şifreli tutulur.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="940" height="860" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A09 · ORTAMLAR</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Ortamlar ve yükseltme yolu</text>
+<polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="20" y="150" width="180" height="240" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="110" y="175.68" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Yerel</text>
+<text x="110" y="199.68" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[devcontainer,</text>
+<text x="110" y="219.68" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">docker compose]</text>
+<text x="32" y="243.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• tohum verisi (seed)</text>
+<text x="32" y="263.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Garage veya dosya</text>
+<text x="32" y="283.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   sistemi adaptörü</text>
+<text x="32" y="303.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Anthropic kapalı:</text>
+<text x="32" y="323.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   LocalTemplate</text>
+<text x="32" y="343.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• imaj yerelde derlenir</text>
+<rect x="260" y="150" width="180" height="240" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="350" y="175.68" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">CI (geçici)</text>
+<text x="350" y="199.68" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[GitHub Actions]</text>
+<text x="272" y="223.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• services: postgres:18</text>
+<text x="272" y="243.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• her PR için sıfırdan</text>
+<text x="272" y="263.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• imaj bir kez derlenir</text>
+<text x="272" y="283.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• sırlar: GitHub Secrets</text>
+<rect x="500" y="150" width="180" height="240" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="590" y="175.68" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Staging</text>
+<text x="590" y="199.68" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[aynı VPS, ayrı proje]</text>
+<text x="512" y="223.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• main birleşince</text>
+<text x="512" y="243.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   otomatik</text>
+<text x="512" y="263.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• yalnız sentetik veri</text>
+<text x="512" y="283.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• staging.&lt;alan-adı&gt;</text>
+<text x="512" y="303.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Anthropic test</text>
+<text x="512" y="323.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   anahtarı</text>
+<rect x="740" y="150" width="180" height="240" rx="8" fill="#e3f4e1" stroke="#344e6e" stroke-width="1.7"/>
+<text x="830" y="175.68" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Üretim</text>
+<text x="830" y="199.68" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[aynı VPS, ana proje]</text>
+<text x="752" y="223.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• v* etiketi + elle onay</text>
+<text x="752" y="243.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• gerçek kullanıcı verisi</text>
+<text x="752" y="263.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• &lt;alan-adı&gt;</text>
+<text x="752" y="283.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• geri alma: önceki</text>
+<text x="752" y="303.68" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   özet</text>
+<polyline points="200,300 260,300" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="230" y="132" font-size="15" font-weight="700" text-anchor="middle" fill="#4a5f76">git push, PR →</text>
+<polyline points="440,300 500,300" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="470" y="132" font-size="15" font-weight="700" text-anchor="middle" fill="#4a5f76">main'e birleşme →</text>
+<polyline points="680,300 740,300" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="710" y="132" font-size="15" font-weight="700" text-anchor="middle" fill="#4a5f76">v* etiketi + onay →</text>
+<rect x="260" y="430" width="660" height="92" rx="10" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="278" y="458" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Değişmez imaj özeti (GHCR)</text>
+<text x="278" y="484" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">ghcr.io/&lt;kuruluş&gt;/vocalscope-api@sha256:… ve vocalscope-worker@sha256:…</text>
+<text x="278" y="506" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Staging ve üretim yeniden derlemez; aynı özeti çeker.</text>
+<polyline points="350,390 350,430" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="590,390 590,430" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="830,390 830,430" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="20" y="570" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Yapılandırma ve sırlar</text>
+<rect x="20" y="590" width="290" height="120" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="165" y="623.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Ortam dosyası</text>
+<text x="165" y="647.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">infra/env/&lt;ortam&gt;.env: gizli olmayan</text>
+<text x="165" y="667.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ayarlar (alan adı, sınırlar, özellik</text>
+<text x="165" y="687.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">bayrakları)</text>
+<rect x="325" y="590" width="290" height="120" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="470" y="633.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Şifreli sırlar</text>
+<text x="470" y="657.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">infra/secrets/&lt;ortam&gt;.sops.yaml: SOPS</text>
+<text x="470" y="677.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">+ age; ortam başına ayrı age anahtarı</text>
+<rect x="630" y="590" width="290" height="120" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="775" y="633.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Dağıtımda</text>
+<text x="775" y="657.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">sops -d → tmpfs; docker compose</text>
+<text x="775" y="677.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">--env-file; sır imaja ve günlüğe girmez</text>
+<polygon points="20,740 905,740 920,755 920,824 20,824" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="905,740 905,755 920,755" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="32" y="764" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Kural</text>
+<text x="32" y="784" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Aynı yapılandırma şeması her ortamda doğrulanır (pydantic-settings); eksik ya da fazla anahtar uygulamayı başlatmaz. Üretim</text>
+<text x="32" y="804" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">age anahtarı yalnız VPS'te ve iki ekip üyesinin parola yöneticisinde tutulur.</text>
+</g>
+</svg>

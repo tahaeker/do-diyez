@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-15 aciklama-15">
   <title id="baslik-15">Canlı iz ve dinleme hangi zamanlara bakar?</title>
-  <desc id="aciklama-15">Örnekte sesin alınması ile iz noktasının ekranda ilk görünmesi arasında 240 milisaniye vardır. Canlı iz hedefi, her masaüstü test profili ve çalışma biçiminde olayların en az yüzde 95’inin 300 milisaniye içinde görünmesidir. Dinleme örneğinde kayıttaki işaret 24,000 saniye, oynatılan an 24,080 saniye ve fark artı 80 milisaniyedir. Her masaüstü test profilinde dinleme hedefi, olayların en az yüzde 95’inde bu farkın ±150 milisaniye içinde kalmasıdır.</desc>
+  <desc id="aciklama-15">Örnekte sesin alınması ile iz noktasının ekranda ilk görünmesi arasında yaklaşık 120 milisaniye vardır. Canlı iz hedefi, her masaüstü test profili ve çalışma biçiminde olayların en az yüzde 95’inin 300 milisaniye içinde görünmesidir. Dinleme örneğinde kayıttaki işaret 24,000 saniye, oynatılan an 24,080 saniye ve fark artı 80 milisaniyedir. Her masaüstü test profilinde dinleme hedefi, olayların en az yüzde 95’inde bu farkın ±150 milisaniye içinde kalmasıdır.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -30,14 +30,14 @@
 <g id="15-canli-iz">
 <rect x="43" y="96" width="714" height="150" rx="13" class="tealWash"/>
 <text x="61" y="127" class="label teal" text-anchor="start">Canlı iz · Ses ne zaman görünür?</text>
-<text x="61" y="159" class="bold" text-anchor="start">Örnek · 240 ms</text>
+<text x="61" y="159" class="bold" text-anchor="start">Örnek · ≈120 ms</text>
 <path d="M154 203L491 203" class="tealLine" marker-end="url(#a15)"/>
 <circle cx="154" cy="203" r="5" class="tealFill"/>
 <circle cx="474" cy="203" r="5" class="tealFill"/>
 <text x="154" y="188" class="small" text-anchor="middle">Ses alındı</text>
 <text x="474" y="188" class="small" text-anchor="middle">İz ekranda</text>
 <text x="154" y="230" class="small" text-anchor="middle">0 ms</text>
-<text x="474" y="230" class="bold teal" text-anchor="middle">240 ms</text>
+<text x="474" y="230" class="bold teal" text-anchor="middle">≈120 ms</text>
 <path d="M536 147L536 229" class="guide"/>
 <text x="550" y="159" class="bold teal" text-anchor="start">Test hedefi · p95</text>
 <text x="550" y="188" class="small" text-anchor="start">Olayların en az %95’i</text>
