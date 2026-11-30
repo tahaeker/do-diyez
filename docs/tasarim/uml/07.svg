@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-07 · Bileşen · Bileşenler ve adlı arayüzler</title>
-<desc id="aciklama">Tarayıcı uygulaması IAttemptAPI ile REST /api/v1 işlemlerini, IClipStream ile bayt aralıklı ses akışını API alt sisteminden alır. API alt sistemi AuthController ile AttemptService, ReferenceService, AnalysisService, ClipService, ComparisonService, SummaryService, DeletionService ve ExplanationService bileşenlerinden oluşur. API servisleri ve analiz işçisi IAttemptRepository, IJobQueue ve IObjectStore arayüzlerini PostgreSQL ve Garage uyarlayıcılarından alır. IExplanationProvider'ı AnthropicAdapter ve LocalTemplate gerçekleştirir; dış hizmet kapalıysa veya 4 s içinde doğrulanmış yanıt gelmezse LocalTemplate kullanılır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-07 · Component · Components and named interfaces</title>
+<desc id="aciklama">The browser application obtains the REST /api/v1 operations through IAttemptAPI and the byte-range audio stream through IClipStream from the API subsystem. The API subsystem consists of AuthController and the components AttemptService, ReferenceService, AnalysisService, ClipService, ComparisonService, SummaryService, DeletionService and ExplanationService. The API services and the analysis worker obtain IAttemptRepository, IJobQueue and IObjectStore from the PostgreSQL and Garage adapters. AnthropicAdapter and LocalTemplate realise IExplanationProvider; if the external service is off or no validated response arrives within 4 s, LocalTemplate is used.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,15 +14,15 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-07 · BİLEŞEN</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Bileşenler ve adlı arayüzler</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-07 · COMPONENT</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Components and named interfaces</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="20" y="96" width="290" height="470" rx="0" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="284" y="104" width="15" height="17" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.2"/>
 <rect x="281" y="107" width="7" height="4" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <rect x="281" y="114" width="7" height="4" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <text x="32" y="116" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«subsystem»</text>
-<text x="120.474" y="116" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Tarayıcı uygulaması</text>
+<text x="120.474" y="116" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Browser application</text>
 <rect x="34" y="140" width="128" height="56" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="140" y="146" width="13" height="14" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.1"/>
 <rect x="137" y="149" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
@@ -81,7 +81,7 @@
 <rect x="545" y="149" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <rect x="545" y="154" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <text x="510.0" y="173" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">ClipService</text>
-<text x="510.0" y="190" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">kesit ve aralık</text>
+<text x="510.0" y="190" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">clip and range</text>
 <rect x="582" y="140" width="145" height="56" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="705" y="146" width="13" height="14" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.1"/>
 <rect x="702" y="149" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
@@ -102,7 +102,7 @@
 <rect x="1185" y="149" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <rect x="1185" y="154" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <text x="1130.0" y="173" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">ExplanationService</text>
-<text x="1130.0" y="190" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">izin listesi</text>
+<text x="1130.0" y="190" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">allow-list</text>
 <rect x="450" y="240" width="160" height="56" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="588" y="246" width="13" height="14" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.1"/>
 <rect x="585" y="249" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
@@ -175,7 +175,7 @@
 <rect x="1195" y="439" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <rect x="1195" y="444" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <text x="1165.0" y="463" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">LocalTemplate</text>
-<text x="1165.0" y="480" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">yerel</text>
+<text x="1165.0" y="480" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">local</text>
 <rect x="524" y="340" width="12" height="12" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="530,296 530,340" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="530.0,352 530,381" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
@@ -212,19 +212,19 @@
 <rect x="951" y="567" width="7" height="4" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <rect x="951" y="574" width="7" height="4" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <text x="432" y="576" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">«subsystem»</text>
-<text x="520.474" y="576" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Analiz işçisi (vocalscope-worker)</text>
+<text x="520.474" y="576" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Analysis worker (vocalscope-worker)</text>
 <rect x="440" y="616" width="170" height="56" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="588" y="622" width="13" height="14" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.1"/>
 <rect x="585" y="625" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <rect x="585" y="630" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <text x="525.0" y="649" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">EvidencePublisher</text>
-<text x="525.0" y="666" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">tek işlemde yayın</text>
+<text x="525.0" y="666" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">single-transaction publish</text>
 <rect x="630" y="616" width="160" height="56" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="768" y="622" width="13" height="14" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.1"/>
 <rect x="765" y="625" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <rect x="765" y="630" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
 <text x="710.0" y="649" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">JobCoordinator</text>
-<text x="710.0" y="666" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">60 s kira</text>
+<text x="710.0" y="666" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">60 s lease</text>
 <rect x="810" y="616" width="155" height="56" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="943" y="622" width="13" height="14" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.1"/>
 <rect x="940" y="625" width="6" height="3" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1"/>
@@ -251,17 +251,17 @@
 <polyline points="890.0,490 890,510" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <ellipse cx="890" cy="518" rx="8" ry="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="890,562 890,616" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<polygon points="20,586 279,586 294,601 294,678 20,678" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="279,586 279,601 294,601" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="32" y="609" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">AnthropicAdapter ve LocalTemplate</text>
-<text x="32" y="628" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">IExplanationProvider'ı sağlar. Dış</text>
-<text x="32" y="647" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">hizmet kapalı ya da yanıt 4 s içinde</text>
-<text x="32" y="666" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">doğrulanmazsa LocalTemplate döner.</text>
-<polygon points="1000,586 1146,586 1161,601 1161,678 1000,678" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="1146,586 1146,601 1161,601" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="1012" y="609" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Kare: sınır portu.</text>
-<text x="1012" y="628" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Top sağlanan, yuva</text>
-<text x="1012" y="647" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">gereken arayüzdür.</text>
-<text x="1012" y="666" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Kesik ok: «use».</text>
+<polygon points="20,586 322,586 337,601 337,678 20,678" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="322,586 322,601 337,601" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="32" y="609" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">AnthropicAdapter and LocalTemplate</text>
+<text x="32" y="628" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">provide IExplanationProvider. If the</text>
+<text x="32" y="647" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">external service is off or no reply is</text>
+<text x="32" y="666" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">validated within 4 s, LocalTemplate answers.</text>
+<polygon points="1000,586 1167,586 1182,601 1182,678 1000,678" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="1167,586 1167,601 1182,601" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="1012" y="609" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Square: boundary port.</text>
+<text x="1012" y="628" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Ball: provided, socket:</text>
+<text x="1012" y="647" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">required interface.</text>
+<text x="1012" y="666" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Dashed arrow: «use».</text>
 </g>
 </svg>

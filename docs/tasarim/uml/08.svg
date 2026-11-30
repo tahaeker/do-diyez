@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-08 · Birleşik yapı · Analiz işçisinin parçaları ve akan veriler</title>
-<desc id="aciklama">AnalysisWorker üç tipli sınır portuyla çalışır: jobPort işi coordinator'a, storePort sesi decoder'a, dbPort sonucu publisher'a devreder. Parçalar arasında PCM, PitchFrame, GapSegment, Alignment ve Measurement öğeleri akar. melody parçası yalnız referans hazırlama işinde çalışır: RMVPE ile karışımdan çıkardığı melodiyi publisher yazar. Analiz işinde aligner hazırlanmış referans melodisini (ReferenceTrackSegment, PitchFrame[*]) dbPort üzerinden okur. htdemucs ayırıcısı yalnız 0..1 çokluklu değerlendirme adayıdır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-08 · Composite structure · Analysis worker parts and flowing data</title>
+<desc id="aciklama">AnalysisWorker works through three typed boundary ports: jobPort delegates the job to coordinator, storePort the audio to decoder, and dbPort the result to publisher. PCM, PitchFrame, GapSegment, Alignment and Measurement items flow between the parts. The melody part runs only in the reference-preparation job: publisher writes the melody it extracts from the mix with RMVPE. In an analysis job, aligner reads the prepared reference melody (ReferenceTrackSegment, PitchFrame[*]) through dbPort. The htdemucs separator is only an evaluation candidate with multiplicity 0..1.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,14 +14,14 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-08 · BİRLEŞİK YAPI</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Analiz işçisinin parçaları ve akan veriler</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-08 · COMPOSITE STRUCTURE</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Analysis worker parts and flowing data</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="40" y="96" width="1180" height="590" rx="0" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="56" y="122" font-size="18" font-weight="700" text-anchor="start" fill="#192c42">AnalysisWorker</text>
 <rect x="190" y="130" width="230" height="64" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="305.0" y="159.0" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">coordinator: JobCoordinator</text>
-<text x="305.0" y="178.0" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">[1] · 60 s kira, heartbeat</text>
+<text x="305.0" y="178.0" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">[1] · 60 s lease, heartbeat</text>
 <rect x="190" y="340" width="230" height="64" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="305.0" y="369.0" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">decoder: FfmpegDecoder</text>
 <text x="305.0" y="388.0" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">[1] · ffmpeg → PCM mono</text>
@@ -30,26 +30,26 @@
 <text x="585.0" y="248.0" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">[1] · librosa pYIN</text>
 <rect x="470" y="430" width="230" height="64" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
 <text x="585.0" y="459.0" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">separator: SourceSeparator</text>
-<text x="585.0" y="478.0" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">[0..1] · htdemucs, aday</text>
+<text x="585.0" y="478.0" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">[0..1] · htdemucs, candidate</text>
 <rect x="470" y="590" width="230" height="64" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="585.0" y="619.0" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">speech: SpeechMeter</text>
-<text x="585.0" y="638.0" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">[1] · Silero VAD + hece</text>
+<text x="585.0" y="638.0" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">[1] · Silero VAD + syllable</text>
 <rect x="760" y="300" width="210" height="64" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="865.0" y="329.0" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">aligner: PassageAligner</text>
-<text x="865.0" y="348.0" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">[1] · iki ankraj</text>
+<text x="865.0" y="348.0" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">[1] · two anchors</text>
 <rect x="760" y="440" width="210" height="64" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="865.0" y="469.0" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">melody: MelodyExtractor</text>
 <text x="865.0" y="488.0" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">[0..1] · RMVPE</text>
-<text x="865.0" y="522" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">{yalnız referans hazırlama işinde}</text>
+<text x="865.0" y="522" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">{only in reference preparation}</text>
 <rect x="1068" y="200" width="140" height="360" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="1138" y="231.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">publisher:</text>
 <text x="1138" y="251.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">EvidencePublisher</text>
 <text x="1138" y="271.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">[1]</text>
-<text x="1080" y="400" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">kirayı ve</text>
-<text x="1080" y="420" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">kaynağı yeniden</text>
-<text x="1080" y="440" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">denetler, kanıtı</text>
-<text x="1080" y="460" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">tek işlemde</text>
-<text x="1080" y="480" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">yayımlar</text>
+<text x="1080" y="400" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">rechecks lease</text>
+<text x="1080" y="420" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">and source,</text>
+<text x="1080" y="440" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">publishes evidence</text>
+<text x="1080" y="460" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">in one</text>
+<text x="1080" y="480" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">transaction</text>
 <rect x="34" y="156" width="12" height="12" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="46,162 190,162" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <text x="54" y="188" font-size="14" font-weight="700" text-anchor="start" fill="#192c42">jobPort</text>
@@ -76,12 +76,12 @@
 <text x="408" y="520" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">PCM</text>
 <polyline points="420,388 750,388 750,456 760,456" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <polygon points="591.0,388.0 580.0,382.0 580.0,394.0" fill="#192c42" stroke="#192c42" stroke-width="1.7"/>
-<text x="600" y="380" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">PCM (karışım)</text>
+<text x="600" y="380" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">PCM (mix)</text>
 <polyline points="455,388 455,462 470,462" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polygon points="455.0,431.0 449.0,420.0 461.0,420.0" fill="#192c42" stroke="#192c42" stroke-width="1.7"/>
 <polyline points="700,478 760,478" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polygon points="736.0,478.0 725.0,472.0 725.0,484.0" fill="#192c42" stroke="#192c42" stroke-width="1.7"/>
-<text x="730" y="470" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">vokal PCM</text>
+<text x="730" y="470" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">vocal PCM</text>
 <polyline points="700,248 865,248 865,300" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <polygon points="788.5,248.0 777.5,242.0 777.5,254.0" fill="#192c42" stroke="#192c42" stroke-width="1.7"/>
 <text x="800" y="240" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">PitchFrame[*]</text>
@@ -102,11 +102,11 @@
 <polyline points="700,622 1130,622 1138,560" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <polygon points="921.0,622.0 910.0,616.0 910.0,628.0" fill="#192c42" stroke="#192c42" stroke-width="1.7"/>
 <text x="900" y="614" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Measurement[*]</text>
-<polygon points="56,590 309,590 324,605 324,663 56,663" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="309,590 309,605 324,605" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="68" y="613" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">separator [0..1] varsayılan yolda yok:</text>
-<text x="68" y="632" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">RMVPE vokal perdesini karışımdan</text>
-<text x="68" y="651" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">çıkarır; ayırıcı yalnız deney adayıdır.</text>
-<text x="780" y="676" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">▶ akan öğe · kesik çizgi: isteğe bağlı parça</text>
+<polygon points="56,590 378,590 393,605 393,663 56,663" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="378,590 378,605 393,605" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="68" y="613" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">separator [0..1] is absent on the default path:</text>
+<text x="68" y="632" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">RMVPE extracts vocal pitch from the mix;</text>
+<text x="68" y="651" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">the separator is only an experimental candidate.</text>
+<text x="780" y="676" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">▶ flowing item · dashed line: optional part</text>
 </g>
 </svg>

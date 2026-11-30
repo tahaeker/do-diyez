@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-01 aciklama-01">
-  <title id="baslik-01">Provamı hangi cihazda yaparım?</title>
-  <desc id="aciklama-01">Masaüstü tarayıcıda mikrofonla kayıt yapar, kayıt sırasında kendi sesinin canlı izini takip eder ve sonrasında geçmişini, ölçümlerini ve seçtiğin kesitleri açarsın. Telefon tarayıcısında geçmişi, incelemeyi ve dinlemeyi kullanırsın.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-01 aciklama-01">
+  <title id="baslik-01">Which device do I rehearse on?</title>
+  <desc id="aciklama-01">On a desktop browser you record with the microphone, follow a live trace of your own voice while recording, then open your history, measurements and chosen clips. On a phone browser you use history, review and listening.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,23 +26,23 @@
     <pattern id="p01" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Provamı hangi cihazda yaparım?</text>
+<text x="42" y="59" class="heading" text-anchor="start">Which device do I rehearse on?</text>
 <g id="01-masaustu">
 <rect x="42" y="106" width="424" height="251" rx="18" class="dark"/>
 <rect x="54" y="117" width="400" height="227" rx="9" class="sheet"/>
 <rect x="54" y="117" width="400" height="55" rx="9" class="tealWash"/>
 <rect x="54" y="156" width="400" height="16" rx="0" class="tealWash"/>
 <path transform="translate(67 128) scale(1.2)" d="M1.5 4h21v14h-21zM12 18v3m-5 0h10" class="tealLine"/>
-<text x="113" y="151" class="label teal" text-anchor="start">Masaüstü tarayıcısı</text>
+<text x="113" y="151" class="label teal" text-anchor="start">Desktop browser</text>
 <circle cx="89" cy="206" r="18" class="tealWash"/>
 <path transform="translate(79 197) scale(0.85)" d="M12 3a3.5 3.5 0 0 1 3.5 3.5v5a3.5 3.5 0 0 1-7 0v-5A3.5 3.5 0 0 1 12 3ZM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8" class="tealLine"/>
-<text x="120" y="214" class="strong" text-anchor="start">Mikrofondan kaydet</text>
+<text x="120" y="214" class="strong" text-anchor="start">Record from microphone</text>
 <path d="M71 240L437 240" class="guide"/>
 <path class="wave" d="M73 269.6v2.8 M74.4 267.6v6.8 M75.7 268.8v4.4 M77.1 265.7v10.6 M78.5 261.9v18.2 M79.9 265.8v10.4 M81.2 259.9v22.2 M82.6 258.4v25.2 M84 265v12 M85.3 266.7v8.6 M86.7 264v14 M88.1 259.4v23.2 M89.4 257v28 M90.8 261.9v18.2 M92.2 266.9v8.2 M93.6 265.5v11 M94.9 262.6v16.8 M96.3 259.5v23 M97.7 265.5v11 M99 269.2v3.6 M100.4 266v10 M101.8 263.2v15.6 M103.1 260.5v21 M104.5 265.4v11.2 M105.9 268.5v5 M107.3 267.6v6.8 M108.6 268.6v4.8 M110 269.3v3.4"/>
-<text x="120" y="279" class="strong" text-anchor="start">Canlı ses izini takip et</text>
+<text x="120" y="279" class="strong" text-anchor="start">Follow the live voice trace</text>
 <path d="M71 304L437 304" class="guide"/>
 <path transform="translate(80 311) scale(0.85)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="tealLine"/>
-<text x="120" y="329" class="body" text-anchor="start">Geçmişi aç, incele ve dinle</text>
+<text x="120" y="329" class="body" text-anchor="start">Open history, review, listen</text>
 <path d="M238 358v18m-53 0h106" class="tealLine"/>
 </g>
 <g id="01-telefon">
@@ -50,17 +50,17 @@
 <rect x="510" y="109" width="236" height="271" rx="18" class="sheet"/>
 <rect x="585" y="112" width="86" height="7" rx="3" class="tealFill"/>
 <path transform="translate(521 132) scale(0.95)" d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2zm3 17.5h4" class="tealLine"/>
-<text x="551" y="150" class="label teal" text-anchor="start">Telefon tarayıcısı</text>
+<text x="551" y="150" class="label teal" text-anchor="start">Phone browser</text>
 <rect x="531" y="177" width="195" height="47" rx="8" class="tealWash"/>
 <path transform="translate(542 186) scale(0.95)" d="M3 6h7l2 3h9v11H3z" class="tealLine"/>
-<text x="577" y="207" class="strong" text-anchor="start">Geçmişi aç</text>
+<text x="577" y="207" class="strong" text-anchor="start">Open history</text>
 <rect x="531" y="232" width="195" height="47" rx="8" class="tealWash"/>
 <path transform="translate(542 243) scale(0.95)" d="M5 3h10l4 4v14H5zm10 0v5h4M8 12h8m-8 4h8" class="tealLine"/>
-<text x="577" y="262" class="strong" text-anchor="start">Sonucu incele</text>
+<text x="577" y="262" class="strong" text-anchor="start">Review result</text>
 <rect x="531" y="287" width="195" height="47" rx="8" class="tealWash"/>
 <path transform="translate(542 298) scale(0.95)" d="M9 5l11 7-11 7Z" class="tealLine"/>
-<text x="577" y="317" class="strong" text-anchor="start">Kesiti dinle</text>
+<text x="577" y="317" class="strong" text-anchor="start">Listen to clip</text>
 <rect x="597" y="358" width="63" height="5" rx="3" class="tealFill"/>
 </g>
-<text x="399" y="429" class="body" text-anchor="middle">Oturum açtığında sakladığın denemeleri iki cihazda da bulursun.</text>
+<text x="399" y="429" class="body" text-anchor="middle">When signed in, you find your saved attempts on both devices.</text>
 </svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1180" viewBox="0 0 900 1180" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-04b · Sınıf · Referans ve eşleme</title>
-<desc id="aciklama">Katalog referansının sahibi yoktur, yüklenen referansın tek sahibi vardır; her kaynak bir veya daha çok sürüm, her sürüm kendi saatinde iz parçaları taşır. Analiz sürümü en çok bir referans dalı açar; dal iki bağımsız ankrajla deneme saatini referans saatine bağlar ve yerel geçiş farkını hesaplar. Değer nesneleri yarı açık milisaniye aralığını, yarım ses kaydırmasını, cent farkını ve perde karesini tanımlar.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1180" viewBox="0 0 900 1180" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-04b · Class · Reference and alignment</title>
+<desc id="aciklama">A catalogue reference has no owner; an uploaded reference has exactly one owner. Each source has one or more versions, and each version carries track segments on its own clock. An analysis version opens at most one reference branch; the branch links the attempt clock to the reference clock with two independent anchors and computes the local transition lag. Value objects define the half-open millisecond interval, the semitone shift, the cent difference and the pitch frame.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -17,18 +17,18 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="900" height="1180" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-04b · SINIF</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Referans ve eşleme</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-04b · CLASS</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Reference and alignment</text>
 <polyline points="25,77 875,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="20" y="200" width="180" height="52" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
 <text x="110.0" y="223" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Account</text>
-<text x="110.0" y="243" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Şekil 04</text>
+<text x="110.0" y="243" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Figure 04</text>
 <rect x="20" y="340" width="180" height="52" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
 <text x="110.0" y="363" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Attempt</text>
-<text x="110.0" y="383" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Şekil 04</text>
+<text x="110.0" y="383" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Figure 04</text>
 <rect x="20" y="470" width="180" height="52" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
 <text x="110.0" y="493" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Analysis</text>
-<text x="110.0" y="513" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Şekil 04</text>
+<text x="110.0" y="513" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Figure 04</text>
 <rect x="320" y="100" width="170" height="102" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="405" y="121" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«enumeration»</text>
 <text x="405" y="145" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">ReferenceKind</text>
@@ -65,7 +65,7 @@
 <polyline points="630,631 880,631" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
 <text x="640" y="649" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ state ∈ {ready, insufficient} ⇒ }</text>
 <text x="640" y="668" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{     durationMs ≠ null }</text>
-<text x="640" y="687" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ (source, version) benzersiz }</text>
+<text x="640" y="687" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ (source, version) unique }</text>
 <rect x="630" y="768" width="250" height="179" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="755" y="794" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">ReferenceTrackSegment</text>
 <polyline points="630,805 880,805" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
@@ -90,7 +90,7 @@
 <text x="300" y="617" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ toReferenceMs(tAttempt: int): int</text>
 <text x="300" y="636" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ localDelay(tAttempt: int, tRef: int): int</text>
 <polyline points="290,645 600,645" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
-<text x="300" y="663" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ 0 ≤ attemptAnchorMs &lt; attempt süresi }</text>
+<text x="300" y="663" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ 0 ≤ attemptAnchorMs &lt; attempt duration }</text>
 <text x="300" y="682" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ 0 ≤ referenceAnchorMs &lt; version.durationMs }</text>
 <rect x="20" y="600" width="230" height="179" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="135" y="626" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">AnalysisTrackSegment</text>
@@ -100,12 +100,12 @@
 <text x="30" y="693" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">- frames: PitchFrame [0..*]</text>
 <polyline points="20,702 250,702" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <polyline points="20,714 250,714" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
-<text x="30" y="732" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ range ⊆ analysis aralığı }</text>
+<text x="30" y="732" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ range ⊆ analysis interval }</text>
 <text x="30" y="751" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ reason = null ⇔ frames ≠ ∅ }</text>
 <text x="30" y="770" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ reason ≠ unaligned }</text>
 <rect x="340" y="760" width="210" height="52" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
 <text x="445.0" y="783" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">EvidenceWindow</text>
-<text x="445.0" y="803" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Şekil 04</text>
+<text x="445.0" y="803" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">Figure 04</text>
 <polyline points="200,226 630,226" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="208" y="219" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">0..1</text>
 <text x="208" y="243.64" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">owner</text>
@@ -141,9 +141,9 @@
 <text x="438" y="711.64" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">referenceBranch</text>
 <polygon points="20,838 565,838 580,853 580,911 20,911" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="565,838 565,853 580,853" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="32" y="861" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Eşleme: t_ref = referenceAnchorMs + (t_attempt − attemptAnchorMs)</text>
-<text x="32" y="880" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Yerel fark: (t_attempt − attemptAnchorMs) − (t_ref − referenceAnchorMs)</text>
-<text x="32" y="899" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Örnek: (24220 − 23900) − (40000 − 39900) = +220 ms</text>
+<text x="32" y="861" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Alignment: t_ref = referenceAnchorMs + (t_attempt − attemptAnchorMs)</text>
+<text x="32" y="880" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Local lag: (t_attempt − attemptAnchorMs) − (t_ref − referenceAnchorMs)</text>
+<text x="32" y="899" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Example: (24220 − 23900) − (40000 − 39900) = +220 ms</text>
 <rect x="20" y="965" width="232" height="175" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="136" y="986" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«dataType»</text>
 <text x="136" y="1010" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">MsInterval</text>

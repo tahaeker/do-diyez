@@ -115,12 +115,12 @@ def stub(d, x, y, name, ref, *, w=None, fill=WHITE):
 # ---------------------------------------------------------------------------
 
 def classes():
-    d = Diagram("04", "Sınıf", "Kanıt çekirdeği: sahipten bulguya",
-                "Bir hesabın sıfır veya daha çok denemesi vardır; her deneme bir özgün sesi ve sıfır veya "
-                "daha çok analiz sürümünü bileşim olarak taşır. Analiz sürümü kanıt aralıklarını, aralık "
-                "ölçümleri, ölçüm en çok bir bulguyu taşır. Kısıtlar yarı açık aralığı, zincir boyunca aynı"
-                " sahibi, kira ile işleniyor durumunun birlikteliğini ve birimin ölçü koduna bağlılığını "
-                "yazar.",
+    d = Diagram("04", "Class", "Evidence core: from owner to finding",
+                "An account has zero or more attempts; each attempt owns one original audio and zero or "
+                "more analysis versions by composition. An analysis version owns evidence windows, windows "
+                "own measurements, and a measurement has at most one finding. Constraints state the "
+                "half-open interval, the same owner along the chain, the coupling of lease and processing "
+                "state, and the unit's dependence on the metric code.",
                 1180, width=900)
 
     acc = klass(d, 20, 100, "Account",
@@ -130,9 +130,9 @@ def classes():
                 ["- tokenSha256: Sha256 {id}", "- createdAt: Instant", "- lastSeenAt: Instant",
                  "- expiresAt: Instant", "- revokedAt: Instant [0..1]"],
                 ["+ isActive(now: Instant): Boolean"],
-                ["expiresAt ≤ createdAt + 30 d", "boşta sınır: lastSeenAt + 7 d"], w=270)
+                ["expiresAt ≤ createdAt + 30 d", "idle limit: lastSeenAt + 7 d"], w=270)
     gap = enum(d, 720, 100, "GapReason", ["silent", "instrumental", "vocal_uncertain", "unaligned"], w=160)
-    d.text(gap.cx, gap.b + 22, "iz parçalarında · 04b", 14, anchor="middle", color=MUTED)
+    d.text(gap.cx, gap.b + 22, "in track segments · 04b", 14, anchor="middle", color=MUTED)
     goal = klass(d, 720, 320, "Goal", ["- code: GoalCode {id}", "- labelTr: String"], w=160)
 
     att = klass(d, 20, 320, "Attempt",
@@ -148,7 +148,7 @@ def classes():
                  "- leaseUntil: Instant [0..1]", "- errorCode: String [0..1]"],
                 ["+ claim(worker: String, until: Instant): UUID", "+ publish(leaseToken: UUID)"],
                 ["0 ≤ startMs < endMs ≤ attemptDurationMs", "state = processing ⇔ leaseToken ≠ null",
-                 "state = failed ⇔ errorCode ≠ null", "(attempt, version) benzersiz"], w=320)
+                 "state = failed ⇔ errorCode ≠ null", "(attempt, version) unique"], w=320)
 
     win = klass(d, 20, 860, "EvidenceWindow",
                 ["- id: UUID", "- ownerId: UUID", "- startMs: int", "- endMs: int",
@@ -162,7 +162,7 @@ def classes():
                 ["unit = unitOf(code)", "ownerId = window.ownerId"], w=250)
     fin = klass(d, 690, 860, "Finding",
                 ["- id: UUID", "- ownerId: UUID", "- createdAt: Instant"],
-                ["+ render(): Text"], ["measurement benzersiz"], w=190)
+                ["+ render(): Text"], ["measurement unique"], w=190)
 
     enum(d, 720, 475, "WorkState", ["pending", "processing", "ready", "insufficient", "failed"], w=160)
     enum(d, 720, 655, "MetricCode", ["pitch_hz", "pitch_deviation", "transition_delay",
@@ -183,8 +183,8 @@ def classes():
     assoc(d, [mea.right(60), fin.left(60)], start_mult="1", end_mult="0..1", end_role="finding")
 
     note(d, 20, 1100,
-         "Aralıklar [startMs, endMs) yarı açıktır: contains(ms) ⇔ startMs ≤ ms < endMs.",
-         "Analysis.attemptDurationMs = attempt.audio.durationMs; zincirdeki her ownerId aynı hesaptır.",
+         "Intervals [startMs, endMs) are half-open: contains(ms) ⇔ startMs ≤ ms < endMs.",
+         "Analysis.attemptDurationMs = attempt.audio.durationMs; every ownerId in the chain is the same account.",
          "unitOf: pitch_hz → Hz · pitch_deviation → cent · transition_delay, pause_duration → ms · "
          "speech_rate → syllables/s", w=860)
     d.write()
@@ -195,17 +195,18 @@ def classes():
 # ---------------------------------------------------------------------------
 
 def reference_classes():
-    d = Diagram("04b", "Sınıf", "Referans ve eşleme",
-                "Katalog referansının sahibi yoktur, yüklenen referansın tek sahibi vardır; her kaynak bir "
-                "veya daha çok sürüm, her sürüm kendi saatinde iz parçaları taşır. Analiz sürümü en çok bir"
-                " referans dalı açar; dal iki bağımsız ankrajla deneme saatini referans saatine bağlar ve "
-                "yerel geçiş farkını hesaplar. Değer nesneleri yarı açık milisaniye aralığını, yarım ses "
-                "kaydırmasını, cent farkını ve perde karesini tanımlar.",
+    d = Diagram("04b", "Class", "Reference and alignment",
+                "A catalogue reference has no owner; an uploaded reference has exactly one owner. Each source "
+                "has one or more versions, and each version carries track segments on its own clock. An "
+                "analysis version opens at most one reference branch; the branch links the attempt clock to "
+                "the reference clock with two independent anchors and computes the local transition lag. "
+                "Value objects define the half-open millisecond interval, the semitone shift, the cent "
+                "difference and the pitch frame.",
                 1180, width=900)
 
-    acc = stub(d, 20, 200, "Account", "Şekil 04", w=180)
-    att = stub(d, 20, 340, "Attempt", "Şekil 04", w=180)
-    ana = stub(d, 20, 470, "Analysis", "Şekil 04", w=180)
+    acc = stub(d, 20, 200, "Account", "Figure 04", w=180)
+    att = stub(d, 20, 340, "Attempt", "Figure 04", w=180)
+    ana = stub(d, 20, 470, "Analysis", "Figure 04", w=180)
     kind = enum(d, 320, 100, "ReferenceKind", ["catalog", "uploaded"], w=170)
 
     src = klass(d, 630, 100, "ReferenceSource",
@@ -217,7 +218,7 @@ def reference_classes():
                  "- mediaType: MediaType", "- durationMs: int [0..1]", "- methodVersion: String",
                  "- leaseToken: UUID [0..1]", "- leaseUntil: Instant [0..1]", "- errorCode: String [0..1]"],
                 ["+ claim(worker, until): UUID", "+ publish(leaseToken: UUID)"],
-                ["state ∈ {ready, insufficient} ⇒", "    durationMs ≠ null", "(source, version) benzersiz"],
+                ["state ∈ {ready, insufficient} ⇒", "    durationMs ≠ null", "(source, version) unique"],
                 w=250)
     rts = klass(d, 630, 768, "ReferenceTrackSegment",
                 ["- range: MsInterval", "- reason: GapReason [0..1]", "- frames: PitchFrame [0..*]"], [],
@@ -228,12 +229,12 @@ def reference_classes():
                 ["- attemptAnchorMs: int", "- referenceAnchorMs: int", "- state: WorkState",
                  "- leaseToken: UUID [0..1]", "- leaseUntil: Instant [0..1]", "- errorCode: String [0..1]"],
                 ["+ toReferenceMs(tAttempt: int): int", "+ localDelay(tAttempt: int, tRef: int): int"],
-                ["0 ≤ attemptAnchorMs < attempt süresi", "0 ≤ referenceAnchorMs < version.durationMs"],
+                ["0 ≤ attemptAnchorMs < attempt duration", "0 ≤ referenceAnchorMs < version.durationMs"],
                 w=310)
     ats = klass(d, 20, 600, "AnalysisTrackSegment",
                 ["- range: MsInterval", "- reason: GapReason [0..1]", "- frames: PitchFrame [0..*]"], [],
-                ["range ⊆ analysis aralığı", "reason = null ⇔ frames ≠ ∅", "reason ≠ unaligned"], w=230)
-    win = stub(d, 340, 760, "EvidenceWindow", "Şekil 04", w=210)
+                ["range ⊆ analysis interval", "reason = null ⇔ frames ≠ ∅", "reason ≠ unaligned"], w=230)
+    win = stub(d, 340, 760, "EvidenceWindow", "Figure 04", w=210)
 
     assoc(d, [acc.right(26), src.left(126)], start_mult="0..1", start_role="owner",
           end_mult="0..*", end_role="uploads")
@@ -249,9 +250,9 @@ def reference_classes():
           end_role="referenceBranch")
 
     note(d, 20, 838,
-         "Eşleme: t_ref = referenceAnchorMs + (t_attempt − attemptAnchorMs)",
-         "Yerel fark: (t_attempt − attemptAnchorMs) − (t_ref − referenceAnchorMs)",
-         "Örnek: (24220 − 23900) − (40000 − 39900) = +220 ms", w=560)
+         "Alignment: t_ref = referenceAnchorMs + (t_attempt − attemptAnchorMs)",
+         "Local lag: (t_attempt − attemptAnchorMs) − (t_ref − referenceAnchorMs)",
+         "Example: (24220 − 23900) − (40000 − 39900) = +220 ms", w=560)
 
     y = 965
     vals = [
@@ -275,27 +276,28 @@ def reference_classes():
 # ---------------------------------------------------------------------------
 
 def history_classes():
-    d = Diagram("04c", "Sınıf", "Geçmiş, işlem anahtarı ve silme",
-                "Geçmiş özeti bir sahibin aynı hedef, bölüm, ton, ölçü ve yöntem grubundaki yönünü tutar "
-                "ve en az üç ayrı denemenin bulgusuna dayanır. İşlem anahtarı kaydı aynı isteğin tekrarını "
-                "ilk sonuca, farklı içeriği çatışmaya bağlar. Silme kararı kaynağın satırı silindikten sonra "
-                "da kalır ve etkin kopyaların 24 saatte, yedeklerin 30 günde temizlenmesini izler.",
+    d = Diagram("04c", "Class", "History, idempotency key and deletion",
+                "A history summary holds an owner's direction within one group of goal, passage, key, metric "
+                "and method, and rests on the findings of at least three distinct attempts. An idempotency "
+                "key record binds a repeat of the same request to the first result and different content to a "
+                "conflict. A deletion tombstone remains after the source row is deleted and tracks the purge "
+                "of active copies within 24 hours and of backups within 30 days.",
                 700, width=1240)
 
-    acc = stub(d, 20, 96, "Account", "Şekil 04", w=190)
+    acc = stub(d, 20, 96, "Account", "Figure 04", w=190)
     hs = klass(d, 20, 214, "HistorySummary",
                ["- id: UUID", "- goalCode: GoalCode", "- passageCode: String", "- semitones: int",
                 "- metric: MetricCode", "- methodVersion: String", "- uncertaintyProfileVersion: String",
                 "- direction: SummaryDirection", "- calculatedAt: Instant"],
                ["+ recompute(): SummaryDirection"],
-               ["grup anahtarı sahip başına benzersiz", "count(distinct evidence.attemptId) ≥ 3"], w=300)
+               ["group key unique per owner", "count(distinct evidence.attemptId) ≥ 3"], w=300)
     enum(d, 20, 548, "SummaryDirection", ["toward", "away", "stable", "mixed"], w=190)
 
     se = klass(d, 400, 230, "SummaryEvidence", ["- targetDistance: Decimal {≥ 0}"], [],
-               ["(summary, attempt) benzersiz"], w=230)
-    fin = stub(d, 390, 430, "Finding", "Şekil 04", w=100)
-    att = stub(d, 500, 430, "Attempt", "Şekil 04", w=100)
-    ref = stub(d, 400, 590, "ReferenceVersion", "Şekil 04b", w=200)
+               ["(summary, attempt) unique"], w=230)
+    fin = stub(d, 390, 430, "Finding", "Figure 04", w=100)
+    att = stub(d, 500, 430, "Attempt", "Figure 04", w=100)
+    ref = stub(d, 400, 590, "ReferenceVersion", "Figure 04b", w=200)
 
     ir = klass(d, 690, 100, "IdempotencyRecord",
                ["- operation: RequestOperation", "- scopeId: UUID", "- key: UUID",
@@ -348,11 +350,12 @@ def obj(d, x, y, name, slots=(), *, w=None, fill=BLUE, size=S):
 
 
 def objects():
-    d = Diagram("05", "Nesne", "Üç deneme, bir sesin iki analiz sürümü",
-                "K1 hesabının D1, D2 ve D3 adlı üç ayrı denemesi vardır; D1'in tek sesi S1'e A1 ve A2 "
-                "analiz sürümleri bağlıdır. A2, −2 yarım ses ve R1 ile çalışır; W1 deneme [24000, 24800) ms"
-                " ile referans [40000, 40800) ms aralığını eşler, M1 +220 ms geçiş farkını ölçer, B1 bu "
-                "ölçüme dayanır. Eğilim sayımında D1 iki sürüme rağmen bir kez sayılır.",
+    d = Diagram("05", "Object", "Three attempts, two analysis versions of one audio",
+                "Account K1 has three separate attempts, D1, D2 and D3; analysis versions A1 and A2 are bound "
+                "to the single audio S1 of D1. A2 runs with −2 semitones and R1; W1 aligns the attempt "
+                "interval [24000, 24800) ms with the reference interval [40000, 40800) ms, M1 measures a "
+                "+220 ms transition lag, and B1 rests on this measurement. In the trend count, D1 is "
+                "counted once despite its two versions.",
                 700, width=1240)
 
     k1 = obj(d, 520, 92, "K1 : Account", ["createdAt = 2026-11-02"], w=210)
@@ -394,9 +397,9 @@ def objects():
     link([ri.bottom(60), (ri.x + 60, 515), (w1.r - 30, 515), (w1.r - 30, w1.y)], "referenceBranch",
          (675, 507), "start")
 
-    note(d, 20, 470, "Eğilim ayrı denemeleri sayar:", "count(distinct attemptId) = 3",
-         "{D1, D2, D3}; A1 ve A2 aynı S1", "sesine ait, D1 bir kez sayılır.", w=None)
-    note(d, 20, 600, "Yerel fark: (24220 − 23900) −", "(40000 − 39900) = +220 ms", w=None)
+    note(d, 20, 470, "The trend counts distinct attempts:", "count(distinct attemptId) = 3",
+         "{D1, D2, D3}; A1 and A2 belong to", "the same audio S1, so D1 counts once.", w=None)
+    note(d, 20, 600, "Local lag: (24220 − 23900) −", "(40000 − 39900) = +220 ms", w=None)
     d.write()
 
 
@@ -427,17 +430,17 @@ def pkg(d, x, y, w, h, name, *, fill=BLUE, outer=False, size=None, extra=()):
 
 
 def packages():
-    d = Diagram("06", "Paket", "Kod paketleri ve bağımlılık kuralı",
-                "Tarayıcı paketi web, sunucu paketi api, ayrı süreç olan worker ve ortak shared paketi "
-                "ayrıdır. Port arayüzleri shared.ports içindedir (packages/domain-py): AttemptRepository, "
-                "ReferenceRepository, JobQueue, ObjectStore, ExplanationProvider, Clock ve IdGenerator. api "
-                "içinde http application'ı, application domain'i ve shared.ports'u, adapters shared.ports'u "
-                "içe alır; worker da shared.ports'u içe alır ve api paketine bağlı değildir. domain yalnız saf "
-                "shared.model'e bağlıdır. «import» adları içe alan pakette görünür kılar, «access» ise yalnız o "
-                "pakette kullanır.", 700, width=1240)
+    d = Diagram("06", "Package", "Code packages and the dependency rule",
+                "The browser package web, the server package api, the separate process worker and the common "
+                "package shared are distinct. The port interfaces live in shared.ports (packages/domain-py): "
+                "AttemptRepository, ReferenceRepository, JobQueue, ObjectStore, ExplanationProvider, Clock and "
+                "IdGenerator. Within api, http imports application, application imports domain and "
+                "shared.ports, and adapters imports shared.ports; worker also imports shared.ports and does "
+                "not depend on the api package. domain depends only on the pure shared.model. «import» makes "
+                "names visible in the importing package, while «access» only uses them there.", 700, width=1240)
 
     pkg(d, 20, 96, 290, 294, "web", outer=True)
-    routes = pkg(d, 40, 140, 250, 58, "routes", extra=["Kayıt · İnceleme · Geçmiş"])
+    routes = pkg(d, 40, 140, 250, 58, "routes", extra=["Record · Review · History"])
     audio = pkg(d, 40, 236, 115, 54, "audio")
     a11y = pkg(d, 175, 236, 115, 54, "a11y")
     client = pkg(d, 40, 316, 250, 58, "api-client", extra=["openapi-fetch"])
@@ -445,7 +448,7 @@ def packages():
     pkg(d, 340, 96, 500, 300, "api", outer=True)
     http = pkg(d, 370, 140, 160, 58, "http", extra=["FastAPI routers"])
     adapters = pkg(d, 650, 140, 170, 58, "adapters", extra=["Postgres · S3 · Anthropic"])
-    app = pkg(d, 370, 236, 160, 58, "application", extra=["use case servisleri"])
+    app = pkg(d, 370, 236, 160, 58, "application", extra=["use-case services"])
     domain = pkg(d, 560, 316, 160, 58, "domain", fill=TEAL)
 
     pkg(d, 880, 96, 340, 300, "worker", outer=True)
@@ -455,7 +458,7 @@ def packages():
     align = pkg(d, 1065, 260, 140, 58, "alignment")
 
     pkg(d, 340, 426, 880, 264, "shared", outer=True, fill=FAINT)
-    contracts = pkg(d, 360, 480, 180, 64, "contracts", fill=TEAL, extra=["openapi.yaml'dan üretilir"])
+    contracts = pkg(d, 360, 480, 180, 64, "contracts", fill=TEAL, extra=["generated from openapi.yaml"])
     model = pkg(d, 560, 480, 180, 64, "model", fill=TEAL, extra=["MsInterval · MetricCode …"])
     ports = pkg(d, 760, 480, 440, 104, "ports", fill=TEAL,
                 extra=["AttemptRepository · ReferenceRepository", "JobQueue · ObjectStore · Clock",
@@ -494,9 +497,9 @@ def packages():
     d.link([align.right(29), (1212, align.y + 29)], dashed=True)
     dep([(1212, 660), (650, 660), (650, model.b)], "«import»", (930, 652))
 
-    note(d, 20, 560, "{ Bağımlılık içe doğrudur: domain", "ve shared hiçbir çerçeve, depo ya da",
-         "ağ paketine bağlı değildir; adapters", "shared.ports'u gerçekleştirir. }",
-         "«import» geçişli ve dışa açıktır,", "«access» yalnız alan pakete özeldir.", w=290)
+    note(d, 20, 560, "{ Dependencies point inwards: domain", "and shared depend on no framework,",
+         "repository or network package; adapters", "implements shared.ports. }",
+         "«import» is transitive and public,", "«access» is private to the accessing package.", w=290)
     d.write()
 
 
@@ -554,18 +557,18 @@ def socket_ball(d, port_xy, side_req, ball_xy, side_prov, label=None, *, label_s
 
 
 def components():
-    d = Diagram("07", "Bileşen", "Bileşenler ve adlı arayüzler",
-                "Tarayıcı uygulaması IAttemptAPI ile REST /api/v1 işlemlerini, IClipStream ile bayt "
-                "aralıklı ses akışını API alt sisteminden alır. API alt sistemi AuthController ile "
-                "AttemptService, ReferenceService, AnalysisService, ClipService, ComparisonService, "
-                "SummaryService, DeletionService ve ExplanationService bileşenlerinden oluşur. API servisleri "
-                "ve analiz işçisi IAttemptRepository, IJobQueue ve IObjectStore arayüzlerini PostgreSQL ve "
-                "Garage uyarlayıcılarından alır. IExplanationProvider'ı AnthropicAdapter ve LocalTemplate "
-                "gerçekleştirir; dış hizmet kapalıysa veya 4 s içinde doğrulanmış yanıt gelmezse LocalTemplate "
-                "kullanılır.",
+    d = Diagram("07", "Component", "Components and named interfaces",
+                "The browser application obtains the REST /api/v1 operations through IAttemptAPI and the "
+                "byte-range audio stream through IClipStream from the API subsystem. The API subsystem consists "
+                "of AuthController and the components AttemptService, ReferenceService, AnalysisService, "
+                "ClipService, ComparisonService, SummaryService, DeletionService and ExplanationService. The "
+                "API services and the analysis worker obtain IAttemptRepository, IJobQueue and IObjectStore "
+                "from the PostgreSQL and Garage adapters. AnthropicAdapter and LocalTemplate realise "
+                "IExplanationProvider; if the external service is off or no validated response arrives within "
+                "4 s, LocalTemplate is used.",
                 700, width=1240)
 
-    br = subsystem(d, 20, 96, 290, 470, "Tarayıcı uygulaması")
+    br = subsystem(d, 20, 96, 290, 470, "Browser application")
     trace = cbox(d, 34, 140, 128, "TraceRenderer", "uPlot")
     pitch = cbox(d, 34, 236, 128, "PitchWorker", "pitchy")
     cap = cbox(d, 34, 332, 128, "CaptureWorklet", "AudioWorklet")
@@ -578,11 +581,11 @@ def components():
         d.link(pts, end="ok", dashed=True)
 
     sv = subsystem(d, 420, 96, 800, 250, "API (FastAPI, /api/v1)")
-    clips = cbox(d, 450, 140, 120, "ClipService", "kesit ve aralık")
+    clips = cbox(d, 450, 140, 120, "ClipService", "clip and range")
     ref = cbox(d, 582, 140, 145, "ReferenceService")
     cmp_ = cbox(d, 737, 140, 160, "ComparisonService")
     dele = cbox(d, 907, 140, 133, "DeletionService")
-    expl = cbox(d, 1050, 140, 160, "ExplanationService", "izin listesi")
+    expl = cbox(d, 1050, 140, 160, "ExplanationService", "allow-list")
     auth = cbox(d, 450, 240, 160, "AuthController", "Session")
     ana = cbox(d, 630, 240, 160, "AnalysisService")
     att = cbox(d, 810, 240, 160, "AttemptService")
@@ -608,7 +611,7 @@ def components():
     pg = cbox(d, 450, 430, 300, "PostgresAdapter", "PostgreSQL 18 · FOR UPDATE SKIP LOCKED", h=60, fill=TEAL)
     ga = cbox(d, 790, 430, 130, "GarageStore", "S3 · :3900", h=60, fill=TEAL)
     an = cbox(d, 934, 430, 158, "AnthropicAdapter", "Anthropic SDK · 4 s", h=60, fill=AMBER)
-    lt = cbox(d, 1110, 430, 110, "LocalTemplate", "yerel", h=60, fill=TEAL)
+    lt = cbox(d, 1110, 430, 110, "LocalTemplate", "local", h=60, fill=TEAL)
 
     ports = [(auth.cx, "IAttemptRepository", "left", auth.b), (ana.cx, "IJobQueue", "right", ana.b),
              (att.cx, "IObjectStore", "right", att.b)]
@@ -624,9 +627,9 @@ def components():
     d.label(1100, cy - 16, "IExplanationProvider", S)
 
     # İşçi
-    wk = subsystem(d, 420, 556, 560, 134, "Analiz işçisi (vocalscope-worker)")
-    pubw = cbox(d, 440, 616, 170, "EvidencePublisher", "tek işlemde yayın")
-    coord = cbox(d, 630, 616, 160, "JobCoordinator", "60 s kira")
+    wk = subsystem(d, 420, 556, 560, 134, "Analysis worker (vocalscope-worker)")
+    pubw = cbox(d, 440, 616, 170, "EvidencePublisher", "single-transaction publish")
+    coord = cbox(d, 630, 616, 160, "JobCoordinator", "60 s lease")
     pipe = cbox(d, 810, 616, 155, "AudioPipeline", "pYIN · RMVPE · VAD")
     d.link([coord.right(28), pipe.left(28)], end="ok", dashed=True)
     d.link([coord.left(28), pubw.right(28)], end="ok", dashed=True)
@@ -635,10 +638,10 @@ def components():
         socket_ball(d, (x, wk.y - 6), "top", (x, pg.b if x < 760 else ga.b), "bottom")
         d.link([(x, wk.y + 6), (x, inner.y)], end="ok")
 
-    note(d, 20, 586, "AnthropicAdapter ve LocalTemplate", "IExplanationProvider'ı sağlar. Dış",
-         "hizmet kapalı ya da yanıt 4 s içinde", "doğrulanmazsa LocalTemplate döner.", w=None)
-    note(d, 1000, 586, "Kare: sınır portu.", "Top sağlanan, yuva", "gereken arayüzdür.",
-         "Kesik ok: «use».", w=None)
+    note(d, 20, 586, "AnthropicAdapter and LocalTemplate", "provide IExplanationProvider. If the",
+         "external service is off or no reply is", "validated within 4 s, LocalTemplate answers.", w=None)
+    note(d, 1000, 586, "Square: boundary port.", "Ball: provided, socket:", "required interface.",
+         "Dashed arrow: «use».", w=None)
     d.write()
 
 
@@ -674,31 +677,32 @@ def flow(d, points, item, at, *, anchor="middle", dashed=False):
 
 
 def composite_structure():
-    d = Diagram("08", "Birleşik yapı", "Analiz işçisinin parçaları ve akan veriler",
-                "AnalysisWorker üç tipli sınır portuyla çalışır: jobPort işi coordinator'a, storePort sesi "
-                "decoder'a, dbPort sonucu publisher'a devreder. Parçalar arasında PCM, PitchFrame, "
-                "GapSegment, Alignment ve Measurement öğeleri akar. melody parçası yalnız referans hazırlama "
-                "işinde çalışır: RMVPE ile karışımdan çıkardığı melodiyi publisher yazar. Analiz işinde aligner "
-                "hazırlanmış referans melodisini (ReferenceTrackSegment, PitchFrame[*]) dbPort üzerinden okur. "
-                "htdemucs ayırıcısı yalnız 0..1 çokluklu değerlendirme adayıdır.",
+    d = Diagram("08", "Composite structure", "Analysis worker parts and flowing data",
+                "AnalysisWorker works through three typed boundary ports: jobPort delegates the job to "
+                "coordinator, storePort the audio to decoder, and dbPort the result to publisher. PCM, "
+                "PitchFrame, GapSegment, Alignment and Measurement items flow between the parts. The melody "
+                "part runs only in the reference-preparation job: publisher writes the melody it extracts "
+                "from the mix with RMVPE. In an analysis job, aligner reads the prepared reference melody "
+                "(ReferenceTrackSegment, PitchFrame[*]) through dbPort. The htdemucs separator is only an "
+                "evaluation candidate with multiplicity 0..1.",
                 700, width=1240)
 
     d.rect(40, 96, 1180, 590, FAINT)
     d.text(56, 122, "AnalysisWorker", 18, weight=700)
 
-    coord = part(d, 190, 130, 230, 64, "coordinator: JobCoordinator", "[1] · 60 s kira, heartbeat")
+    coord = part(d, 190, 130, 230, 64, "coordinator: JobCoordinator", "[1] · 60 s lease, heartbeat")
     dec = part(d, 190, 340, 230, 64, "decoder: FfmpegDecoder", "[1] · ffmpeg → PCM mono")
     pitch = part(d, 470, 200, 230, 64, "pitch: PitchEstimator", "[1] · librosa pYIN")
-    sep = part(d, 470, 430, 230, 64, "separator: SourceSeparator", "[0..1] · htdemucs, aday",
+    sep = part(d, 470, 430, 230, 64, "separator: SourceSeparator", "[0..1] · htdemucs, candidate",
                fill=WHITE, dashed=True)
-    speech = part(d, 470, 590, 230, 64, "speech: SpeechMeter", "[1] · Silero VAD + hece")
-    ali = part(d, 760, 300, 210, 64, "aligner: PassageAligner", "[1] · iki ankraj")
+    speech = part(d, 470, 590, 230, 64, "speech: SpeechMeter", "[1] · Silero VAD + syllable")
+    ali = part(d, 760, 300, 210, 64, "aligner: PassageAligner", "[1] · two anchors")
     mel = part(d, 760, 440, 210, 64, "melody: MelodyExtractor", "[0..1] · RMVPE")
-    d.text(mel.cx, mel.b + 18, "{yalnız referans hazırlama işinde}", S, anchor="middle", color=MUTED)
+    d.text(mel.cx, mel.b + 18, "{only in reference preparation}", S, anchor="middle", color=MUTED)
     pub = Box(1068, 200, 140, 360)
     d.rect(pub.x, pub.y, pub.w, pub.h, TEAL)
     d.centered_lines(pub.cx, 246, ["publisher:", "EvidencePublisher", "[1]"], size=15, step=20)
-    d.lines(pub.x + 12, 400, ["kirayı ve", "kaynağı yeniden", "denetler, kanıtı", "tek işlemde", "yayımlar"],
+    d.lines(pub.x + 12, 400, ["rechecks lease", "and source,", "publishes evidence", "in one", "transaction"],
             size=S, step=20)
 
     # Sınır portları ve devir bağlayıcıları
@@ -718,9 +722,9 @@ def composite_structure():
     flow(d, [dec.right(16), (445, 356), (445, pitch.y + 32), pitch.left(32)], "PCM", (450, 300),
          anchor="start")
     flow(d, [dec.bottom(210), (400, 622), speech.left(32)], "PCM", (408, 520), anchor="start")
-    flow(d, [dec.right(48), (750, 388), (750, mel.y + 16), mel.left(16)], "PCM (karışım)", (600, 380))
+    flow(d, [dec.right(48), (750, 388), (750, mel.y + 16), mel.left(16)], "PCM (mix)", (600, 380))
     flow(d, [(455, 388), (455, sep.y + 32), sep.left(32)], None, None, dashed=True)
-    flow(d, [sep.right(48), mel.left(38)], "vokal PCM", (730, 470), dashed=True)
+    flow(d, [sep.right(48), mel.left(38)], "vocal PCM", (730, 470), dashed=True)
     flow(d, [pitch.right(48), (865, 248), ali.top()], "PitchFrame[*]", (800, 240))
     # Analiz işinde hazırlanmış referans melodisi dbPort'tan okunur; melody yalnız hazırlık işinde yazar.
     d.junction(1160, 140, r=4)
@@ -732,9 +736,9 @@ def composite_structure():
     d.label(1019, 351, "Measurement[*]", S)
     flow(d, [speech.right(32), (1130, 622), pub.bottom(70)], "Measurement[*]", (900, 614))
 
-    note(d, 56, 590, "separator [0..1] varsayılan yolda yok:", "RMVPE vokal perdesini karışımdan",
-         "çıkarır; ayırıcı yalnız deney adayıdır.", w=None)
-    d.text(780, 676, "▶ akan öğe · kesik çizgi: isteğe bağlı parça", S, color=MUTED)
+    note(d, 56, 590, "separator [0..1] is absent on the default path:", "RMVPE extracts vocal pitch from the mix;",
+         "the separator is only an experimental candidate.", w=None)
+    d.text(780, 676, "▶ flowing item · dashed line: optional part", S, color=MUTED)
     d.write()
 
 
@@ -763,26 +767,27 @@ def art(d, x, y, w, label, *, h=28):
 
 
 def deployment():
-    d = Diagram("09", "Dağıtım", "Tek VPS, Docker Compose ve uzak düğümler",
-                "Masaüstü ve mobil tarayıcı alan adını DNS'te çözer ve yalnız Caddy'ye HTTPS ile bağlanır. "
-                "Hetzner Cloud CPX42 sunucusunda Ubuntu 26.04 LTS üstündeki Docker Compose; caddy, api, worker, "
-                "postgres, garage ve backup kapsayıcılarını edge, internal ve egress ağlarında çalıştırır. İmajlar "
-                "etiketle değil @sha256 özetiyle çekilir. Dışarı çıkış yalnız iç ağ olmayan egress ağından olur: "
-                "backup, ops profilindeki grafana (ayrıca edge'de) ve api; api bu ağı yalnız Anthropic API'ye "
-                "giden HTTPS için kullanır ve izinli sayıları gönderir. Yedekler SFTP ile Storage Box'a gider; en "
-                "eski yedek en çok 28 gün, sınır 30 gündür. ledger birimi api ve backup kapsayıcılarına bağlıdır.",
+    d = Diagram("09", "Deployment", "Single VPS, Docker Compose and remote nodes",
+                "Desktop and mobile browsers resolve the domain name in DNS and connect only to Caddy over "
+                "HTTPS. On a Hetzner Cloud CPX42 server, Docker Compose on Ubuntu 26.04 LTS runs the caddy, api, "
+                "worker, postgres, garage and backup containers on the edge, internal and egress networks. "
+                "Images are pulled by @sha256 digest, not by tag. Outbound traffic leaves only through the "
+                "egress network, which is not internal: backup, grafana in the ops profile (also on edge) and "
+                "api; api uses this network only for HTTPS to the Anthropic API and sends allow-listed numbers. "
+                "Backups go to the Storage Box over SFTP; the oldest backup is at most 28 days, the limit 30 "
+                "days. The ledger volume is attached to the api and backup containers.",
                 700, width=1240)
 
     # Sol: istemciler ve DNS
-    node(d, 20, 112, 205, 118, "«device»", "Masaüstü tarayıcı", fill=WHITE)
-    d.lines(30, 162, ["Chrome, Edge, Safari", "kayıt · canlı iz · inceleme", "AudioWorklet · Web Worker"], size=S, step=19)
-    node(d, 20, 296, 205, 98, "«device»", "Mobil tarayıcı", fill=WHITE)
-    d.lines(30, 336, ["Android Chrome,", "iOS Safari", "geçmiş · kesit"], size=S, step=19)
+    node(d, 20, 112, 205, 118, "«device»", "Desktop browser", fill=WHITE)
+    d.lines(30, 162, ["Chrome, Edge, Safari", "record · live trace · review", "AudioWorklet · Web Worker"], size=S, step=19)
+    node(d, 20, 296, 205, 98, "«device»", "Mobile browser", fill=WHITE)
+    d.lines(30, 336, ["Android Chrome,", "iOS Safari", "history · clip"], size=S, step=19)
     node(d, 20, 450, 205, 84, "«device»", "DNS", fill=WHITE)
-    d.lines(30, 500, ["vocalscope alan adı", "A/AAAA → VPS IP"], size=S, step=19)
+    d.lines(30, 500, ["vocalscope domain name", "A/AAAA → VPS IP"], size=S, step=19)
 
     # VPS
-    node(d, 260, 108, 710, 578, "«device»", "VPS · Hetzner Cloud CPX42 (8 vCPU paylaşımlı, 16 GB)",
+    node(d, 260, 108, 710, 578, "«device»", "VPS · Hetzner Cloud CPX42 (8 shared vCPU, 16 GB)",
          fill=FAINT, depth=14)
     node(d, 272, 146, 686, 532, "«executionEnvironment»", "Ubuntu 26.04 LTS", fill=WHITE, depth=8)
     node(d, 284, 182, 662, 488, "«executionEnvironment»", "Docker Engine 29 + Compose v5", fill=TEAL,
@@ -797,15 +802,15 @@ def deployment():
             art(d, x + 8, ay + 34 * i, w - 16, a)
         return Box(x, y, w, h)
 
-    caddy = box(296, 222, 180, 146, "caddy", ["Caddy 2.11 · :443, :80", "TLS, hız sınırı"], ["vocalscope-web"])
-    api = box(515, 222, 200, 146, "api", ["FastAPI · Python 3.14", "Uvicorn :8000 · birim: ledger"],
-              ["vocalscope-api", "alembic göçleri"])
-    wrk = box(754, 222, 180, 146, "worker", ["Python 3.14", "kira 60 s, heartbeat"], ["vocalscope-worker"])
-    pg = box(296, 446, 180, 76, "postgres", ["PostgreSQL 18 · :5432", "birim: pg_data"])
-    ga = box(525, 446, 180, 76, "garage", ["Garage 2.6 · S3 :3900", "3 özel bucket"])
-    bk = box(754, 446, 180, 92, "backup", ["pgBackRest + restic", "günlük + WAL", "birim: ledger"])
-    ops = box(296, 566, 638, 70, "ops profili", ["prometheus · grafana · loki 3.x · alloy  (compose --profile ops)",
-                                                 "grafana: edge ve egress ağlarında"],
+    caddy = box(296, 222, 180, 146, "caddy", ["Caddy 2.11 · :443, :80", "TLS, rate limit"], ["vocalscope-web"])
+    api = box(515, 222, 200, 146, "api", ["FastAPI · Python 3.14", "Uvicorn :8000 · volume: ledger"],
+              ["vocalscope-api", "alembic migrations"])
+    wrk = box(754, 222, 180, 146, "worker", ["Python 3.14", "lease 60 s, heartbeat"], ["vocalscope-worker"])
+    pg = box(296, 446, 180, 76, "postgres", ["PostgreSQL 18 · :5432", "volume: pg_data"])
+    ga = box(525, 446, 180, 76, "garage", ["Garage 2.6 · S3 :3900", "3 private buckets"])
+    bk = box(754, 446, 180, 92, "backup", ["pgBackRest + restic", "daily + WAL", "volume: ledger"])
+    ops = box(296, 566, 638, 70, "ops profile", ["prometheus · grafana · loki 3.x · alloy  (compose --profile ops)",
+                                                 "grafana: on edge and egress networks"],
               dashed=True, fill=WHITE)
 
     # Ağlar
@@ -828,26 +833,26 @@ def deployment():
     d.line([(225, 345), (242, 345), (242, 280)])
     d.label(236, 262, "HTTPS · TLS 1.3 · :443", S, anchor="end")
     d.dependency([(110, 394), (110, 437)], None)
-    d.label(118, 422, "ad çözümleme", S, anchor="start")
+    d.label(118, 422, "name resolution", S, anchor="start")
 
     # Uzak düğümler
     node(d, 1040, 112, 180, 150, "«device»", "Anthropic", fill=AMBER)
-    d.lines(1050, 162, ["Messages API", "HTTPS · JSON şeması", "yalnız izinli sayılar", "4 s süre sınırı"],
+    d.lines(1050, 162, ["Messages API", "HTTPS · JSON schema", "allow-listed numbers only", "4 s time limit"],
             size=S, step=19)
     node(d, 1040, 330, 180, 220, "«device»", "Storage Box", fill=AMBER)
-    d.text(1050, 380, "en eski yedek ≤ 28 gün", S)
-    d.text(1050, 399, "(sınır 30 gün)", S)
-    for i, a in enumerate(["restic deposu", "pgBackRest arşivi", "silme defteri"]):
+    d.text(1050, 380, "oldest backup ≤ 28 days", S)
+    d.text(1050, 399, "(limit 30 days)", S)
+    for i, a in enumerate(["restic repository", "pgBackRest archive", "deletion ledger"]):
         art(d, 1048, 413 + 34 * i, 164, a)
-    d.text(1050, 535, "defter: yalnız ekleme", S, color=MUTED)
+    d.text(1050, 535, "ledger: append-only", S, color=MUTED)
     d.line([(api.r - 20, api.y), (api.r - 20, 204), (1040, 204)])
     d.label(830, 198, "egress · HTTPS · TLS 1.3", S)
     d.line([(bk.r, bk.cy), (1040, bk.cy)])
     d.label(1012, bk.cy - 8, "egress", S)
     d.label(1012, bk.cy + 18, "SFTP", S)
 
-    note(d, 20, 566, "İmaj: ghcr.io/…/vocalscope-*", "@sha256:… özetiyle çekilir.",
-         "Yalnız caddy 80/443'ü açar;", "postgres, garage: internal.",
+    note(d, 20, 566, "Image: ghcr.io/…/vocalscope-*", "pulled by @sha256:… digest.",
+         "Only caddy opens 80/443;", "postgres, garage: internal.",
          "egress: api, backup, grafana.", w=None)
     d.write()
 
@@ -880,15 +885,16 @@ def extension(d, points):
 
 
 def profile():
-    d = Diagram("10", "Profil", "VocalScope profili ve uygulanması",
-                "VocalScope profili PrivateAudio, Evidence ve Versioned stereotipleriyle UML Class "
-                "üstsınıfını, Sensitive stereotipiyle UML Property üstsınıfını genişletir. Veri Modeli paketi "
-                "profili uygular: AttemptAudio özel ses, ReferenceVersion özel ve sürümlü ses, Analysis sürümlü, "
-                "Finding kanıt olarak işaretlenir. Etiket değerleri 24 saatlik etkin ve 30 günlük yedek "
-                "saklamayı, sahip kapsamını ve kanıtın aralık ile sürüm zorunluluğunu taşır.", 700, width=1240)
+    d = Diagram("10", "Profile", "The VocalScope profile and its application",
+                "The VocalScope profile extends the UML Class metaclass with the stereotypes PrivateAudio, "
+                "Evidence and Versioned, and the UML Property metaclass with the stereotype Sensitive. The "
+                "Data Model package applies the profile: AttemptAudio is marked private audio, "
+                "ReferenceVersion private and versioned audio, Analysis versioned, and Finding evidence. Tag "
+                "values carry the 24-hour active and 30-day backup retention, the owner scope, and the "
+                "requirement that evidence has an interval and a version.", 700, width=1240)
 
     prof = pkg(d, 20, 96, 720, 590, "«profile» VocalScope", outer=True, fill=FAINT)
-    pkg(d, 800, 96, 420, 590, "Veri Modeli", outer=True, fill="#f4faf8")
+    pkg(d, 800, 96, 420, 590, "Data Model", outer=True, fill="#f4faf8")
     d.dependency([(800, 300), (740, 300)], None)
     d.label(770, 292, "«apply»", S)
 
@@ -897,12 +903,12 @@ def profile():
 
     pa = stype(d, 36, 270, 240, "PrivateAudio",
                ["retentionActive: Duration = 24 h", "retentionBackup: Duration = 30 d", "accessScope: Scope = owner"],
-               ["oynatma ⇒ sahip ∧ oturum", "silme ⇒ tombstone"])
+               ["playback ⇒ owner ∧ session", "deletion ⇒ tombstone"])
     ev = stype(d, 290, 270, 230, "Evidence", ["requiresWindow: Boolean = true", "requiresVersion: Boolean = true"],
-               ["yayın ⇒ window, version,", "  measurement ≠ null"])
-    ve = stype(d, 534, 270, 192, "Versioned", ["versionField: String"], ["sürüm satırı değişmez", "yeni istek = yeni sürüm"])
+               ["publish ⇒ window, version,", "  measurement ≠ null"])
+    ve = stype(d, 534, 270, 192, "Versioned", ["versionField: String"], ["rows are immutable", "request ⇒ new version"])
     se = stype(d, 36, 540, 240, "Sensitive", ["maskInEvidence: Boolean = true"],
-               ["dış isteğe ve rapora girmez"])
+               ["not sent out or reported"])
     enum(d, 600, 440, "Scope", ["owner"], w=120)
 
     extension(d, [pa.top(), (pa.cx, 236), (330, 236), (330, cls.b)])

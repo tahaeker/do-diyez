@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-03c · Durum makinesi · Tarayıcıda kayıt ve kaydetme</title>
-<desc id="aciklama">Tarayıcı boştayken kayda başlanınca mikrofon izni istenir; izin reddi ve aygıt yokluğu ayrı durumlardır ve geçmişe dönülür. Kayıt sürerken mikrofon kesilirse kısmi kayıt kaydedilir ya da bırakılır. Kaydedilmemiş ses bileşik durumunda WAV ve işlem anahtarı K sekmede tutulur, sayfadan ayrılmak uyarı verir ve ağ hatası ile 503 aynı K ile yinelenir. 201/200 kaydedildi, 409 çatışma, 413/415/422 kalıcı hatadır; 401 sonrası girişten geçmiş durumuyla gönderime aynı K ile dönülür.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-03c · State machine · Browser recording and saving</title>
+<desc id="aciklama">When recording starts from idle, microphone permission is requested; denied permission and a missing device are separate states, and the user returns to history. If the microphone is lost during recording, the partial recording is saved or discarded. In the Unsaved audio composite state the WAV and idempotency key K are kept in the tab, leaving the page raises a warning, and a network error or 503 retries with the same K. 201/200 means saved, 409 conflict, 413/415/422 a permanent error; after 401, sign-in returns to submission via the history state with the same K.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,140 +14,140 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-03c · DURUM MAKİNESİ</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Tarayıcıda kayıt ve kaydetme</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-03c · STATE MACHINE</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Browser recording and saving</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="16" y="92" width="1208" height="598" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="16,92 221,92 221,109 208,121 16,121" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="25" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">stm Kayıt ve kaydetme</text>
+<text x="25" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">stm Recording and saving</text>
 <ellipse cx="34" cy="160" rx="8" ry="8" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="42,160 52,160" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="52" y="142" width="76" height="36" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="90" y="166" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Boşta</text>
+<text x="90" y="166" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Idle</text>
 <polyline points="128,160 210,160" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="169" y="152" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kayda başla</text>
+<text x="169" y="152" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">start</text>
 <rect x="210" y="130" width="190" height="62" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="305" y="154" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">İzin isteniyor</text>
+<text x="305" y="154" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Asking permission</text>
 <polyline points="210,166 400,166" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
 <text x="220" y="182" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / getUserMedia</text>
 <polyline points="400,160 490,160" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="445" y="152" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">izin verildi</text>
+<text x="445" y="152" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">granted</text>
 <rect x="490" y="130" width="220" height="80" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="600" y="154" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kayıt sürüyor</text>
+<text x="600" y="154" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Recording</text>
 <polyline points="490,166 710,166" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="500" y="182" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">do / PCM biriktir,</text>
-<text x="500" y="200" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">canlı izi çiz</text>
+<text x="500" y="182" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">do / buffer PCM,</text>
+<text x="500" y="200" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">draw live trace</text>
 <polyline points="710,160 820,160" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="765" y="152" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">mikrofon kesildi</text>
+<text x="765" y="152" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">microphone lost</text>
 <rect x="820" y="130" width="200" height="62" rx="14" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="920" y="154" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kısmi kayıt</text>
+<text x="920" y="154" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Partial recording</text>
 <polyline points="820,166 1020,166" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="830" y="182" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / süreyi göster</text>
+<text x="830" y="182" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / show duration</text>
 <polyline points="1020,160 1060,160" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="1040" y="124" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">vazgeç</text>
+<text x="1040" y="124" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">discard</text>
 <rect x="1060" y="130" width="150" height="62" rx="14" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="1135" y="154" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Vazgeçildi</text>
+<text x="1135" y="154" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Discarded</text>
 <polyline points="1060,166 1210,166" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="1070" y="182" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / belleği bırak</text>
+<text x="1070" y="182" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / free memory</text>
 <polyline points="1135,192 1135,224" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="1135" cy="236" rx="12" ry="12" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <ellipse cx="1135" cy="236" rx="7" ry="7" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="270,192 270,222" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="278" y="212" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">getUserMedia reddi</text>
+<text x="278" y="212" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">getUserMedia rejected</text>
 <polygon points="270,222 284,236 270,250 256,236" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="30" y="205" width="150" height="62" rx="14" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
-<text x="105" y="229" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">İzin yok</text>
+<text x="105" y="229" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">No permission</text>
 <polyline points="30,241 180,241" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="40" y="257" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / nedeni yaz</text>
+<text x="40" y="257" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / record reason</text>
 <polyline points="256,236 180,236" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="218" y="228" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[izin reddi]</text>
+<text x="218" y="228" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[denied]</text>
 <rect x="90" y="300" width="150" height="62" rx="14" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
-<text x="165" y="324" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Aygıt yok</text>
+<text x="165" y="324" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">No device</text>
 <polyline points="90,336 240,336" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="100" y="352" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / nedeni yaz</text>
+<text x="100" y="352" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / record reason</text>
 <polyline points="270,250 270,331 240,331" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="262" y="290" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[aygıt yok]</text>
+<text x="262" y="290" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[no device]</text>
 <polyline points="60,267 60,420" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="165,362 165,432 72,432" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="60" cy="432" rx="12" ry="12" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <ellipse cx="60" cy="432" rx="7" ry="7" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
-<text x="60" y="464" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">geçmişe dön</text>
+<text x="60" y="464" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">to history</text>
 <rect x="340" y="280" width="560" height="240" rx="14" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
-<rect x="358" y="254" width="163" height="26" rx="0" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="370" y="272" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Kaydedilmemiş ses</text>
-<text x="352" y="304" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">beforeunload / ayrılma uyarısı göster</text>
+<rect x="358" y="254" width="131" height="26" rx="0" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="370" y="272" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Unsaved audio</text>
+<text x="352" y="304" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">beforeunload / show leave warning</text>
 <polyline points="340,314 900,314" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
 <polyline points="540,210 540,330" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="548" y="262" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">bitir</text>
+<text x="548" y="262" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">finish</text>
 <polyline points="870,192 870,240 580,240 580,330" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="725" y="232" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kaydet</text>
+<text x="725" y="232" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">save</text>
 <rect x="360" y="330" width="240" height="62" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="480" y="354" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Bitirildi</text>
+<text x="480" y="354" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Finished</text>
 <polyline points="360,366 600,366" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="370" y="382" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / WAV kodla, K := yeni UUID</text>
+<text x="370" y="382" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / encode WAV, K := new UUID</text>
 <polyline points="600,360 660,360" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="630" y="352" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">gönder</text>
+<text x="630" y="352" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">submit</text>
 <rect x="660" y="330" width="190" height="80" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="755" y="354" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Gönderiliyor</text>
+<text x="755" y="354" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Submitting</text>
 <polyline points="660,366 850,366" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
 <text x="670" y="382" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / POST /attempts,</text>
 <text x="670" y="400" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Idempotency-Key: K</text>
 <polyline points="690,410 690,456 620,456" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="682" y="426" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[ağ hatası ∨ 503]</text>
+<text x="682" y="426" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[network error ∨ 503]</text>
 <rect x="440" y="432" width="180" height="62" rx="14" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="530" y="456" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Yeniden denenebilir</text>
+<text x="530" y="456" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Retryable</text>
 <polyline points="440,468 620,468" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="450" y="484" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / “yeniden dene”</text>
+<text x="450" y="484" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / “retry”</text>
 <polyline points="620,484 720,484 720,410" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <text x="670" y="507" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">after(backoff) ∨</text>
-<text x="670" y="525" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kullanıcı / aynı K</text>
+<text x="670" y="525" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">user / same K</text>
 <ellipse cx="400" cy="470" rx="14" ry="14" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="400" y="475" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">H</text>
 <rect x="990" y="330" width="190" height="62" rx="14" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="1085" y="354" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kaydedildi</text>
+<text x="1085" y="354" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Saved</text>
 <polyline points="990,366 1180,366" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="1000" y="382" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / geçmişte D1</text>
+<text x="1000" y="382" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / D1 in history</text>
 <polyline points="850,345 990,345" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <text x="930" y="337" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[201 ∨ 200]</text>
 <polyline points="1180,361 1197,361" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="1209" cy="361" rx="12" ry="12" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <ellipse cx="1209" cy="361" rx="7" ry="7" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="990" y="420" width="190" height="62" rx="14" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
-<text x="1085" y="444" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Çatışma</text>
+<text x="1085" y="444" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Conflict</text>
 <polyline points="990,456 1180,456" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="1000" y="472" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / nedeni göster</text>
+<text x="1000" y="472" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / show reason</text>
 <polyline points="850,375 960,375 960,451 990,451" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <text x="968" y="418" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[409]</text>
 <polyline points="1180,451 1197,451" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="1209" cy="451" rx="12" ry="12" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <ellipse cx="1209" cy="451" rx="7" ry="7" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="720" y="566" width="180" height="62" rx="14" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
-<text x="810" y="590" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kalıcı hata</text>
+<text x="810" y="590" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Permanent error</text>
 <polyline points="720,602 900,602" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="730" y="618" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / nedeni göster</text>
+<text x="730" y="618" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / show reason</text>
 <polyline points="810,410 810,566" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <text x="818" y="550" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[413/415/422]</text>
 <polyline points="720,597 704,597" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="692" cy="597" rx="12" ry="12" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <ellipse cx="692" cy="597" rx="7" ry="7" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="380" y="566" width="220" height="98" rx="14" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="490" y="590" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Oturum gerekli</text>
+<text x="490" y="590" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Sign-in required</text>
 <polyline points="380,602 600,602" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="390" y="618" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / girişi iste;</text>
-<text x="390" y="636" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">ses ve K sekmede kalır</text>
-<text x="390" y="654" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">beforeunload / uyar</text>
+<text x="390" y="618" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / ask for sign-in;</text>
+<text x="390" y="636" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">audio and K stay in tab</text>
+<text x="390" y="654" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">beforeunload / warn</text>
 <polyline points="850,395 940,395 940,650 600,650" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <text x="932" y="500" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[401]</text>
 <polyline points="400,566 400,484" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="392" y="534" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">giriş başarılı</text>
-<text x="392" y="552" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">/ aynı K</text>
+<text x="392" y="534" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">sign-in succeeded</text>
+<text x="392" y="552" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">/ same K</text>
 <polygon points="30,492 255,492 270,507 270,565 30,565" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="255,492 255,507 270,507" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="42" y="515" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">H: girişten sonra son alt</text>
-<text x="42" y="534" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">duruma (Gönderiliyor)</text>
-<text x="42" y="553" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">aynı K ile dönülür.</text>
+<text x="42" y="515" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">H: after sign-in, return to the</text>
+<text x="42" y="534" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">last substate (Submitting)</text>
+<text x="42" y="553" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">with the same K.</text>
 <polyline points="270,528.5 386,470" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polyline points="900,296 1080,296 1080,192" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="990" y="288" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">vazgeç [onay]</text>
+<text x="990" y="288" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">discard [confirmed]</text>
 </g>
 </svg>

@@ -141,64 +141,65 @@ def note(d, x, y, lines, target=None, fill=AMBER, w=None):
 # ---------------------------------------------------------------------------
 
 def save_sequence():
-    d = Diagram("11", "Sıra", "Kaydetme yanıtı kaybolunca",
-                "UploadQueue denemeyi Idempotency-Key K ile gönderir. API sesi tmp-uploads alanına alır, "
-                "Özet1'i hesaplar, doğrular ve tekrar kaydı, deneme ve ses satırını tek veritabanı işleminde "
-                "kesinleştirir. 201 yanıtı kaybolunca aynı K ve aynı sesle tekrar 200 ve aynı D1'i alır; farklı "
-                "özet 409, silinmiş sonuç 404 alır, eşzamanlı ikinci istek kilitte bekleyip aynı D1'e bağlanır.",
+    d = Diagram("11", "Sequence", "When the save response is lost",
+                "UploadQueue sends the attempt with Idempotency-Key K. The API stores the audio in tmp-uploads, "
+                "computes Digest1, validates it, and commits the idempotency record, attempt and audio row in "
+                "one database transaction. If the 201 response is lost, a retry with the same K and audio gets "
+                "200 and the same D1; a different digest gets 409, a deleted result gets 404, and a concurrent "
+                "second request waits on the lock and binds to the same D1.",
                 1180, width=900)
-    d.frame(18, 92, 864, 1072, "sd Denemeyi sakla", 176)
-    X = heads(d, [("B", 92, "Tarayıcı", ": UploadQueue"), ("A", 330, "API", ": AttemptService"),
-                  ("P", 590, "Veritabanı", ": PostgreSQL"), ("G", 800, "Nesne deposu", ": Garage")], 128, 1150)
+    d.frame(18, 92, 864, 1072, "sd Save the attempt", 176)
+    X = heads(d, [("B", 92, "Browser", ": UploadQueue"), ("A", 330, "API", ": AttemptService"),
+                  ("P", 590, "Database", ": PostgreSQL"), ("G", 800, "Object store", ": Garage")], 128, 1150)
     q = Seq(d, X, 176)
-    q.m("B", "A", "POST /api/v1/attempts", "Idempotency-Key: K · ses (WAV)", activate=True)
+    q.m("B", "A", "POST /api/v1/attempts", "Idempotency-Key: K · audio (WAV)", activate=True)
     q.m("A", "P", "sessions: token_sha256 → owner O", anchor="src")
-    b = q.open("break", "[oturum yok ∨ süresi bitmiş]", 40, 560)
+    b = q.open("break", "[no session ∨ expired]", 40, 560)
     q.m("A", "B", "401 unauthenticated", kind="reply")
     q.close(b, 8)
-    q.m("A", "G", "PUT tmp-uploads/{u} (gövde akışı)", anchor="src")
-    q.s("A", "sha256(ses + anlamlı alanlar) = Özet1", "ffmpeg ile çöz · biçim ve süre doğrula")
-    b = q.open("break", "[boyut aşımı ∨ biçim ∨ çözme hatası]", 40, 560)
-    q.m("A", "B", "413 / 415 / 422 · kalıcı yazım yok", kind="reply")
+    q.m("A", "G", "PUT tmp-uploads/{u} (body stream)", anchor="src")
+    q.s("A", "sha256(audio + significant fields) = Digest1", "decode with ffmpeg · check format and duration")
+    b = q.open("break", "[too large ∨ format ∨ decode error]", 40, 560)
+    q.m("A", "B", "413 / 415 / 422 · nothing persisted", kind="reply")
     q.close(b, 8)
     q.m("A", "P", "BEGIN", anchor="src")
     y_begin = q.y
-    q.m("A", "P", "INSERT idempotency_records (O, save_attempt, O, K, Özet1, D1)",
+    q.m("A", "P", "INSERT idempotency_records (O, save_attempt, O, K, Digest1, D1)",
         "ON CONFLICT DO NOTHING", anchor="src")
-    q.m("P", "A", "1 satır · K satırı bu işlemde kilitli", kind="reply", anchor="dst")
-    q.m("A", "P", "INSERT attempts (D1, O) · attempt_audio (anahtar, sha256, süre)", anchor="src")
+    q.m("P", "A", "1 row · K row locked in this transaction", kind="reply", anchor="dst")
+    q.m("A", "P", "INSERT attempts (D1, O) · attempt_audio (key, sha256, duration)", anchor="src")
     q.m("A", "G", "COPY tmp-uploads/{u} → attempt-audio/{D1}", anchor="src")
-    q.m("A", "P", "COMMIT · ertelenmiş FK attempt_has_original denetlenir", anchor="src")
+    q.m("A", "P", "COMMIT · deferred FK attempt_has_original checked", anchor="src")
     y_commit = q.y
     bracket(d, 312, y_begin - 6, y_commit + 6)
-    note(d, 108, y_begin + 4, ["Tek veritabanı işlemi:", "kayıt, deneme ve ses satırı",
-                               "birlikte görünür. COMMIT", "olmazsa geçici ve bağsız",
-                               "nesneyi süreli temizlik", "kilit altında siler."],
+    note(d, 108, y_begin + 4, ["One database transaction:", "record, attempt and audio row",
+                               "appear together. Without", "COMMIT, the scheduled cleanup",
+                               "deletes the temporary,", "unlinked object under lock."],
          target=(312, (y_begin + y_commit) / 2), w=196)
-    q.m("A", "B", "201 {id: D1}", "yanıt kaybolur", kind="lost", to_x=190, at=262, gap=16)
+    q.m("A", "B", "201 {id: D1}", "response lost", kind="lost", to_x=190, at=262, gap=16)
     q.stop("A")
     q.skip(12)
-    q.m("B", "A", "POST /api/v1/attempts (yeniden dene)", "aynı K · aynı ses", activate=True)
-    q.s("A", "gövdeyi özetle: sha256 = Özet")
+    q.m("B", "A", "POST /api/v1/attempts (retry)", "same K · same audio", activate=True)
+    q.s("A", "digest the body: sha256 = Digest")
     q.skip(4)
     q.m("A", "P", "SELECT … FROM idempotency_records",
         "WHERE (O, save_attempt, O, K) FOR UPDATE", anchor="src")
-    q.m("P", "A", "result_id D1 · request_sha256 Özet1 · retired_at", kind="reply", anchor="dst")
-    a = q.open("alt", "[Özet = Özet1]", 40, 560)
-    q.m("A", "B", "200 OK · aynı D1, yeni deneme yok", kind="reply")
-    q.alt(a, "[Özet ≠ Özet1]")
+    q.m("P", "A", "result_id D1 · request_sha256 Digest1 · retired_at", kind="reply", anchor="dst")
+    a = q.open("alt", "[Digest = Digest1]", 40, 560)
+    q.m("A", "B", "200 OK · same D1, no new attempt", kind="reply")
+    q.alt(a, "[Digest ≠ Digest1]")
     q.m("A", "B", "409 idempotency_conflict", kind="reply")
-    q.alt(a, "[retired_at dolu · D1 silinmiş]")
-    q.m("A", "B", "404 not_found · kaynak yaratılmaz", kind="reply")
+    q.alt(a, "[retired_at set · D1 deleted]")
+    q.m("A", "B", "404 not_found · no resource created", kind="reply")
     q.close(a, 8)
     q.stop("A", 4)
-    p = q.open("par", "[istek 1 · anahtar K]", 40, 860)
+    p = q.open("par", "[request 1 · key K]", 40, 860)
     q.start("A", q.y + 6)
-    q.m("A", "P", "INSERT idempotency_records … ON CONFLICT → satırı alır, işlemi sürdürür", anchor="src")
-    q.alt(p, "[istek 2 · aynı K, aynı Özet1, eşzamanlı]")
-    q.m("A", "P", "INSERT … ON CONFLICT → benzersiz anahtar: istek 1 bitene dek bekler", anchor="src")
-    q.m("P", "A", "istek 1 COMMIT → 0 satır · SELECT → D1, Özet1", kind="reply", anchor="dst")
-    q.m("A", "B", "200 OK · aynı D1", kind="reply")
+    q.m("A", "P", "INSERT idempotency_records … ON CONFLICT → takes the row, continues", anchor="src")
+    q.alt(p, "[request 2 · same K, same Digest1, concurrent]")
+    q.m("A", "P", "INSERT … ON CONFLICT → unique key: waits for request 1", anchor="src")
+    q.m("P", "A", "request 1 COMMIT → 0 rows · SELECT → D1, Digest1", kind="reply", anchor="dst")
+    q.m("A", "B", "200 OK · same D1", kind="reply")
     q.stop("A", 4)
     q.close(p, 8)
     d.write()
@@ -209,72 +210,73 @@ def save_sequence():
 # ---------------------------------------------------------------------------
 
 def worker_lease_sequence():
-    d = Diagram("11b", "Sıra", "İşçi kirası ve yayın",
-                "İşçi 1 bekleyen A2 işini FOR UPDATE SKIP LOCKED ile seçer, lease_token T1 ve 60 s kirayla "
-                "alır ve işlerken kirayı yeniler. Durursa kira dolar ve İşçi 2 aynı satırı T2 ile kiralar. "
-                "İşçi 1'in geç yayını T1 koşulunda 0 satır bulup atılır; İşçi 2 kirayı ve denemenin silinmediğini "
-                "doğrulayıp kanıtı ve ready durumunu tek işlemde yayımlar.", 1180, width=900)
-    d.frame(18, 92, 864, 1072, "sd Analiz işini kirala ve yayımla", 262)
-    X = heads(d, [("G", 86, "Nesne deposu", ": Garage"), ("W1", 240, "vocalscope-worker", "İşçi 1"),
-                  ("P", 480, "Veritabanı", ": PostgreSQL"), ("W2", 715, "vocalscope-worker", "İşçi 2")],
+    d = Diagram("11b", "Sequence", "Worker lease and publication",
+                "Worker 1 selects the pending job A2 with FOR UPDATE SKIP LOCKED, takes it with lease_token T1 "
+                "and a 60 s lease, and renews the lease while working. If it stalls, the lease expires and "
+                "Worker 2 leases the same row with T2. Worker 1's late publication finds 0 rows under the T1 "
+                "condition and is discarded; Worker 2 checks the lease and that the attempt is not deleted, "
+                "then publishes the evidence and the ready state in one transaction.", 1180, width=900)
+    d.frame(18, 92, 864, 1072, "sd Lease and publish an analysis job", 262)
+    X = heads(d, [("G", 86, "Object store", ": Garage"), ("W1", 240, "vocalscope-worker", "Worker 1"),
+                  ("P", 480, "Database", ": PostgreSQL"), ("W2", 715, "vocalscope-worker", "Worker 2")],
               128, 1150)
     q = Seq(d, X, 176)
-    lp = q.open("loop", "[her 2 s · iş bulunana dek]", 160, 860)
+    lp = q.open("loop", "[every 2 s · until a job is found]", 160, 860)
     q.m("W1", "P", "BEGIN · SELECT id FROM analyses WHERE state = 'pending'",
         "OR (state = 'processing' AND lease_until < now())",
         "ORDER BY queued_at FOR UPDATE SKIP LOCKED LIMIT 1", anchor="src")
-    q.m("P", "W1", "A2 satırı (kilitli satırı başka işçi atlar) ya da boş", kind="reply", anchor="dst")
+    q.m("P", "W1", "row A2 (a locked row is skipped by other workers) or empty", kind="reply", anchor="dst")
     q.close(lp, 8)
     q.m("W1", "P", "UPDATE analyses SET state = 'processing', lease_token = T1,",
         "lease_until = now() + 60 s · COMMIT", anchor="src")
     q.start("W1")
     q.m("W1", "G", "GET attempt-audio/{D1}", anchor="src")
-    q.m("G", "W1", "özgün ses", kind="reply")
-    lp = q.open("loop", "[işlerken · kira dolmadan]", 160, 860)
-    q.s("W1", "ffmpeg ile çöz → pYIN perde → ölçümler")
+    q.m("G", "W1", "original audio", kind="reply")
+    lp = q.open("loop", "[while working · before the lease expires]", 160, 860)
+    q.s("W1", "decode with ffmpeg → pYIN pitch → measurements")
     q.m("W1", "P", "UPDATE analyses SET lease_until = now() + 60 s",
         "WHERE id = A2 AND lease_token = T1", anchor="src")
-    y_hb = q.m("P", "W1", "1 satır", kind="reply", anchor="dst")
+    y_hb = q.m("P", "W1", "1 row", kind="reply", anchor="dst")
     q.close(lp, 8)
     q.stop("W1", 0)
     q.skip(10)
-    note(d, 270, q.y, ["İşçi 1 durur (bellek, ağ kesintisi): kira yenilenmez."], target=(246, q.y + 6))
+    note(d, 270, q.y, ["Worker 1 stalls (memory, network outage): lease not renewed."], target=(246, q.y + 6))
     q.skip(38)
     y_exp = q.y
     d.duration_constraint(205, y_hb + 2, y_exp, "{60 s}", side="left")
     d.label(60, y_exp + 22, "lease_until < now()", S, anchor="start", color=MUTED)
     q.skip(8)
     q.m("W2", "P", "SELECT … FOR UPDATE SKIP LOCKED LIMIT 1",
-        "→ A2 (processing, kirası dolmuş)", anchor="src")
+        "→ A2 (processing, lease expired)", anchor="src")
     q.m("W2", "P", "UPDATE analyses SET lease_token = T2,",
         "lease_until = now() + 60 s · COMMIT", anchor="src")
     q.start("W2")
     q.m("W2", "G", "GET attempt-audio/{D1}", anchor="src")
-    q.m("G", "W2", "özgün ses", kind="reply")
-    q.s("W2", "çöz → ölç", "(kira T2 yenilenir)")
-    o = q.open("opt", "[İşçi 1 geç döner]", 160, 690)
+    q.m("G", "W2", "original audio", kind="reply")
+    q.s("W2", "decode → measure", "(lease T2 renewed)")
+    o = q.open("opt", "[Worker 1 returns late]", 160, 690)
     q.m("W1", "P", "BEGIN · UPDATE analyses SET state = 'ready' …",
         "WHERE id = A2 AND lease_token = T1", anchor="src")
-    q.m("P", "W1", "0 satır (belirteç artık T2)", kind="reply", anchor="dst")
-    q.s("W1", "ROLLBACK · geç sonuç atılır, hiçbir satır yazılmaz")
+    q.m("P", "W1", "0 rows (token is now T2)", kind="reply", anchor="dst")
+    q.s("W1", "ROLLBACK · late result discarded, no rows written")
     q.close(o, 8)
-    q.m("W2", "P", "BEGIN · kilitle accounts(O)",
+    q.m("W2", "P", "BEGIN · lock accounts(O)",
         "→ attempts(D1) → analyses(A2)", anchor="src")
     y_b = q.y
-    q.m("W2", "P", "doğrula: lease_token = T2 ∧ lease_until > now()",
-        "∧ deleted_at IS NULL ∧ tombstone yok", anchor="src")
+    q.m("W2", "P", "check: lease_token = T2 ∧ lease_until > now()",
+        "∧ deleted_at IS NULL ∧ no tombstone", anchor="src")
     q.m("W2", "P", "INSERT analysis_track_segments, evidence_windows,",
         "measurements, findings", anchor="src")
     q.m("W2", "P", "UPDATE state = 'ready', finished_at = now(),",
         "lease_token = NULL, lease_until = NULL · COMMIT", anchor="src")
     y_c = q.y
-    q.m("P", "W2", "kanıt ve durum birlikte görünür", kind="reply", anchor="dst")
+    q.m("P", "W2", "evidence and state appear together", kind="reply", anchor="dst")
     q.stop("W2", 6)
     bracket(d, 740, y_b - 6, y_c + 6, side="right")
-    d.label(750, _num((y_b + y_c) / 2 + 5), "tek işlem", S, anchor="start", color=BOUNDARY)
+    d.label(750, _num((y_b + y_c) / 2 + 5), "one transaction", S, anchor="start", color=BOUNDARY)
     q.skip(14)
-    note(d, 40, q.y, ["Kira zaman aşımı üst sınırı tükenirse son durum failed, error_code",
-                      "processing_timed_out olur. Yarım kanıt hiçbir okumada görünmez."])
+    note(d, 40, q.y, ["If the lease timeout limit runs out, the final state is failed with error_code",
+                      "processing_timed_out. Partial evidence is never visible to any read."])
     d.write()
 
 
@@ -283,58 +285,59 @@ def worker_lease_sequence():
 # ---------------------------------------------------------------------------
 
 def delete_race_sequence():
-    d = Diagram("11c", "Sıra", "Silme ile geç sonucun yarışı",
-                "Sahip D1'i silerken işçi A2'nin sonucunu yayımlamaya çalışır. İki işlem kilitleri aynı sırayla "
-                "(sahip, deneme, analiz) alır, bu yüzden biri bekler: silme önce kesinleşirse işçi silinmiş "
-                "denemeyi görüp geri alır, yayın önce kesinleşirse silme yeni sonucu da erişimden kaldırır. "
-                "Silmeden sonra kesit 404 alır, sahibin tekrar silmesi 204, başka hesabın silmesi 404 alır.",
+    d = Diagram("11c", "Sequence", "Deletion racing a late result",
+                "While the owner deletes D1, the worker tries to publish the result of A2. Both transactions take "
+                "locks in the same order (owner, attempt, analysis), so one waits: if the deletion commits "
+                "first, the worker sees the deleted attempt and rolls back; if the publication commits first, "
+                "the deletion also removes the new result from access. After deletion the clip gets 404, a "
+                "repeated deletion by the owner gets 204, and a deletion by another account gets 404.",
                 1180, width=900)
-    d.frame(18, 92, 864, 1072, "sd Denemeyi sil", 150)
-    X = heads(d, [("B", 86, "Tarayıcı · sahip O", ": ApiClient"), ("Q", 222, "Tarayıcı", "başka hesap P"),
-                  ("A", 370, "API", ": AttemptService"), ("P", 575, "Veritabanı", ": PostgreSQL"),
-                  ("W", 760, "İşçi", "kira T2")], 128, 1150)
+    d.frame(18, 92, 864, 1072, "sd Delete the attempt", 150)
+    X = heads(d, [("B", 86, "Browser · owner O", ": ApiClient"), ("Q", 222, "Browser", "other account P"),
+                  ("A", 370, "API", ": AttemptService"), ("P", 575, "Database", ": PostgreSQL"),
+                  ("W", 760, "Worker", "lease T2")], 128, 1150)
     q = Seq(d, X, 176)
     q.m("B", "A", "DELETE /api/v1/attempts/D1", "X-Confirm-Delete: true", activate=True)
-    q.s("A", "oturum → O · Origin doğrula")
+    q.s("A", "session → O · check Origin")
     q.start("W", q.y + 14)
-    p = q.open("par", "[silme]", 40, 860)
-    q.m("A", "P", "BEGIN · kilitle accounts(O) → attempts(D1)", "→ analyses(A2)", anchor="src")
-    q.alt(p, "[yayın]")
-    q.m("W", "P", "BEGIN · aynı sıra: accounts(O)", "→ attempts(D1) → analyses(A2)", anchor="src")
+    p = q.open("par", "[deletion]", 40, 860)
+    q.m("A", "P", "BEGIN · lock accounts(O) → attempts(D1)", "→ analyses(A2)", anchor="src")
+    q.alt(p, "[publication]")
+    q.m("W", "P", "BEGIN · same order: accounts(O)", "→ attempts(D1) → analyses(A2)", anchor="src")
     q.close(p, 8)
-    a = q.open("alt", "[silme kilidi önce alır]", 40, 860)
+    a = q.open("alt", "[deletion takes the lock first]", 40, 860)
     q.m("A", "P", "INSERT deletion_tombstones (attempt, D1, ≤ 24 sa, ≤ 30 g)", anchor="src")
-    q.m("A", "P", "UPDATE attempts SET deleted_at · özet başlıklarını kaldır", anchor="src")
+    q.m("A", "P", "UPDATE attempts SET deleted_at · remove summary headers", anchor="src")
     q.m("A", "P", "UPDATE idempotency_records SET retired_at,", "request_sha256 = NULL · COMMIT", anchor="src")
-    q.m("W", "P", "kilit açıldı · doğrula: deleted_at IS NULL?", anchor="src")
-    q.m("P", "W", "hayır · tombstone (attempt, D1) var", kind="reply", anchor="dst")
-    q.s("W", "ROLLBACK", "sonuç atılır")
-    q.alt(a, "[yayın kilidi önce alır]")
-    q.m("W", "P", "kira T2 ∧ silinmemiş → INSERT kanıt satırları",
+    q.m("W", "P", "lock released · check: deleted_at IS NULL?", anchor="src")
+    q.m("P", "W", "no · tombstone (attempt, D1) exists", kind="reply", anchor="dst")
+    q.s("W", "ROLLBACK", "result discarded")
+    q.alt(a, "[publication takes the lock first]")
+    q.m("W", "P", "lease T2 ∧ not deleted → INSERT evidence rows",
         "state = 'ready' · COMMIT", anchor="src")
-    q.m("A", "P", "kilit açıldı → aynı silme adımları · COMMIT", anchor="src")
-    q.s("A", "yeni yayımlanan sonuç da erişimden", "kalkar (fiziksel temizlik ≤ 24 sa)")
+    q.m("A", "P", "lock released → same deletion steps · COMMIT", anchor="src")
+    q.s("A", "the newly published result is also", "removed from access (physical cleanup ≤ 24 h)")
     q.close(a, 8)
     q.stop("W", -8)
-    q.s("A", "açık oynatma akışlarını durdur")
+    q.s("A", "stop open playback streams")
     q.m("A", "B", "204 No Content", kind="reply", deactivate=True)
     q.skip(8)
     q.m("B", "A", "GET /api/v1/attempts/D1/clip", "?analysisId=A2&findingId=B1", activate=True)
-    q.m("A", "P", "zincir sorgusu: deleted_at IS NULL ∧ tombstone yok", anchor="src")
-    q.m("P", "A", "0 satır", kind="reply", anchor="dst")
-    q.m("A", "B", "404 not_found · bilinmeyenle aynı gövde", kind="reply", deactivate=True)
+    q.m("A", "P", "chain query: deleted_at IS NULL ∧ no tombstone", anchor="src")
+    q.m("P", "A", "0 rows", kind="reply", anchor="dst")
+    q.m("A", "B", "404 not_found · same body as for unknown", kind="reply", deactivate=True)
     q.skip(6)
-    q.m("B", "A", "DELETE /api/v1/attempts/D1 (tekrar)", activate=True)
+    q.m("B", "A", "DELETE /api/v1/attempts/D1 (repeat)", activate=True)
     q.m("A", "P", "deletion_tombstones (attempt, D1) · owner_id = O ?", anchor="src")
-    q.m("P", "A", "karar var, sahip O", kind="reply", anchor="dst")
-    q.m("A", "B", "204 No Content (aynı sonuç)", kind="reply", deactivate=True)
+    q.m("P", "A", "tombstone exists, owner O", kind="reply", anchor="dst")
+    q.m("A", "B", "204 No Content (same result)", kind="reply", deactivate=True)
     q.skip(6)
     q.m("Q", "A", "DELETE …/attempts/D1", activate=True)
-    q.m("A", "P", "kayıt sahibi O ≠ oturum sahibi P", anchor="src")
-    q.m("A", "Q", "404 not_found (aynı gövde)", kind="reply", deactivate=True)
+    q.m("A", "P", "recording owner O ≠ session owner P", anchor="src")
+    q.m("A", "Q", "404 not_found (same body)", kind="reply", deactivate=True)
     q.skip(16)
-    note(d, 40, q.y, ["Kilit sırası her kısa yazmada aynıdır: sahip → deneme → analiz. Bu yüzden iki işlem",
-                      "birbirini kilitlemez, yalnız sıraya girer. Geç sonuç silinmiş kaynağa yayımlanamaz."])
+    note(d, 40, q.y, ["The lock order is the same in every short write: owner → attempt → analysis. So the two",
+                      "transactions never deadlock; they only queue. A late result cannot be published to a deleted resource."])
     d.write()
 
 
@@ -343,63 +346,63 @@ def delete_race_sequence():
 # ---------------------------------------------------------------------------
 
 def listen_sequence():
-    d = Diagram("12", "Sıra", "Bir bulgunun iki kaynaktan dinlenmesi",
-                "ClipPlayer B1 bulgusunun kanıtını analysisId ve findingId ile ister. API oturumu ve "
-                "bulgu → ölçüm → aralık → A2 → D1 zincirini sahip ve silme koşuluyla tek sorguda doğrular, "
-                "D1 [24000, 24800) ve R1 [40000, 40800) kesitlerini API yollarıyla döndürür. Her ses isteğinde "
-                "yetki yeniden denetlenir, Garage'dan bayt aralığı okunur ve 206 no-store yanıtıyla iki kaynak "
-                "ayrı çalınır.", 1180, width=900)
-    d.frame(18, 92, 864, 1072, "sd Bulguyu aç ve iki kaynağı dinle", 290)
-    X = heads(d, [("B", 86, "Tarayıcı", ": ClipPlayer"), ("A", 350, "API", ": ClipService"),
-                  ("P", 600, "Veritabanı", ": PostgreSQL"), ("G", 805, "Nesne deposu", ": Garage")], 128, 1150)
+    d = Diagram("12", "Sequence", "Listening to a finding from two sources",
+                "ClipPlayer requests the evidence of finding B1 with analysisId and findingId. The API checks the "
+                "session and the finding → measurement → interval → A2 → D1 chain in one query with the owner "
+                "and deletion conditions, and returns the clips D1 [24000, 24800) and R1 [40000, 40800) as API "
+                "paths. Authorisation is re-checked on every audio request, a byte range is read from Garage, "
+                "and the two sources play separately with 206 no-store responses.", 1180, width=900)
+    d.frame(18, 92, 864, 1072, "sd Open a finding and listen to both sources", 290)
+    X = heads(d, [("B", 86, "Browser", ": ClipPlayer"), ("A", 350, "API", ": ClipService"),
+                  ("P", 600, "Database", ": PostgreSQL"), ("G", 805, "Object store", ": Garage")], 128, 1150)
     q = Seq(d, X, 176)
     q.m("B", "A", "GET /api/v1/attempts/D1/clip", "?analysisId=A2&findingId=B1", activate=True)
     q.m("A", "P", "sessions: token_sha256 → owner O", anchor="src")
-    b = q.open("break", "[oturum yok ∨ süresi bitmiş]", 40, 575)
+    b = q.open("break", "[no session ∨ expired]", 40, 575)
     q.m("A", "B", "401 unauthenticated", kind="reply")
     q.close(b, 8)
-    q.m("A", "P", "zincir sorgusu (owner O): findings B1 → measurements M1",
+    q.m("A", "P", "chain query (owner O): findings B1 → measurements M1",
         "→ evidence_windows → analyses A2 → attempt_audio → attempts D1",
-        "deleted_at IS NULL ∧ tombstone yok · referans dalı R1 ready", anchor="src")
+        "deleted_at IS NULL ∧ no tombstone · reference branch R1 ready", anchor="src")
     q.m("P", "A", "D1 [24000, 24800) · R1 [40000, 40800) · transition_delay 220 ms", kind="reply",
         anchor="dst")
-    a = q.open("alt", "[satır yok: başka sahip ∨ silinmiş ∨ yok]", 40, 575)
-    q.m("A", "B", "404 not_found (aynı gövde)", kind="reply")
-    q.alt(a, "[seçim aralığı süreye sığmaz]")
+    a = q.open("alt", "[no row: other owner ∨ deleted ∨ missing]", 40, 575)
+    q.m("A", "B", "404 not_found (same body)", kind="reply")
+    q.alt(a, "[selected interval exceeds the duration]")
     q.m("A", "B", "422 invalid_range", kind="reply")
-    q.alt(a, "[zincir geçerli]")
+    q.alt(a, "[chain valid]")
     q.skip(2)
     r_top = q.y + 4
     d.rect(258, r_top, 300, 38, WHITE)
     d.frame(258, r_top, 300, 38, "ref", 52)
-    d.text(430, r_top + 25, "U12b · Açıklamayı kur", 15, anchor="middle", weight=700)
+    d.text(430, r_top + 25, "U12b · Build the explanation", 15, anchor="middle", weight=700)
     q.skip(42)
     q.m("A", "B", "200 · attempt [24000, 24800)", "reference [40000, 40800) · aligned",
-        "+220 ms · audioUrl API yolu · no-store", kind="reply")
+        "+220 ms · audioUrl API path · no-store", kind="reply")
     q.close(a, 8)
     q.stop("A", 0)
     q.m("B", "A", "GET …/clip/audio?analysisId=A2", "&findingId=B1&source=attempt", "Range: bytes=0-…",
         activate=True)
-    q.m("A", "P", "yeniden denetle: oturum, sahip O, deleted_at, tombstone", anchor="src")
-    q.m("A", "G", "GET attempt-audio/{D1} · Range: bytes=a-b", "(ms → bayt, D1 saatinde [24000, 24800))",
+    q.m("A", "P", "re-check: session, owner O, deleted_at, tombstone", anchor="src")
+    q.m("A", "G", "GET attempt-audio/{D1} · Range: bytes=a-b", "(ms → bytes, on the D1 clock [24000, 24800))",
         anchor="src")
-    q.m("G", "A", "bayt aralığı", kind="reply")
-    a = q.open("alt", "[Range karşılanamaz]", 40, 575)
+    q.m("G", "A", "byte range", kind="reply")
+    a = q.open("alt", "[Range not satisfiable]", 40, 575)
     q.m("A", "B", "416 invalid_byte_range", kind="reply")
-    q.alt(a, "[geçerli]")
+    q.alt(a, "[valid]")
     q.m("A", "B", "206 Partial Content · audio/wav", "Content-Range · Cache-Control: no-store",
         kind="reply")
     q.close(a, 8)
     q.stop("A", 0)
-    o = q.open("opt", "[referans erişilebilir ∧ eşleme geçerli]", 40, 860)
+    o = q.open("opt", "[reference accessible ∧ alignment valid]", 40, 860)
     q.m("B", "A", "GET …/clip/audio?analysisId=A2", "&findingId=B1&source=reference", "Range: bytes=0-…", activate=True)
-    q.m("A", "P", "yeniden denetle: ri.state ready ∧ rs.deleted_at IS NULL", anchor="src")
-    q.m("A", "G", "GET reference-audio/{R1} · R1 saatinde [40000, 40800)", anchor="src")
+    q.m("A", "P", "re-check: ri.state ready ∧ rs.deleted_at IS NULL", anchor="src")
+    q.m("A", "G", "GET reference-audio/{R1} · on the R1 clock [40000, 40800)", anchor="src")
     q.m("A", "B", "206 Partial Content · no-store", kind="reply", deactivate=True)
     q.close(o, 8)
     q.skip(6)
-    note(d, 40, q.y, ["+220 ms = (24220 − 23900) − (40000 − 39900). İki kaynak kendi saatinde, ayrı",
-                      "oynatıcıda çalar. Ses adresi API yoludur; imzalı depo URL'si verilmez."],
+    note(d, 40, q.y, ["+220 ms = (24220 − 23900) − (40000 − 39900). Each source plays on its own clock in a",
+                      "separate player. The audio address is an API path; no signed store URL is issued."],
          fill=TEAL)
     d.write()
 
@@ -409,43 +412,43 @@ def listen_sequence():
 # ---------------------------------------------------------------------------
 
 def explanation_sequence():
-    d = Diagram("12b", "Sıra", "Dış açıklama ve yerel yedek",
-                "ExplanationService dış hizmet açık ve ölçüm yeterliyse izin listesinden yalnız hedef kodu, "
-                "ölçü adı, değer ve birimle yeni bir yük kurar ve Anthropic Messages API'yi yapılandırılmış "
-                "çıktı ve 4 s süre sınırıyla çağırır. Yanıt tür, işaret, birim ve değerle doğrulanırsa "
-                "kullanılır, aksi hâlde LocalTemplate yerel olgusal cümleyi verir. Hizmet kapalıysa dış "
-                "istek sayısı sıfırdır.", 1180, width=900)
-    d.frame(18, 92, 864, 1072, "sd Açıklamayı kur", 164)
-    X = heads(d, [("E", 150, "API", ": ExplanationService"), ("L", 320, "izin listesi", ": AllowList"),
-                  ("D", 490, "bağdaştırıcı", ": AnthropicAdapter"), ("X", 650, "dış hizmet", "Anthropic API"),
-                  ("T", 800, "bağdaştırıcı", ": LocalTemplate")], 128, 1150)
+    d = Diagram("12b", "Sequence", "External explanation and local fallback",
+                "If the external service is enabled and the measurement is sufficient, ExplanationService builds "
+                "a new payload from the allow-list with only the goal code, measure name, value and unit, and "
+                "calls the Anthropic Messages API with structured output and a 4 s time limit. If the response "
+                "is verified by type, sign, unit and value, it is used; otherwise LocalTemplate supplies the "
+                "local factual sentence. If the service is disabled, the number of external requests is zero.", 1180, width=900)
+    d.frame(18, 92, 864, 1072, "sd Build the explanation", 164)
+    X = heads(d, [("E", 150, "API", ": ExplanationService"), ("L", 320, "allow-list", ": AllowList"),
+                  ("D", 490, "adapter", ": AnthropicAdapter"), ("X", 650, "external service", "Anthropic API"),
+                  ("T", 800, "adapter", ": LocalTemplate")], 128, 1150)
     q = Seq(d, X, 190, gap=18)
     q.y += 30
     d.message(30, X["E"], q.y, None, kind="found")
     d.label(34, q.y - 25, "explain(M1,", S, anchor="start")
-    d.label(34, q.y - 8, "aralık)", S, anchor="start")
+    d.label(34, q.y - 8, "interval)", S, anchor="start")
     q.start("E")
-    a = q.open("alt", "[dış hizmet kapalı ∨ devre kesici açık]", 40, 870)
-    q.m("E", "T", "render(M1, aralık)", anchor="src")
-    q.m("T", "E", "yerel cümle · explanation.state = local · dış istek 0", kind="reply", anchor="dst")
-    q.alt(a, "[ölçüm yetersiz ∨ dayanak yok]")
-    q.m("E", "T", "renderGap(neden)", anchor="src")
-    q.m("T", "E", "yalnız neden etiketi · state = insufficient", kind="reply", anchor="dst")
-    q.alt(a, "[dış hizmet açık ∧ ölçüm geçerli]")
+    a = q.open("alt", "[external service off ∨ circuit breaker open]", 40, 870)
+    q.m("E", "T", "render(M1, interval)", anchor="src")
+    q.m("T", "E", "local sentence · explanation.state = local · 0 external requests", kind="reply", anchor="dst")
+    q.alt(a, "[measurement insufficient ∨ no basis]")
+    q.m("E", "T", "renderGap(reason)", anchor="src")
+    q.m("T", "E", "reason label only · state = insufficient", kind="reply", anchor="dst")
+    q.alt(a, "[external service on ∧ measurement valid]")
     q.m("E", "L", "build(note_transition, M1)", anchor="src")
     q.m("L", "E", '{"goalCode": "note_transition",', '"transitionDelay": {"value": 220, "unit": "ms"}}',
         kind="reply", anchor="dst")
-    q.m("E", "D", "explain(yük)", anchor="src")
-    q.m("D", "X", "POST /v1/messages", "output_config.format = json_schema", "zaman sınırı 4 s",
+    q.m("E", "D", "explain(payload)", anchor="src")
+    q.m("D", "X", "POST /v1/messages", "output_config.format = json_schema", "time limit 4 s",
         anchor="src")
-    q.m("X", "D", "yapılandırılmış ifade (JSON)", kind="reply", anchor="dst")
-    q.m("D", "E", "ifade · zaman aşımı · hata", kind="reply", anchor="dst")
-    q.s("E", "doğrula: ölçü türü, işaret, birim,", "değer = M1 · yön tutarlı")
-    a2 = q.open("alt", "[yanıt geldi ∧ doğrulandı]", 60, 850)
-    q.s("E", "state = verified_external · aralık metni ve", "kesit bağlantısını ürün ekler")
-    q.alt(a2, "[doğrulama başarısız ∨ > 4 s ∨ 5xx ∨ kesinti]")
-    q.m("E", "T", "render(M1, aralık)", anchor="src")
-    q.m("T", "E", "yerel olgusal cümle · state = local", kind="reply", anchor="dst")
+    q.m("X", "D", "structured statement (JSON)", kind="reply", anchor="dst")
+    q.m("D", "E", "statement · timeout · error", kind="reply", anchor="dst")
+    q.s("E", "verify: measure type, sign, unit,", "value = M1 · direction consistent")
+    a2 = q.open("alt", "[response received ∧ verified]", 60, 850)
+    q.s("E", "state = verified_external · the product adds", "the interval text and clip link")
+    q.alt(a2, "[verification failed ∨ > 4 s ∨ 5xx ∨ outage]")
+    q.m("E", "T", "render(M1, interval)", anchor="src")
+    q.m("T", "E", "local factual sentence · state = local", kind="reply", anchor="dst")
     q.close(a2, 10)
     q.close(a, 10)
     y_ret = q.y + 50
@@ -455,9 +458,9 @@ def explanation_sequence():
     q.y = y_ret
     q.stop("E", 8)
     q.skip(40)
-    note(d, 40, q.y, ["AllowList yüküne girmez: ses, referans içeriği, döküm, serbest metin, dosya adı,",
-                      "zaman aralığı, kişi veya kayıt kimliği, bağlantı. Hizmet kapalıysa dış istek sayısı 0",
-                      "(KAB-19). Dış çağrı kayıt, oynatma ve hazır ölçüm yollarını beklemez (KAB-20)."])
+    note(d, 40, q.y, ["AllowList excludes from the payload: audio, reference content, transcript, free text, file name,",
+                      "time interval, person or recording ID, link. If the service is off, external requests = 0",
+                      "(KAB-19). The external call never blocks the recording, playback or ready-measurement paths (KAB-20)."])
     d.write()
 
 
@@ -471,13 +474,13 @@ def _obj(d, x, y, w, name, fill=BLUE):
 
 
 def communication():
-    d = Diagram("13", "İletişim", "Kesit isteği hangi nesnelerden geçer?",
-                "ClipPlayer kesit kanıtını ve sesi ClipController'dan ister. Denetleyici önce SessionGuard ile "
-                "oturumu çözer, OwnershipQuery ve AttemptRepository ile bulgu zincirini sahip ve silme "
-                "koşuluyla yükler, ses isteğinde yetkiyi yeniden denetleyip ObjectStoreAdapter üzerinden "
-                "Garage'dan bayt aralığı okur. Oturum yoksa 401, başka sahip, silinmiş veya olmayan kaynak "
-                "aynı 404 gövdesini alır.", 700, width=1240)
-    d.frame(18, 92, 1204, 524, "sd Kesiti aç ve oynat", 196)
+    d = Diagram("13", "Communication", "Which objects does a clip request pass through?",
+                "ClipPlayer requests the clip evidence and audio from ClipController. The controller first "
+                "resolves the session with SessionGuard, loads the finding chain with OwnershipQuery and "
+                "AttemptRepository under the owner and deletion conditions, re-checks authorisation on the "
+                "audio request, and reads a byte range from Garage through ObjectStoreAdapter. A missing "
+                "session gets 401; another owner, a deleted or a missing resource gets the same 404 body.", 700, width=1240)
+    d.frame(18, 92, 1204, 524, "sd Open and play a clip", 196)
     _obj(d, 40, 330, 210, ":ClipPlayer")
     _obj(d, 505, 330, 210, ":ClipController", TEAL)
     _obj(d, 505, 140, 210, ":SessionGuard")
@@ -496,37 +499,37 @@ def communication():
     d.lines(262, 299, ["1 : GET /clip?analysisId=A2&findingId=B1",
                        "2 : GET /clip/audio?…&source · Range"], size=S, step=STEP + 2)
     d.line([(450, 365), (300, 365)], arrow="ok", dashed=True)
-    d.lines(48, 396, ["1.1a [oturum yok] : 401 unauthenticated",
-                      "1.2a [başka sahip ∨ yok ∨ silindi] : 404 not_found",
+    d.lines(48, 396, ["1.1a [no session] : 401 unauthenticated",
+                      "1.2a [other owner ∨ missing ∨ deleted] : 404 not_found",
                       "1.4 : 200 ClipEvidence",
-                      "2.3 [Range geçerli] : 206 Partial Content · no-store",
-                      "2.3a [Range karşılanamaz] : 416"], size=S, step=STEP + 2)
+                      "2.3 [valid Range] : 206 Partial Content · no-store",
+                      "2.3a [Range not satisfiable] : 416"], size=S, step=STEP + 2)
     # C → S
     d.line([(624, 298), (624, 214)], arrow="dolu")
     d.text(638, 252, "1.1 : resolveSession(cookie)", S)
     d.text(638, 271, "→ ownerId", S, color=MUTED)
     # C → O
     d.line([(760, 338), (910, 338)], arrow="dolu")
-    d.lines(728, 299, ["1.2 [oturum geçerli] : loadChain(B1, O)",
+    d.lines(728, 299, ["1.2 [session valid] : loadChain(B1, O)",
                        "2.1 : recheck(O, deletedAt, tombstone)"], size=S, step=STEP + 2)
     # O → R
     d.line([(1124, 298), (1124, 214)], arrow="dolu")
     d.lines(1100, 214, ["1.2.1 : findChain(B1, O)", "SQL JOIN findings → … → attempts",
-                        "deleted_at IS NULL ∧ tombstone yok"], size=S, step=STEP + 2, anchor="end")
+                        "deleted_at IS NULL ∧ no tombstone"], size=S, step=STEP + 2, anchor="end")
     # C kendine
     d.line([(690, 372), (690, 400), (740, 400), (740, 384), (715, 384)], arrow="dolu")
-    d.text(752, 404, "1.3 [sahip ∧ ¬silindi] : buildClip()", S)
+    d.text(752, 404, "1.3 [owner ∧ ¬deleted] : buildClip()", S)
     # C → A
     d.line([(624, 430), (624, 510)], arrow="dolu")
-    d.text(638, 466, "2.2 [yetki geçerli] : rangedGet(key, bytes)", S)
+    d.text(638, 466, "2.2 [authorised] : rangedGet(key, bytes)", S)
     d.text(638, 485, "key = attempt-audio/{D1}", S, color=MUTED)
     # A → G
     d.line([(760, 550), (910, 550)], arrow="dolu")
     d.text(728, 532, "2.2.1 : GetObject · Range: bytes=a-b", S)
-    d.text(40, 643, "Sıra numarası iç içe çağrıyı gösterir: 1.2.1, 1.2'nin içindedir; a ekli numara aynı adımın "
-                    "seçeneğidir. Ses adresi API yoludur, depo konumu ve imzalı URL istemciye verilmez.", 15)
-    d.text(40, 667, "Örnek: B1 → M1 → kanıt aralığı → A2 → D1. Başka hesap aynı bağlantıyı açarsa 1.2a "
-                    "döner ve D1'in varlığı açığa çıkmaz.", 15)
+    d.text(40, 643, "Numbers show nesting: 1.2.1 is inside 1.2; suffix a marks an alternative of the same step. "
+                    "The audio address is an API path; no store location or signed URL reaches the client.", 15)
+    d.text(40, 667, "Example: B1 → M1 → evidence window → A2 → D1. If another account opens the same link, 1.2a "
+                    "is returned and the existence of D1 is not revealed.", 15)
     d.write()
 
 
@@ -571,74 +574,76 @@ def _guard(d, x, y, text, anchor="start"):
 
 
 def interaction_overview():
-    d = Diagram("14", "Etkileşime genel bakış", "Kayıttan dinlemeye, A/B'ye ve özete",
-                "Akış kaydetme etkileşimiyle başlar. Analiz istenirse tarayıcı durumu sorgularken işçi işi "
-                "kiralayıp yayımlar; ready ve bulgu varsa bulgu iki kaynaktan dinlenir ve isteğe bağlı açıklama "
-                "açılır, yoksa seçili aralık dinlenir. Ardından iki deneme A/B dinlenebilir, aynı hedef ve "
-                "bölümde en az üç deneme varsa geçmiş özeti açılır; silme onaylanırsa U11c etkileşimi çalışır.",
+    d = Diagram("14", "Interaction overview", "From recording to listening, A/B and summary",
+                "The flow starts with the save interaction. If analysis is requested, the browser polls the state "
+                "while the worker leases and publishes the job; if the state is ready and a finding exists, the "
+                "finding is played from two sources and an optional explanation is opened, otherwise the "
+                "selected interval is played. Next, two attempts can be compared A/B; with at least three "
+                "attempts for the same goal and passage, the history summary opens; if deletion is confirmed, "
+                "interaction U11c runs.",
                 1180, width=900)
-    d.frame(18, 92, 864, 1072, "sd Kayıt ve inceleme akışı", 232)
+    d.frame(18, 92, 864, 1072, "sd Recording and review flow", 232)
     cx = 300
     d.initial(cx, 136)
     d.line([(cx, 144), (cx, 160)], arrow="ok")
-    _ref(d, 110, 160, 380, 60, "U11 · Denemeyi sakla", "POST /attempts → 201 D1 (tekrar 200)")
+    _ref(d, 110, 160, 380, 60, "U11 · Save the attempt", "POST /attempts → 201 D1 (repeat 200)")
     d.line([(cx, 220), (cx, 244)], arrow="ok")
     d.decision(cx, 257)
     d.line([(cx + 19, 257), (850, 257), (850, 590)], arrow="ok")
-    _guard(d, 335, 249, "[yalnız dinle]")
+    _guard(d, 335, 249, "[listen only]")
     d.line([(cx, 270), (cx, 296)], arrow="ok")
-    _guard(d, cx + 10, 288, "[analiz istendi]")
+    _guard(d, cx + 10, 288, "[analysis requested]")
     d.bar(90, 720, 299)
     d.line([(cx, 302), (cx, 320)], arrow="ok")
-    _sd(d, 40, 320, 450, 180, "sd Analiz iste ve durumu oku", "Tarayıcı", "API",
+    _sd(d, 40, 320, 450, 180, "sd Request analysis and read state", "Browser", "API",
         [("POST /attempts/D1/analyses → 202 A2", False),
          ("GET /attempts/D1/analyses/A2 → 200 {state}", False)],
         loop=(1, 1, "[state ∈ {pending, processing}]"), inset=60)
     d.line([(640, 302), (640, 354)], arrow="ok")
-    _ref(d, 520, 354, 290, 62, "U11b · İşçi kirası", "SKIP LOCKED · tek işlemde yayın")
+    _ref(d, 520, 354, 290, 62, "U11b · Worker lease", "SKIP LOCKED · atomic publish")
     d.line([(640, 416), (640, 521)], arrow="ok")
     d.line([(cx, 500), (cx, 521)], arrow="ok")
     d.bar(90, 720, 524)
     d.line([(cx, 527), (cx, 547)], arrow="ok")
     d.decision(cx, 560)
     d.line([(cx + 19, 560), (700, 560), (700, 590)], arrow="ok")
-    _guard(d, 330, 551, "[insufficient ∨ failed ∨ bulgu yok]")
+    _guard(d, 330, 551, "[insufficient ∨ failed ∨ no finding]")
     d.line([(cx, 573), (cx, 598)], arrow="ok")
-    _guard(d, cx + 10, 590, "[ready ∧ bulgu var]")
-    _ref(d, 110, 598, 380, 60, "U12 · Bulguyu aç, iki kaynağı dinle", "GET /clip → 200 · /clip/audio → 206")
-    _sd(d, 560, 590, 300, 150, "sd Seçili aralığı dinle", "Tarayıcı", "API",
+    _guard(d, cx + 10, 590, "[ready ∧ finding exists]")
+    _ref(d, 110, 598, 380, 60, "U12 · Open a finding, listen to both sources", "GET /clip → 200 · /clip/audio → 206")
+    _sd(d, 560, 590, 300, 150, "sd Listen to the selected interval", "Browser", "API",
         [("GET /clip?startMs&endMs → 200", False), ("/clip/audio?source=attempt → 206", False)],
         inset=40)
     d.line([(cx, 658), (cx, 678)], arrow="ok")
     d.decision(cx, 691)
     d.line([(cx, 704), (cx, 724)], arrow="ok")
-    _guard(d, cx + 10, 718, "[açıklama istendi]")
-    _ref(d, 110, 724, 380, 56, "U12b · Dış açıklama ve yerel yedek")
+    _guard(d, cx + 10, 718, "[explanation requested]")
+    _ref(d, 110, 724, 380, 56, "U12b · External explanation")
     d.line([(cx - 19, 691), (64, 691), (64, 816), (cx - 19, 816)], arrow="ok")
-    _guard(d, 72, 684, "[istenmedi]")
+    _guard(d, 72, 684, "[not requested]")
     d.line([(cx, 780), (cx, 803)], arrow="ok")
     d.line([(710, 740), (710, 816), (cx + 19, 816)], arrow="ok")
     d.decision(cx, 816)
     d.line([(cx, 829), (cx, 856)], arrow="ok")
     d.decision(cx, 869)
     d.line([(cx + 19, 869), (565, 869)], arrow="ok")
-    _guard(d, 330, 861, "[iki deneme seçildi]")
-    _sd(d, 565, 832, 285, 116, "sd A/B dinle", "Tarayıcı", "API",
+    _guard(d, 330, 861, "[two attempts selected]")
+    _sd(d, 565, 832, 285, 116, "sd A/B listening", "Browser", "API",
         [("GET /comparisons?a[…]&b[…] → 200", False)], inset=40)
     d.line([(cx, 882), (cx, 967)], arrow="ok")
-    _guard(d, cx + 10, 924, "[başka seçim]")
+    _guard(d, cx + 10, 924, "[other choice]")
     d.decision(cx, 980)
     d.line([(cx + 19, 980), (565, 980)], arrow="ok")
-    _guard(d, 326, 972, "[aynı hedef ∧ bölüm ∧ ≥ 3 deneme]")
-    _sd(d, 565, 958, 285, 116, "sd Geçmiş özeti", "Tarayıcı", "API",
+    _guard(d, 326, 972, "[same goal ∧ passage ∧ ≥ 3 attempts]")
+    _sd(d, 565, 958, 285, 116, "sd History summary", "Browser", "API",
         [("GET /history/summary?… → 200", False)], inset=40)
     d.line([(cx - 19, 980), (150, 980), (150, 1010)], arrow="ok")
-    _guard(d, 274, 972, "[silme onaylandı]", anchor="end")
-    _ref(d, 40, 1010, 230, 56, "U11c · Denemeyi sil")
+    _guard(d, 274, 972, "[deletion confirmed]", anchor="end")
+    _ref(d, 40, 1010, 230, 56, "U11c · Delete the attempt")
     d.line([(150, 1066), (150, 1124)], arrow="ok")
     d.final(150, 1136)
     d.line([(cx, 993), (cx, 1087)], arrow="ok")
-    _guard(d, cx + 10, 1046, "[inceleme biter]")
+    _guard(d, cx + 10, 1046, "[review ends]")
     d.line([(850, 890), (868, 890), (868, 1100), (cx + 19, 1100)], arrow="ok")
     d.line([(850, 1016), (868, 1016)])
     d.decision(cx, 1100)
@@ -676,26 +681,27 @@ def _timeline(d, ys, steps, x_end, color="#166b68"):
 
 
 def timing():
-    d = Diagram("15", "Zamanlama", "Canlı iz gecikmesi ve oynatma isabeti",
-                "Üst çerçevede tek bir ses olayının ilk örneğinden ekranda görünen iz noktasına kadar "
-                "giriş tamponu, 42,7 ms perde penceresi, hesap, rAF ve sunum sürelerinin toplamı yaklaşık "
-                "120 ms'dir; kabul ölçütü bu tek örnek değil, her profilde en az 100 olayda p95 ≤ 300 ms'dir. "
-                "Alt çerçevede D1 dosya saatinde 24000 ms etiketi 24080 ms'de açılır; 80 ms sapma 150 ms "
-                "sınırının içindedir ve +220 ms nota geçişi farkından ayrıdır.", 700, width=1240)
+    d = Diagram("15", "Timing", "Live trace latency and playback accuracy",
+                "In the upper frame, from the first sample of a single audio event to the trace point visible on "
+                "screen, the input buffer, the 42.7 ms pitch window, computation, rAF and presentation add up "
+                "to about 120 ms; the acceptance criterion is not this single example but p95 ≤ 300 ms over at "
+                "least 100 events per profile. In the lower frame, the 24000 ms label on the D1 file clock "
+                "opens at 24080 ms; the 80 ms deviation is within the 150 ms limit and is separate from the "
+                "+220 ms note-transition difference.", 700, width=1240)
     T = lambda t: _num(400 + 2.65 * t)
     xe = T(300)
-    d.frame(18, 90, 1204, 408, "sd Canlı iz · tek olay örneği", 260)
+    d.frame(18, 90, 1204, 408, "sd Live trace · single event example", 260)
     rows = [
-        ("Mikrofon", "ses girişi", ["ses olayı", "sessiz"], 140,
-         [(360, "sessiz"), (T(0), "ses olayı")]),
-        ("AudioWorklet", "128 kare kuantum", ["tamponlar", "boşta"], 198,
-         [(360, "boşta"), (T(0), "tamponlar"), (T(20), "boşta")]),
-        ("PitchWorker", "2048 örnek · 48 kHz", ["hesaplar", "pencere dolar", "boşta"], 256,
-         [(360, "boşta"), (T(20), "pencere dolar"), (T(62.7), "hesaplar"), (T(67.7), "boşta")]),
-        ("TraceRenderer", "rAF ile çizer", ["çizer", "kareyi bekler"], 332,
-         [(360, "kareyi bekler"), (T(84.4), "çizer"), (T(88.4), "kareyi bekler")]),
-        ("Ekran", "compositor", ["iz görünür", "sunum bekler", "eski kare"], 390,
-         [(360, "eski kare"), (T(84.4), "sunum bekler"), (T(117.4), "iz görünür")]),
+        ("Microphone", "audio input", ["audio event", "silent"], 140,
+         [(360, "silent"), (T(0), "audio event")]),
+        ("AudioWorklet", "128-frame quantum", ["buffering", "idle"], 198,
+         [(360, "idle"), (T(0), "buffering"), (T(20), "idle")]),
+        ("PitchWorker", "2048 samples · 48 kHz", ["computing", "window filling", "idle"], 256,
+         [(360, "idle"), (T(20), "window filling"), (T(62.7), "computing"), (T(67.7), "idle")]),
+        ("TraceRenderer", "draws with rAF", ["drawing", "awaiting frame"], 332,
+         [(360, "awaiting frame"), (T(84.4), "drawing"), (T(88.4), "awaiting frame")]),
+        ("Screen", "compositor", ["trace visible", "awaiting present", "old frame"], 390,
+         [(360, "old frame"), (T(84.4), "awaiting present"), (T(117.4), "trace visible")]),
     ]
     ly = {}
     for i, (name, sub, levels, top, steps) in enumerate(rows):
@@ -712,49 +718,49 @@ def timing():
         d.line([(T(t), 128), (T(t), 448)], dashed=True, color="#8494a8", width=1.1)
     d.line([(xe, 128), (xe, 448)], dashed=True, color=BOUNDARY, width=1.6)
     # iletiler
-    d.line([(T(20), ly["AudioWorklet"]["boşta"]), (T(20), ly["PitchWorker"]["pencere dolar"] - 4)],
+    d.line([(T(20), ly["AudioWorklet"]["idle"]), (T(20), ly["PitchWorker"]["window filling"] - 4)],
            arrow="ok", width=1.3)
-    d.line([(T(67.7), ly["PitchWorker"]["boşta"]), (T(67.7), ly["TraceRenderer"]["kareyi bekler"] - 4)],
+    d.line([(T(67.7), ly["PitchWorker"]["idle"]), (T(67.7), ly["TraceRenderer"]["awaiting frame"] - 4)],
            arrow="ok", width=1.3)
-    d.line([(T(88.4), ly["TraceRenderer"]["kareyi bekler"]), (T(88.4), ly["Ekran"]["sunum bekler"] - 4)],
+    d.line([(T(88.4), ly["TraceRenderer"]["awaiting frame"]), (T(88.4), ly["Screen"]["awaiting present"] - 4)],
            arrow="ok", width=1.3)
     # süre kısıtları
-    _hdur(d, T(0), T(20), 184, "{≈ 20 ms giriş tamponu}")
-    _hdur(d, T(20), T(62.7), 242, "{42,7 ms}", lx=T(20) - 8, anchor="end")
-    _hdur(d, T(62.7), T(67.7), 242, "{< 5 ms hesap}")
-    _hdur(d, T(67.7), T(84.4), 314, "{≤ 16,7 ms rAF bekleme}")
-    _hdur(d, T(84.4), T(117.4), 376, "{≈ 33 ms sunum}")
-    d.label(1188, 314, "{p95 ≤ 300 ms · her profilde ≥ 100 olay}", S, anchor="end", color=BOUNDARY)
-    d.label(1188, 332, "KAB-03 · NFR-01 · ölçüt bu tek örnek değil", S, anchor="end", color=BOUNDARY)
+    _hdur(d, T(0), T(20), 184, "{≈ 20 ms input buffer}")
+    _hdur(d, T(20), T(62.7), 242, "{42.7 ms}", lx=T(20) - 8, anchor="end")
+    _hdur(d, T(62.7), T(67.7), 242, "{< 5 ms computation}")
+    _hdur(d, T(67.7), T(84.4), 314, "{≤ 16.7 ms rAF wait}")
+    _hdur(d, T(84.4), T(117.4), 376, "{≈ 33 ms presentation}")
+    d.label(1188, 314, "{p95 ≤ 300 ms · ≥ 100 events per profile}", S, anchor="end", color=BOUNDARY)
+    d.label(1188, 332, "KAB-03 · NFR-01 · criterion is not this single example", S, anchor="end", color=BOUNDARY)
     # eksen
     d.line([(360, 448), (1205, 448)], arrow="ok")
-    for t, lab in [(0, "0"), (20, "20"), (62.7, "62,7"), (84.4, "84,4"), (117.4, "117,4"), (200, "200"),
+    for t, lab in [(0, "0"), (20, "20"), (62.7, "62.7"), (84.4, "84.4"), (117.4, "117.4"), (200, "200"),
                    (300, "300 ms")]:
         d.line([(T(t), 444), (T(t), 452)], width=1.2)
         d.text(T(t), 468, lab, S, anchor="middle")
-    _hdur(d, T(0), T(117.4), 486, "{≈ 120 ms · tek olay örneği: 20 + 42,7 + 5 + 16,7 + 33 ≈ 117}")
+    _hdur(d, T(0), T(117.4), 486, "{≈ 120 ms · single event example: 20 + 42.7 + 5 + 16.7 + 33 ≈ 117}")
 
     # alt çerçeve: oynatma
-    d.frame(18, 506, 1204, 190, "sd Oynatma · D1 dosya saati", 250)
+    d.frame(18, 506, 1204, 190, "sd Playback · D1 file clock", 250)
     F = lambda t: _num(400 + 1.59 * (t - 23800))
-    d.text(36, 568, "D1 etiketi", 15, weight=700)
-    d.text(36, 604, "ClipPlayer çıkışı", 15, weight=700)
-    for yb, cut, left, right in [(550, F(24000), "etiket öncesi", "etiket: 24000 ms"),
-                                 (586, F(24080), "sessiz", "çalıyor · ilk örnek 24080 ms")]:
+    d.text(36, 568, "D1 label", 15, weight=700)
+    d.text(36, 604, "ClipPlayer output", 15, weight=700)
+    for yb, cut, left, right in [(550, F(24000), "before label", "label: 24000 ms"),
+                                 (586, F(24080), "silent", "playing · first sample 24080 ms")]:
         h = 26
         d.polygon([(360, yb), (cut - 6, yb), (cut, yb + h / 2), (cut - 6, yb + h), (360, yb + h)], WHITE)
         d.polygon([(cut, yb + h / 2), (cut + 6, yb), (1195, yb), (1195, yb + h), (cut + 6, yb + h)], TEAL)
         d.text(370, yb + 18, left, S)
         d.text(cut + 14, yb + 18, right, S, weight=700)
     d.line([(F(24220), 544), (F(24220), 622)], dashed=True, color="#8494a8", width=1.1)
-    d.label(1195, 540, "24220 ms: +220 ms nota geçişi farkı · ayrı ölçüm, oynatma hatası değil", S,
+    d.label(1195, 540, "24220 ms: +220 ms note-transition difference · separate measurement, not a playback error", S,
             anchor="end")
     d.line([(360, 626), (1205, 626)], arrow="ok")
     for t, anc in ((23850, "middle"), (24000, "end"), (24080, "start"), (24150, "middle"), (24220, "middle")):
         d.line([(F(t), 622), (F(t), 630)], width=1.2)
         d.text(F(t) + (-3 if anc == "end" else 3 if anc == "start" else 0), 645, str(t), S, anchor=anc)
     _hdur(d, F(24000), F(24080), 664, "{|Δ| = 80 ms}", lx=F(24000) - 8, anchor="end")
-    _hdur(d, F(23850), F(24150), 684, "{|Δ| ≤ 150 ms, olayların ≥ %95'i} · KAB-06 · NFR-02",
+    _hdur(d, F(23850), F(24150), 684, "{|Δ| ≤ 150 ms, ≥ 95% of events} · KAB-06 · NFR-02",
           lx=F(23850) - 8, anchor="end", color=BOUNDARY)
     d.write()
 

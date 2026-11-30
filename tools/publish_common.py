@@ -52,8 +52,8 @@ def table_cells(line):
 
 FENCE = re.compile(r"(?ms)^```([^\n]*)\n(.*?)^```[ \t]*$")
 LIST_ITEM = re.compile(r"^( *)(-|\d+\.) (.*)$")
-TABLE_CAPTION = re.compile(r"^Tablo \d+\.\s")
-FIGURE_CAPTION = re.compile(r"^Şekil \d+\. ")
+TABLE_CAPTION = re.compile(r"^Table \d+\.\s")
+FIGURE_CAPTION = re.compile(r"^Figure \d+\. ")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 TABLE_RULE = re.compile(r"\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?")
 
@@ -208,22 +208,22 @@ _BASE_STYLE = """
   @bottom-right {content:counter(page);} }
 @page plate { size:A4 landscape; margin:13mm 16mm 14mm; @bottom-left {content:'@FOOTER@';}
   @bottom-right {content:counter(page);} }
-@page { @bottom-left {font:10pt 'Times New Roman';color:#444;} @bottom-right {font:10pt 'Times New Roman';color:#444;} }
+@page { @bottom-left {font:10pt 'Times New Roman';color:#000;} @bottom-right {font:10pt 'Times New Roman';color:#000;} }
 * {box-sizing:border-box;} html {print-color-adjust:exact;-webkit-print-color-adjust:exact;}
-body {margin:0;color:#171d20;font:12pt/1.5 'Times New Roman',Times,serif;}
+body {margin:0;color:#000;font:12pt/1.5 'Times New Roman',Times,serif;}
 h1,h2,h3,p {margin:0 0 6pt;} h1,h2,h3 {break-after:avoid;page-break-after:avoid;}
-h1 {font-size:23pt;line-height:1.15;color:#142e36;margin-bottom:12pt;} h2 {font-size:15pt;margin-top:13pt;line-height:1.3;}
-p {widows:2;orphans:2;} a {color:#1b4c57;text-decoration:none;} strong {font-weight:bold;}
+h1 {font-size:23pt;line-height:1.15;color:#000;margin-bottom:12pt;} h2 {font-size:15pt;margin-top:13pt;line-height:1.3;}
+p {widows:2;orphans:2;} a {color:#000;text-decoration:none;} strong {font-weight:bold;}
 table {width:100%;table-layout:fixed;border-collapse:collapse;margin:0 0 8pt;line-height:1.5;}
-td,th {padding:3pt 5pt;border-bottom:.5pt solid #a9b9b9;vertical-align:top;text-align:left;overflow-wrap:break-word;}
-th {background:#eaf0ee;} thead {display:table-header-group;} tr {break-inside:avoid;}
+td,th {padding:3pt 5pt;border-bottom:.5pt solid #000;vertical-align:top;text-align:left;overflow-wrap:break-word;}
+th {background:#fff;color:#000;} thead {display:table-header-group;} tr {break-inside:avoid;}
 .cols-3 th:first-child {width:22%;} .cols-3 th:nth-child(2) {width:46%;}
 .cols-5 th:nth-child(1) {width:19%;} .cols-5 th:nth-child(2) {width:18%;} .cols-5 th:nth-child(3) {width:36%;}
 .cols-5 th:nth-child(4) {width:15%;} .cols-5 th:nth-child(5) {width:12%;}
 .cols-4 th:nth-child(odd) {width:34%;} .cols-4 th:nth-child(even) {width:16%;}
 .table-caption {font-weight:bold;break-after:avoid;margin:8pt 0 3pt;}
 .plate {page:plate;break-before:page;break-inside:avoid;height:180mm;display:flex;flex-direction:column;}
-.plate .kind {color:#344f56;margin:0;} .plate h2 {font-size:17pt;margin:0 0 3pt;}
+.plate .kind {color:#000;margin:0;} .plate h2 {font-size:17pt;margin:0 0 3pt;}
 .plate .caption {font-weight:bold;margin-bottom:3pt;}
 .plate img {display:block;flex:1 1 0;min-height:0;width:100%;object-fit:contain;margin:2mm 0;}
 .plate .evidence {margin-top:2mm;border-top:.5pt solid #b4c2c2;padding-top:3pt;}
@@ -367,7 +367,7 @@ def finish_pdf(pdf_path, *, title, author, subject, outline_titles, plate_marker
 def _citations(kind, text, skip=None):
     """Numbers cited as 'Şekil 3', 'Şekil 3 ve Şekil 4', 'Şekil 3 ve 4', 'Tablo 2'de'."""
     found = set()
-    for match in re.finditer(rf"\b{kind} (\d+)((?:\s*(?:,|ve)\s*(?:{kind} )?\d+)*)(?!\d)", text):
+    for match in re.finditer(rf"\b{kind}s? (\d+)((?:\s*(?:,|and|–)\s*(?:{kind} )?\d+)*)(?!\d)", text):
         numbers = [int(match[1])] + [int(n) for n in re.findall(r"\d+", match[2])]
         found.update(n for n in numbers if n != skip)
     return found
@@ -382,7 +382,7 @@ def check_sequences(text):
     """
     errors = []
     paragraphs = [block[1] for block in split_blocks(text) if block[0] == "para"]
-    for kind in ("Şekil", "Tablo"):
+    for kind in ("Figure", "Table"):
         caption = re.compile(rf"^{kind} (\d+)\.\s")
         numbers, cited = [], set()
         for paragraph in paragraphs:

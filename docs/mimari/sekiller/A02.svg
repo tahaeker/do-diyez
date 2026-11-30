@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1120" viewBox="0 0 940 1120" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">A02 · C4 kapsayıcı · Kapsayıcılar ve aralarındaki protokoller</title>
-<desc id="aciklama">Tarayıcıdaki tek sayfa uygulama Caddy üzerinden HTTPS JSON ve Range ses istekleriyle API'ye ulaşır. API ve analiz işçisi verileri ve iş kuyruğunu PostgreSQL'de, sesleri Garage'ın özel bucket'larında tutar; yedek işi ikisini de uzak depoya şifreli kopyalar. İzleme yığını ölçüm ve günlükleri toplar, açıklama isteği yalnız API'den Anthropic'e gider.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1120" viewBox="0 0 940 1120" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">A02 · C4 container · Containers and the protocols between them</title>
+<desc id="aciklama">The single-page application in the browser reaches the API through Caddy with HTTPS JSON and Range audio requests. The API and the analysis worker keep data and the job queue in PostgreSQL and audio in Garage's private buckets; the backup job copies both to the remote store in encrypted form. The monitoring stack collects metrics and logs; the explanation request goes only from the API to Anthropic.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,86 +14,87 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="940" height="1120" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A02 · C4 KAPSAYICI</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kapsayıcılar ve aralarındaki protokoller</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A02 · C4 CONTAINER</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Containers and the protocols between them</text>
 <polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <ellipse cx="470" cy="112" rx="24" ry="24" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="370" y="136" width="200" height="66" rx="22" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="470" y="163.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kayıt sahibi</text>
-<text x="470" y="187.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Kişi]</text>
+<text x="470" y="163.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Recording owner</text>
+<text x="470" y="187.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Person]</text>
 <rect x="15" y="240" width="910" height="750" rx="10" fill="none" stroke="#4a5f76" stroke-width="1.6" stroke-dasharray="8 6"/>
 <text x="29" y="264" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">VocalScope</text>
-<text x="125.7" y="264" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">[Yazılım sistemi]</text>
+<text x="125.7" y="264" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">[Software system]</text>
 <rect x="330" y="262" width="280" height="128" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="330,284 610,284" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
 <ellipse cx="344" cy="273" rx="3.5" ry="3.5" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <ellipse cx="356" cy="273" rx="3.5" ry="3.5" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <ellipse cx="368" cy="273" rx="3.5" ry="3.5" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="470" y="309.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Tek sayfa uygulama</text>
-<text x="470" y="333.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[React 19.3, TypeScript 6, Vite 8]</text>
-<text x="470" y="357.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Kayıt, canlı iz, inceleme ve geçmiş;</text>
-<text x="470" y="377.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ses tarayıcıda ölçülür.</text>
+<text x="470" y="299.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Single-page application</text>
+<text x="470" y="323.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[React 19.3, TypeScript 6, Vite 8]</text>
+<text x="470" y="347.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Recording, live trace, review and</text>
+<text x="470" y="367.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">history; audio is measured in the</text>
+<text x="470" y="387.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">browser.</text>
 <rect x="330" y="460" width="280" height="104" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="470" y="484.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kenar sunucusu</text>
+<text x="470" y="484.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Edge server</text>
 <text x="470" y="508.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Caddy 2.11]</text>
-<text x="470" y="532.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">TLS, başlıklar, hız sınırı; /api/v1</text>
-<text x="470" y="552.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">yolunu API'ye iletir.</text>
+<text x="470" y="532.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">TLS, headers, rate limit; forwards</text>
+<text x="470" y="552.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">/api/v1 to the API.</text>
 <rect x="330" y="620" width="280" height="104" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="470" y="644.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Web API</text>
 <text x="470" y="668.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[FastAPI, Python 3.14]</text>
-<text x="470" y="692.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Oturum, sahiplik, kayıt, analiz isteği,</text>
-<text x="470" y="712.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">kesit, özet.</text>
+<text x="470" y="692.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Session, ownership, recording,</text>
+<text x="470" y="712.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">analysis request, clip, summary.</text>
 <rect x="330" y="760" width="280" height="104" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="470" y="784.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Analiz işçisi</text>
+<text x="470" y="784.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Analysis worker</text>
 <text x="470" y="808.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Python 3.14]</text>
-<text x="470" y="832.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">İş kapar; pYIN, RMVPE, Silero VAD;</text>
-<text x="470" y="852.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">kanıtı yayımlar.</text>
+<text x="470" y="832.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Claims jobs; pYIN, RMVPE, Silero</text>
+<text x="470" y="852.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">VAD; publishes evidence.</text>
 <rect x="330" y="890" width="280" height="80" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="470" y="912.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Yedek işi</text>
+<text x="470" y="912.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Backup job</text>
 <text x="470" y="936.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[pgBackRest 2.60, restic]</text>
-<text x="470" y="960.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">WAL, günlük yedek, nesneler.</text>
+<text x="470" y="960.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">WAL, daily backup, objects.</text>
 <path d="M 30 632 A 105 12 0 0 1 240 632 L 240 964 A 105 12 0 0 1 30 964 Z" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <path d="M 30 632 A 105 12 0 0 0 240 632" fill="none" stroke="#344e6e" stroke-width="1.7"/>
-<text x="135" y="752.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Veri ve iş kuyruğu</text>
+<text x="135" y="752.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Data and job queue</text>
 <text x="135" y="776.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[PostgreSQL 18]</text>
-<text x="135" y="800.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">18 tablo. Kuyruk: analyses,</text>
-<text x="135" y="820.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">reference_versions ve</text>
-<text x="135" y="840.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">analysis_reference_inputs</text>
-<text x="135" y="860.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">satırlarında state,</text>
-<text x="135" y="880.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">lease_until.</text>
+<text x="135" y="800.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">18 tables. Queue: state,</text>
+<text x="135" y="820.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">lease_until on rows of</text>
+<text x="135" y="840.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">analyses,</text>
+<text x="135" y="860.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">reference_versions and</text>
+<text x="135" y="880.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">analysis_reference_inputs.</text>
 <polygon points="700,632 700,620 770,620 782,632 910,632 910,976 700,976" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="805" y="746.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Nesne deposu</text>
+<text x="805" y="746.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Object store</text>
 <text x="805" y="770.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Garage 2.x, S3]</text>
-<text x="805" y="794.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Özel bucket'lar:</text>
+<text x="805" y="794.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Private buckets:</text>
 <text x="712" y="814.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• attempt-audio</text>
 <text x="712" y="834.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• reference-audio</text>
 <text x="712" y="854.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• tmp-uploads</text>
-<text x="712" y="874.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[genel URL yok]</text>
+<text x="712" y="874.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">[no public URL]</text>
 <rect x="30" y="400" width="210" height="124" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="135" y="434.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">İzleme</text>
-<text x="135" y="458.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[ops profili]</text>
+<text x="135" y="434.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Monitoring</text>
+<text x="135" y="458.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[ops profile]</text>
 <text x="135" y="482.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Prometheus 3, Grafana,</text>
 <text x="135" y="502.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Loki 3, Alloy</text>
 <rect x="705" y="101" width="210" height="110" rx="8" fill="#cfdae7" stroke="none" stroke-width="1.7"/>
 <rect x="700" y="96" width="210" height="110" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="2"/>
 <text x="805" y="133.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Anthropic API</text>
-<text x="805" y="157.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Dış sistem]</text>
-<text x="805" y="181.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">İsteğe bağlı açıklama.</text>
+<text x="805" y="157.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[External system]</text>
+<text x="805" y="181.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Optional explanation.</text>
 <rect x="335" y="1031" width="280" height="74" rx="8" fill="#cfdae7" stroke="none" stroke-width="1.7"/>
 <rect x="330" y="1026" width="280" height="74" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="2"/>
-<text x="470" y="1057.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Uzak yedek deposu</text>
+<text x="470" y="1057.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Remote backup store</text>
 <text x="470" y="1081.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Hetzner Storage Box]</text>
 <polyline points="470,202 470,262" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="478" y="237.4" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Kullanır</text>
+<text x="478" y="237.4" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Uses</text>
 <polyline points="510,390 510,460" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="516" y="416" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">API çağrıları</text>
+<text x="516" y="416" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">API calls</text>
 <text x="516" y="436" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[HTTPS JSON, Range]</text>
 <polyline points="430,460 430,390" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="422" y="416" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Statik dosyalar</text>
+<text x="422" y="416" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Static files</text>
 <text x="422" y="436" font-size="15" font-weight="400" text-anchor="end" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[HTTPS]</text>
 <polyline points="470,564 470,620" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="478" y="587.4" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Ters vekil</text>
-<text x="478" y="607.4" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[HTTP :8000, edge ağı]</text>
+<text x="478" y="587.4" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Reverse proxy</text>
+<text x="478" y="607.4" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[HTTP :8000, edge network]</text>
 <polyline points="330,660 240,660" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
 <text x="285" y="680" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[SQL]</text>
 <polyline points="610,660 700,660" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
@@ -107,18 +108,18 @@
 <polyline points="610,926 700,926" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
 <text x="655" y="946" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[S3 API]</text>
 <polyline points="610,640 680,640 680,151 700,151" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="688" y="300" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Açıklama ister</text>
-<text x="688" y="320" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[HTTPS, JSON şema, 4 s]</text>
+<text x="688" y="300" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Requests explanation</text>
+<text x="688" y="320" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[HTTPS, JSON schema, 4 s]</text>
 <polyline points="240,500 285,500 285,600 360,600 360,620" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="250" y="470" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Kazır</text>
+<text x="250" y="470" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Scrapes</text>
 <text x="250" y="490" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[/metrics]</text>
 <polyline points="470,970 470,1026" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="478" y="1012" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Şifreli kopya [SFTP]</text>
-<rect x="30" y="1000" width="139" height="92" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.2"/>
-<text x="42" y="1024" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Gösterim</text>
+<text x="478" y="1012" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">Encrypted copy [SFTP]</text>
+<rect x="30" y="1000" width="186" height="92" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.2"/>
+<text x="42" y="1024" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Key</text>
 <rect x="42" y="1040" width="30" height="16" rx="3" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.2"/>
-<text x="82" y="1053" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Kapsayıcı</text>
+<text x="82" y="1053" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Container</text>
 <rect x="42" y="1066" width="30" height="16" rx="3" fill="#fff3dc" stroke="#344e6e" stroke-width="1.2"/>
-<text x="82" y="1079" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Dış öğe</text>
+<text x="82" y="1079" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">External element</text>
 </g>
 </svg>

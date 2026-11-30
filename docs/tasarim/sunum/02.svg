@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-02 aciklama-02">
-  <title id="baslik-02">Kendi sesimi nasıl kaydedip dinlerim?</title>
-  <desc id="aciklama-02">Önce masaüstünde mikrofon izni verirsin. Konuşurken veya şarkı söylerken kendi sesinin canlı izini, hazırsa hedef melodiyi de ekranda takip edersin. Bitir ve kaydet dedikten sonra, bir hedef veya hazır bulgu seçmeden de istediğin geçerli aralığı dinleyebilirsin. Mikrofon açılmazsa sebebi görünür ve geçmişe dönülebilir.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-02 aciklama-02">
+  <title id="baslik-02">How do I record and play back my voice?</title>
+  <desc id="aciklama-02">First you grant microphone permission on the desktop. While you speak or sing, you follow the live trace of your own voice and, if ready, the target melody on screen. After you finish and save, you can listen to any valid interval without choosing a target or finding. If the microphone fails to open, the reason is shown and you can return to history.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,22 +26,22 @@
     <pattern id="p02" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Kendi sesimi nasıl kaydedip dinlerim?</text>
+<text x="42" y="59" class="heading" text-anchor="start">How do I record and play back my voice?</text>
 <g id="02-prova-seridi">
 <rect x="42" y="106" width="716" height="231" rx="16" class="dark"/>
 <path d="M269 122L269 318" class="whiteLine"/>
 <path d="M518 122L518 318" class="whiteLine"/>
 <circle cx="150" cy="163" r="31" class="tealWash"/>
 <path transform="translate(133 146) scale(1.4)" d="M12 3a3.5 3.5 0 0 1 3.5 3.5v5a3.5 3.5 0 0 1-7 0v-5A3.5 3.5 0 0 1 12 3ZM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8" class="tealLine"/>
-<text x="150" y="224" class="label inverse" text-anchor="middle">Mikrofonu aç</text>
-<text x="150" y="259" class="small inverse" text-anchor="middle"><tspan x="150" dy="0">Masaüstünde başlat</tspan><tspan x="150" dy="27">ve mikrofon izni ver.</tspan></text>
+<text x="150" y="224" class="label inverse" text-anchor="middle">Open microphone</text>
+<text x="150" y="259" class="small inverse" text-anchor="middle"><tspan x="150" dy="0">Start on desktop and</tspan><tspan x="150" dy="27">allow the microphone.</tspan></text>
 <path class="waveWhite" d="M313 158.8v8.4 M319 156.4v13.2 M325.1 148.9v28.2 M331.1 151.9v22.2 M337.1 140.8v44.4 M343.2 137.5v51 M349.2 148.3v29.4 M355.3 154.3v17.4 M361.3 146.8v32.4 M367.3 142v42 M373.4 153.7v18.6 M379.4 158.2v9.6 M385.4 150.4v25.2 M391.5 137.2v51.6 M397.5 133.9v58.2 M403.6 147.1v31.8 M409.6 142.6v40.8 M415.6 135.4v55.2 M421.7 148.3v29.4 M427.7 151.9v22.2 M433.7 148v30 M439.8 141.1v43.8 M445.8 145.6v34.8 M451.9 158.8v8.4 M457.9 151v24 M463.9 142.9v40.2 M470 155.8v14.4 M476 159.4v7.2"/>
-<text x="394" y="224" class="label inverse" text-anchor="middle">Sesinin izini gör</text>
-<text x="394" y="253" class="small inverse" text-anchor="middle"><tspan x="394" dy="0">Konuş ya da söyle.</tspan><tspan x="394" dy="24">Hazırsa hedefi de izle.</tspan><tspan x="394" dy="24">Bitir ve kaydet.</tspan></text>
+<text x="394" y="224" class="label inverse" text-anchor="middle">See your voice trace</text>
+<text x="394" y="253" class="small inverse" text-anchor="middle"><tspan x="394" dy="0">Speak or sing.</tspan><tspan x="394" dy="24">Watch the target if ready.</tspan><tspan x="394" dy="24">Finish and save.</tspan></text>
 <circle cx="639" cy="163" r="31" class="tealWash"/>
 <path transform="translate(619 141) scale(1.7)" d="M9 5l11 7-11 7Z" class="tealLine"/>
-<text x="639" y="224" class="label inverse" text-anchor="middle">Bir bölüm seç</text>
-<text x="639" y="259" class="small inverse" text-anchor="middle"><tspan x="639" dy="0">Kaydından seçtiğin</tspan><tspan x="639" dy="27">aralığı dinle.</tspan></text>
+<text x="639" y="224" class="label inverse" text-anchor="middle">Pick a passage</text>
+<text x="639" y="259" class="small inverse" text-anchor="middle"><tspan x="639" dy="0">Listen to the interval</tspan><tspan x="639" dy="27">you pick.</tspan></text>
 <circle cx="269" cy="163" r="15" class="tealWash"/>
 <text x="269" y="170" class="label teal" text-anchor="middle">›</text>
 <circle cx="518" cy="163" r="15" class="tealWash"/>
@@ -49,8 +49,8 @@
 </g>
 <g id="02-alternatifler">
 <path transform="translate(43 356) scale(1)" d="M12 7v6m0 4v.2M3.5 19 11 4.2a1.1 1.1 0 0 1 2 0L20.5 19a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z" class="goldLine"/>
-<text x="78" y="375" class="body" text-anchor="start">Mikrofon açılmazsa nedeni görüp geçmişine dönebilirsin.</text>
+<text x="78" y="375" class="body" text-anchor="start">If the microphone fails, see why and return to history.</text>
 <path transform="translate(43 400) scale(1)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="tealLine"/>
-<text x="78" y="420" class="body" text-anchor="start">Hedef veya bulgu seçmeden de kaydından istediğin bölümü dinle.</text>
+<text x="78" y="420" class="body" text-anchor="start">Listen to any passage without a target or finding.</text>
 </g>
 </svg>

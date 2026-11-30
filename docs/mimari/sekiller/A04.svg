@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1000" viewBox="0 0 940 1000" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">A04 · C4 bileşen · Web API bileşenleri: altıgen düzen</title>
-<desc id="aciklama">HTTP yönlendiricileri ve ara katmanlar uygulama servislerini çağırır; servisler alan modelini ve port arayüzlerini kullanır. PostgreSQL, S3, Anthropic ve yerel şablon adaptörleri portları gerçekleştirir. Bütün bağımlılık okları içe, alan modeline doğrudur; alan modeli hiçbir çerçeveye bağlı değildir.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1000" viewBox="0 0 940 1000" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">A04 · C4 component · Web API components: hexagonal layout</title>
+<desc id="aciklama">HTTP routers and middleware call the application services; the services use the domain model and the port interfaces. PostgreSQL, S3, Anthropic and local-template adapters implement the ports. All dependency arrows point inward, towards the domain model; the domain model is tied to no framework.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,15 +14,15 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="940" height="1000" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A04 · C4 BİLEŞEN</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Web API bileşenleri: altıgen düzen</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A04 · C4 COMPONENT</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Web API components: hexagonal layout</text>
 <polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <polygon points="245,540.0 305,120 625,120 685,540.0 625,960 305,960" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="315" y="146" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Uygulama çekirdeği</text>
-<text x="315" y="166" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">[çerçeveden bağımsız Python]</text>
+<text x="315" y="146" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Application core</text>
+<text x="315" y="166" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">[framework-independent Python]</text>
 <rect x="320" y="190" width="300" height="250" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="470" y="227.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Uygulama servisleri</text>
-<text x="470" y="251.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Bileşen: use case]</text>
+<text x="470" y="227.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Application services</text>
+<text x="470" y="251.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Component: use case]</text>
 <text x="332" y="275.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• AttemptService</text>
 <text x="332" y="295.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• ReferenceService</text>
 <text x="332" y="315.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• AnalysisService</text>
@@ -32,16 +32,16 @@
 <text x="332" y="395.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• ExplanationService</text>
 <text x="332" y="415.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• DeletionService</text>
 <rect x="320" y="490" width="300" height="190" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="470" y="517.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Alan modeli</text>
+<text x="470" y="517.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Domain model</text>
 <text x="470" y="541.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[packages/domain-py: domain]</text>
 <text x="332" y="565.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Attempt, Analysis, EvidenceWindow,</text>
 <text x="332" y="585.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   Measurement, Finding,</text>
 <text x="332" y="605.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   ReferenceSource/Version</text>
-<text x="332" y="625.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Kurallar: aralık [startMs, endMs), sent</text>
-<text x="332" y="645.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   farkı, eğilim için en az üç deneme,</text>
-<text x="332" y="665.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   sahiplik</text>
+<text x="332" y="625.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Rules: interval [startMs, endMs),</text>
+<text x="332" y="645.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   semitone difference, at least three</text>
+<text x="332" y="665.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   attempts for a trend, ownership</text>
 <rect x="320" y="730" width="300" height="196" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="470" y="760.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Portlar</text>
+<text x="470" y="760.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Ports</text>
 <text x="470" y="784.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[«interface», packages/domain-py]</text>
 <text x="332" y="808.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• AttemptRepository</text>
 <text x="332" y="828.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• ReferenceRepository</text>
@@ -49,16 +49,16 @@
 <text x="332" y="868.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• ObjectStore</text>
 <text x="332" y="888.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• ExplanationProvider</text>
 <text x="332" y="908.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Clock, IdGenerator</text>
-<text x="20" y="112" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Sürücü adaptörler</text>
+<text x="20" y="112" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Driving adapters</text>
 <rect x="20" y="130" width="210" height="176" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="125" y="170.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Ara katmanlar</text>
+<text x="125" y="170.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Middleware</text>
 <text x="125" y="194.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Starlette middleware]</text>
-<text x="32" y="218.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• istek kimliği</text>
-<text x="32" y="238.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• oturum çerezi</text>
-<text x="32" y="258.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Origin denetimi</text>
+<text x="32" y="218.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• request ID</text>
+<text x="32" y="238.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• session cookie</text>
+<text x="32" y="258.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Origin check</text>
 <text x="32" y="278.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Cache-Control: no-store</text>
 <rect x="20" y="350" width="210" height="230" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="125" y="387.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">HTTP yönlendiricileri</text>
+<text x="125" y="387.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">HTTP routers</text>
 <text x="125" y="411.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[FastAPI APIRouter]</text>
 <text x="32" y="435.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• auth (accounts, session)</text>
 <text x="32" y="455.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• attempts</text>
@@ -68,16 +68,16 @@
 <text x="32" y="535.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• comparisons</text>
 <text x="32" y="555.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• history</text>
 <polyline points="125,306 125,350" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="133" y="333.4" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">sarar</text>
+<text x="133" y="333.4" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">wraps</text>
 <polyline points="230,400 320,400" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="285" y="392" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">çağırır</text>
+<text x="285" y="392" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">calls</text>
 <polyline points="470,440 470,490" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="478" y="470.4" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kullanır</text>
+<text x="478" y="470.4" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">uses</text>
 <polyline points="590,440 590,465 645,465 645,760 620,760" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="653" y="600" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kullanır</text>
+<text x="653" y="600" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">uses</text>
 <polyline points="470,730 470,680" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="478" y="710.4" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">tipleri kullanır</text>
-<text x="720" y="112" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Sürülen adaptörler</text>
+<text x="478" y="710.4" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">uses types</text>
+<text x="720" y="112" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Driven adapters</text>
 <rect x="720" y="130" width="205" height="136" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="822.5" y="150.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">PostgresAdapter</text>
 <text x="822.5" y="174.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[SQLAlchemy 2,</text>
@@ -87,7 +87,7 @@
 <text x="822.5" y="258.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">JobQueue</text>
 <polyline points="720,198 702,198" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
 <rect x="720" y="292" width="205" height="104" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="822.5" y="326.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">S3 istemcisi</text>
+<text x="822.5" y="326.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">S3 client</text>
 <text x="822.5" y="350.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[boto3 → Garage]</text>
 <text x="822.5" y="374.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ObjectStore</text>
 <polyline points="720,344 702,344" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
@@ -95,32 +95,33 @@
 <text x="822.5" y="446.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">AnthropicAdapter</text>
 <text x="822.5" y="470.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Anthropic SDK]</text>
 <text x="822.5" y="494.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ExplanationProvider;</text>
-<text x="822.5" y="514.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">json_schema çıktı, 4 s</text>
+<text x="822.5" y="514.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">json_schema output, 4 s</text>
 <polyline points="720,474 702,474" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
 <rect x="720" y="552" width="205" height="104" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="822.5" y="576.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">LocalTemplate</text>
-<text x="822.5" y="600.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Jinja şablonu]</text>
-<text x="822.5" y="624.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ExplanationProvider; dış</text>
-<text x="822.5" y="644.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">hizmet yokken</text>
+<text x="822.5" y="566.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">LocalTemplate</text>
+<text x="822.5" y="590.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Jinja template]</text>
+<text x="822.5" y="614.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ExplanationProvider; when</text>
+<text x="822.5" y="634.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">the external service is</text>
+<text x="822.5" y="654.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">unavailable</text>
 <polyline points="720,604 702,604" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
 <rect x="720" y="682" width="205" height="104" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="822.5" y="716.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Saat, kimlik üretici</text>
+<text x="822.5" y="716.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Clock, ID generator</text>
 <text x="822.5" y="740.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[stdlib, UUIDv7]</text>
 <text x="822.5" y="764.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Clock, IdGenerator</text>
 <polyline points="720,734 702,734" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polyline points="702,198 702,830 620,830" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#genel)"/>
 <text x="661" y="822" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«realize»</text>
 <rect x="20" y="760" width="210" height="170" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.2"/>
-<text x="32" y="784" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Gösterim</text>
+<text x="32" y="784" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Key</text>
 <rect x="32" y="800" width="30" height="16" rx="3" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.2"/>
-<text x="72" y="813" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Adaptör</text>
+<text x="72" y="813" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Adapter</text>
 <rect x="32" y="826" width="30" height="16" rx="3" fill="#ffffff" stroke="#344e6e" stroke-width="1.2"/>
-<text x="72" y="839" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Çekirdek bileşen</text>
+<text x="72" y="839" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Core component</text>
 <rect x="32" y="852" width="30" height="16" rx="3" fill="#fff3dc" stroke="#344e6e" stroke-width="1.2"/>
-<text x="72" y="865" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Dış hizmete giden</text>
+<text x="72" y="865" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">External service</text>
 <polyline points="32,886 62,886" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="72" y="891" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Bağımlılık</text>
+<text x="72" y="891" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Dependency</text>
 <polyline points="32,912 62,912" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#genel)"/>
-<text x="72" y="917" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Portu gerçekleştirir</text>
+<text x="72" y="917" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Implements the port</text>
 </g>
 </svg>

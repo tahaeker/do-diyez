@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">E03b · Fiziksel varlık–ilişki · 18 tablo (2/2): kanıt, geçmiş, işletim</title>
-<desc id="aciklama">PostgreSQL şemasının kalan 7 tablosu, kanıt, geçmiş ve işletim bölgeleri, bütün sütunları, SQL türleri ve PK, FK, UK, NN işaretleriyle; içerik veri-modeli.sql dosyasından üretilir. evidence_windows analize ve isteğe bağlı referans girdisine, measurements aralığa, findings ölçüme bileşik FK ile bağlanır; summary_evidence özeti ve bulguyu aynı sahibin aynı denemesinde birleştirir. Kesik çerçeveli tablolar E03 levhasındaki hedeflerin yalnız birincil anahtarıdır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">E03b · Entity–relationship · 18 tables (2/2): evidence, history, operations</title>
+<desc id="aciklama">The remaining 7 tables of the PostgreSQL schema, in the evidence, history and operations zones, with all columns, SQL types and PK, FK, UK, NN marks; the content is generated from veri-modeli.sql. evidence_windows links to the analysis and the optional reference input, measurements to the window, and findings to the measurement by composite FKs; summary_evidence joins the summary and the finding within the same owner's same attempt. Tables with dashed frames show only the primary key of targets on plate E03.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -29,11 +29,11 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">E03b · FİZİKSEL VARLIK–İLİŞKİ</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">18 tablo (2/2): kanıt, geçmiş, işletim</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">E03b · ENTITY–RELATIONSHIP</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">18 tables (2/2): evidence, history, operations</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<text x="560" y="36" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">PK birincil · FKn aynı numaralı sütunlar tek bileşik FK (SQL sırası) · UK benzersiz · NN boş olamaz</text>
-<text x="560" y="58" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">Kesik çerçeve: E03'teki hedef tablo. resource_id, scope_id, result_id FK değildir.</text>
+<text x="560" y="36" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">PK primary · FKn same-number columns = one composite FK (SQL order) · UK unique · NN not null</text>
+<text x="760" y="58" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">Dashed: E03 target table. resource_id, scope_id, result_id are not FKs.</text>
 <rect x="84" y="96" width="290" height="46" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
 <rect x="84" y="96" width="290" height="26" rx="0" fill="#dde4ee" stroke="#344e6e" stroke-width="1.2" stroke-dasharray="8 6"/>
 <text x="229.0" y="114.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">accounts · E03</text>
@@ -44,7 +44,7 @@
 <text x="334" y="137.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
 <text x="358.0" y="137.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
 <rect x="72" y="166" width="314" height="384" rx="12" fill="#fcf4f3" stroke="#8a3b2f" stroke-width="1.1"/>
-<text x="84" y="185" font-size="15" font-weight="700" text-anchor="start" fill="#8a3b2f">İşletim</text>
+<text x="84" y="185" font-size="15" font-weight="700" text-anchor="start" fill="#8a3b2f">Operations</text>
 <rect x="84" y="196" width="290" height="158" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="84" y="196" width="290" height="26" rx="0" fill="#f3d8d3" stroke="#344e6e" stroke-width="1.2"/>
 <text x="229.0" y="214.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">idempotency_records</text>
@@ -143,7 +143,7 @@
 <text x="776" y="199.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
 <text x="800.0" y="199.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
 <rect x="492" y="220" width="336" height="372" rx="12" fill="#f5f9ee" stroke="#4a5d22" stroke-width="1.1"/>
-<text x="504" y="239" font-size="15" font-weight="700" text-anchor="start" fill="#4a5d22">Geçmiş</text>
+<text x="504" y="239" font-size="15" font-weight="700" text-anchor="start" fill="#4a5d22">History</text>
 <rect x="504" y="246" width="312" height="206" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="504" y="246" width="312" height="26" rx="0" fill="#dfecc9" stroke="#344e6e" stroke-width="1.2"/>
 <text x="660.0" y="264.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">history_summaries</text>
@@ -215,7 +215,7 @@
 <text x="776" y="573.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">numeric</text>
 <text x="800.0" y="573.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
 <rect x="888" y="86" width="320" height="606" rx="12" fill="#f0f9f5" stroke="#1d5e4b" stroke-width="1.1"/>
-<text x="900" y="105" font-size="15" font-weight="700" text-anchor="start" fill="#1d5e4b">Kanıt</text>
+<text x="900" y="105" font-size="15" font-weight="700" text-anchor="start" fill="#1d5e4b">Evidence</text>
 <rect x="900" y="112" width="296" height="222" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="900" y="112" width="296" height="26" rx="0" fill="#cdebe0" stroke="#344e6e" stroke-width="1.2"/>
 <text x="1048.0" y="130.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">evidence_windows</text>

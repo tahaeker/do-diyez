@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-13 aciklama-13">
-  <title id="baslik-13">Kesit bağlantım başka bir hesapta açılır mı?</title>
-  <desc id="aciklama-13">Aynı özel ses kesiti bağlantısı iki hesapta açılmaya çalışılır. Geçerli oturumu olan sahibi sesi ve ölçüyü açabilir. Başka hesapta özel ses ve ölçü görünmez. Sahip oturumdan çıkmışsa yeniden giriş yapar.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-13 aciklama-13">
+  <title id="baslik-13">Can another account open my clip?</title>
+  <desc id="aciklama-13">The same private audio clip link is opened from two accounts. The owner with a valid session can open the audio and measurement. In another account, the private audio and measurement are not shown. If the owner has signed out, they sign in again.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,29 +26,29 @@
     <pattern id="p13" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Kesit bağlantım başka bir hesapta açılır mı?</text>
+<text x="42" y="59" class="heading" text-anchor="start">Can another account open my clip?</text>
 <g id="13-ayni-baglanti">
 <rect x="227" y="99" width="346" height="56" rx="27" class="surface"/>
 <path transform="translate(251 114) scale(1.14)" d="M10 14l4-4m-6 8H7a4 4 0 0 1-2.8-6.8l3-3m8.8-2h1a4 4 0 0 1 2.8 6.8l-3 3" class="tealLine"/>
-<text x="295" y="135" class="strong" text-anchor="start">Aynı özel kesit bağlantısı</text>
+<text x="295" y="135" class="strong" text-anchor="start">The same private clip link</text>
 <path d="M400 155v33H209v22" class="line" marker-end="url(#a13)"/>
 <path d="M400 188h190v22" class="line" marker-end="url(#a13)"/>
 </g>
 <g id="13-kendi-hesabim">
 <path d="M46 395V271a45 45 0 0 1 45-45h236a45 45 0 0 1 45 45v124Z" class="tealWash"/>
 <path transform="translate(66 247) scale(1.27)" d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" class="tealLine"/>
-<text x="111" y="270" class="label teal" text-anchor="start">Kendi hesabım</text>
+<text x="111" y="270" class="label teal" text-anchor="start">My account</text>
 <path transform="translate(66 288) scale(1.37)" d="M6 11V8a6 6 0 0 1 10.5-4M4 11h16v10H4zm8 4v2.5" class="tealLine"/>
-<text x="109" y="314" class="body" text-anchor="start">Ses ve ölçü açılır.</text>
+<text x="109" y="314" class="body" text-anchor="start">Audio and measurement open.</text>
 <path class="wave" d="M76 349.6v4.8 M85.5 346.1v11.8 M95 342.3v19.4 M104.4 338.7v26.6 M113.9 344.2v15.6 M123.4 337.9v28.2 M132.9 335.3v33.4 M142.4 340.6v22.8 M151.9 345.5v13 M161.3 343v18 M170.8 340.9v22.2 M180.3 337.7v28.6 M189.8 345.9v12.2 M199.3 349.4v5.2 M208.7 347.9v8.2 M218.2 344.9v14.2 M227.7 338.6v26.8 M237.2 336.2v31.6 M246.7 344.2v15.6 M256.1 347.9v8.2 M265.6 343.7v16.6 M275.1 340.9v22.2 M284.6 346.1v11.8 M294.1 342.3v19.4 M303.6 344.2v15.6 M313 347.1v9.8 M322.5 348.8v6.4 M332 350.1v3.8"/>
 </g>
 <g id="13-baska-hesap">
 <path d="M426 395V271a45 45 0 0 1 45-45h236a45 45 0 0 1 45 45v124Z" class="plumWash"/>
 <path transform="translate(447 247) scale(1.27)" d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2" class="plumLine"/>
-<text x="492" y="270" class="label plum" text-anchor="start">Başka hesap</text>
+<text x="492" y="270" class="label plum" text-anchor="start">Another account</text>
 <path transform="translate(447 288) scale(1.37)" d="M6 11V8a6 6 0 0 1 12 0v3M4 11h16v10H4zm8 4v2.5" class="plumLine"/>
-<text x="490" y="314" class="body" text-anchor="start">Ses ve ölçü kapalı.</text>
+<text x="490" y="314" class="body" text-anchor="start">Audio and measurement stay closed.</text>
 <path d="M467 353h244" class="plumDash"/>
 </g>
-<text x="400" y="430" class="body" text-anchor="middle">Kendi oturumun kapalıysa yeniden giriş yaparsın.</text>
+<text x="400" y="430" class="body" text-anchor="middle">If your session is closed, you sign in again.</text>
 </svg>

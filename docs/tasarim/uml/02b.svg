@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-02b · Etkinlik · Analiz işçisinin boru hattı</title>
-<desc id="aciklama">İşçi bekleyen analizi FOR UPDATE SKIP LOCKED ile 60 saniyelik kirayla alır, D1 sesini nesne deposundan getirir ve ffmpeg ile PCM’e çözer. Perde, konuşma ve referans varsa eşleme paralel yürür; referans melodisi U03b’de RMVPE ile önceden hazırlanmıştır. Kanıt aralıkları ve ölçümler doğrulanır, sonuç tek veritabanı işleminde yalnız kira belirteci eşleşir ve kaynak silinmemişse yayımlanır. Her 20 saniyede kira uzar; geçici işleme hatası, queuedAt’ten ölçülen iş üst sınırı dolmadıysa işi beklemeye döndürür, aksi durumda başarısız yazar.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-02b · Activity · Analysis worker pipeline</title>
+<desc id="aciklama">The worker claims a pending analysis with FOR UPDATE SKIP LOCKED under a 60-second lease, fetches the D1 audio from the object store and decodes it to PCM with ffmpeg. Pitch, speech and, if a reference exists, alignment run in parallel; the reference melody was prepared earlier in U03b with RMVPE. Evidence windows and measurements are validated, and the result is published in a single database transaction only if the lease token matches and the source is not deleted. The lease is extended every 20 seconds; a transient processing error returns the job to pending unless the job limit measured from queuedAt has elapsed, otherwise it writes failed.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,114 +14,114 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-02b · ETKİNLİK</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Analiz işçisinin boru hattı</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-02b · ACTIVITY</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Analysis worker pipeline</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="282" y="98" width="944" height="458" rx="12" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
-<text x="1212" y="120" font-size="15" font-weight="700" text-anchor="end" fill="#4a5f76">İşleniyor (kira geçerli)</text>
+<text x="1212" y="120" font-size="15" font-weight="700" text-anchor="end" fill="#4a5f76">Processing (lease valid)</text>
 <ellipse cx="40" cy="148" rx="8" ry="8" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="48,148 62,148" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="62" y="124" width="200" height="60" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="162" y="149.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">İşi kirala</text>
-<text x="162" y="169.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">SKIP LOCKED · kira 60 s</text>
+<text x="162" y="149.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Claim job</text>
+<text x="162" y="169.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">SKIP LOCKED · lease 60 s</text>
 <polyline points="262,148 300,148" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="300" y="124" width="140" height="60" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="370" y="149.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Sesi getir</text>
+<text x="370" y="149.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Fetch audio</text>
 <text x="370" y="169.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">attempt-audio</text>
 <polyline points="440,148 462,148" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="462" y="126" width="108" height="54" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="516" y="149" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Özgün ses</text>
+<text x="516" y="149" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Original audio</text>
 <text x="516" y="168" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">[WAV]</text>
 <polyline points="570,148 592,148" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="592" y="124" width="160" height="60" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="672" y="149.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Çöz</text>
+<text x="672" y="149.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Decode</text>
 <text x="672" y="169.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">ffmpeg → PCM mono</text>
 <polyline points="752,148 772,148" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="772" y="120" width="6" height="210" rx="0" fill="#192c42" stroke="none" stroke-width="1.7"/>
 <polyline points="778,148 800,148" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="800" y="124" width="200" height="60" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="900" y="149.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Perdeyi ölç</text>
+<text x="900" y="149.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Measure pitch</text>
 <text x="900" y="169.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">librosa pYIN · 10 ms</text>
 <polyline points="778,220 800,220" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="800" y="196" width="200" height="60" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="900" y="221.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Konuşmayı ölç</text>
-<text x="900" y="241.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Silero VAD · durak · hece</text>
+<text x="900" y="221.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Measure speech</text>
+<text x="900" y="241.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Silero VAD · pause · syllable</text>
 <polyline points="778,312 801,312" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polygon points="820,299 839,312 820,325 801,312" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="839,312 883,312" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="861" y="286" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[referans</text>
-<text x="861" y="303" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">var]</text>
+<text x="861" y="286" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[reference</text>
+<text x="861" y="303" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">exists]</text>
 <rect x="885" y="290" width="180" height="44" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="975" y="307.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Eşle</text>
-<text x="975" y="327.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">ankraj · yerel gecikme</text>
+<text x="975" y="307.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Align</text>
+<text x="975" y="327.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">anchor · local lag</text>
 <rect x="970" y="329" width="10" height="10" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.3"/>
 <rect x="900" y="346" width="150" height="54" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="975" y="369" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Referans melodisi</text>
+<text x="975" y="369" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Reference melody</text>
 <text x="975" y="388" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">[ready]</text>
 <polyline points="975,346 975,340" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="820,325 820,410 1077,410" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="812" y="380" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[referans yok]</text>
+<text x="812" y="380" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[no reference]</text>
 <polyline points="1000,148 1077,148" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="1000,220 1077,220" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="1065,312 1077,312" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="1077" y="120" width="6" height="298" rx="0" fill="#192c42" stroke="none" stroke-width="1.7"/>
 <polyline points="1083,260 1150,260 1150,420" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="1068" y="420" width="150" height="60" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="1143" y="445.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Kanıt aralıklarını</text>
-<text x="1143" y="465.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">ve ölçümleri kur</text>
+<text x="1143" y="445.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Build evidence</text>
+<text x="1143" y="465.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">and measurements</text>
 <polyline points="1068,444 1032,444" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="881" y="420" width="150" height="60" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="956" y="445.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Birimleri ve</text>
-<text x="956" y="465.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">aralıkları doğrula</text>
+<text x="956" y="445.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Validate units</text>
+<text x="956" y="465.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">and windows</text>
 <polyline points="881,444 859,444" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polygon points="840,431 859,444 840,457 821,444" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="821,444 719,444" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="770" y="436" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[ölçüm yeterli]</text>
+<text x="770" y="436" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[sufficient]</text>
 <polyline points="840,457 840,484" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="832" y="478" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[yetersiz]</text>
+<text x="832" y="478" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[insufficient]</text>
 <rect x="765" y="484" width="150" height="60" rx="14" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="840" y="509.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">insufficient,</text>
-<text x="840" y="529.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">boşluk nedenleri</text>
+<text x="840" y="529.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">gap reasons</text>
 <polyline points="765,508 700,508 700,457" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polygon points="700,431 719,444 700,457 681,444" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="681,444 657,444" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="503" y="420" width="154" height="60" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="580" y="445.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Yayın işlemini aç,</text>
-<text x="580" y="465.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">satırları kilitle</text>
+<text x="580" y="445.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Open transaction,</text>
+<text x="580" y="465.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">lock rows</text>
 <polyline points="503,444 481,444" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polygon points="462,431 481,444 462,457 443,444" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="462,457 462,590" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="470" y="500" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[lease_token eşleşir ∧</text>
-<text x="470" y="519" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kaynak silinmemiş]</text>
+<text x="470" y="500" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[lease_token matches ∧</text>
+<text x="470" y="519" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">source not deleted]</text>
 <rect x="405" y="590" width="190" height="60" rx="14" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="500" y="615.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Ölçüm, kanıt, bulgu ve</text>
-<text x="500" y="635.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">durumu yaz · COMMIT</text>
+<text x="500" y="615.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Write measurements,</text>
+<text x="500" y="635.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">findings · COMMIT</text>
 <polyline points="595,614 622,614" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="636" cy="614" rx="12" ry="12" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <ellipse cx="636" cy="614" rx="7" ry="7" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="443,444 300,444 300,590" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="372" y="436" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[aksi]</text>
+<text x="372" y="436" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[else]</text>
 <rect x="245" y="590" width="110" height="60" rx="14" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
 <text x="300" y="615.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">ROLLBACK,</text>
-<text x="300" y="635.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">sonucu at</text>
+<text x="300" y="635.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">discard result</text>
 <polyline points="300,638 300,655" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="300" cy="667" rx="11" ry="11" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="296,663 304,671" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <polyline points="304,663 296,671" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <polygon points="313,213 331,213 313,237 331,237" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="322" y="258" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">her 20 s</text>
+<text x="322" y="258" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">every 20 s</text>
 <polyline points="331,225 350,225" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="350" y="203" width="212" height="44" rx="14" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="456" y="220.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Kirayı uzat</text>
+<text x="456" y="220.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Extend lease</text>
 <text x="456" y="240.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">lease_until := now + 60 s</text>
 <polyline points="562,225 583,225" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="595" cy="225" rx="11" ry="11" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="591,221 599,229" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <polyline points="599,221 591,229" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <polygon points="330,312 480,312 480,348 330,348 342,330" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="411" y="335.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">işleme hatası</text>
+<text x="411" y="335.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">processing error</text>
 <polygon points="330,366 480,366 480,402 330,402 342,384" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="411" y="389.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">kira kaybedildi</text>
+<text x="411" y="389.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">lease lost</text>
 <polyline points="330,330 254.5,322 244.5,338 169,330" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="330,384 296,376 286,392 252,384" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="240" cy="384" rx="11" ry="11" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
@@ -129,35 +129,35 @@
 <polyline points="244,380 236,388" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <polygon points="150,317 169,330 150,343 131,330" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="150,317 150,250" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="158" y="272" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[geçici ∧</text>
+<text x="158" y="272" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[transient ∧</text>
 <text x="158" y="291" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">now − queuedAt</text>
 <text x="158" y="310" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">&lt; ANALYSIS_MAX_AGE]</text>
 <rect x="65" y="206" width="170" height="44" rx="14" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="150" y="223.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">pending’e döndür,</text>
-<text x="150" y="243.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">kirayı bırak</text>
+<text x="150" y="223.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Return to pending,</text>
+<text x="150" y="243.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">release lease</text>
 <polyline points="65,228 46,228" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="34" cy="228" rx="11" ry="11" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="30,224 38,232" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <polyline points="38,224 30,232" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <polyline points="150,343 150,412" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="158" y="384" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[aksi]</text>
+<text x="158" y="384" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[else]</text>
 <rect x="85" y="412" width="130" height="44" rx="14" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
-<text x="150" y="429.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">failed yaz,</text>
+<text x="150" y="429.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Write failed,</text>
 <text x="150" y="449.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">errorCode</text>
 <polyline points="150,456 150,478" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="150" cy="490" rx="12" ry="12" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <ellipse cx="150" cy="490" rx="7" ry="7" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
-<polygon points="700,588 1109,588 1124,603 1124,664 700,664" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="1109,588 1109,603 1124,603" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="712" y="612" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Referans melodisi U03b’de hazırlanır: varsayılan RMVPE,</text>
-<text x="712" y="632" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">çalgılı karışımdan vokal perdesini doğrudan çıkarır.</text>
-<text x="712" y="652" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">htdemucs ile kaynak ayırma [isteğe bağlı] bir adaydır.</text>
-<polyline points="912,588 1000,398" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polygon points="700,588 1136,588 1151,603 1151,664 700,664" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="1136,588 1136,603 1151,603" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="712" y="612" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">The reference melody is prepared in U03b: RMVPE by default</text>
+<text x="712" y="632" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">extracts the vocal pitch directly from the instrumental mix.</text>
+<text x="712" y="652" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Source separation with htdemucs is an [optional] candidate.</text>
+<polyline points="925.5,588 1000,398" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polygon points="16,588 227,588 242,603 242,680 16,680" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="227,588 227,603 242,603" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="28" y="611" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">errorCode: audio_unreadable,</text>
 <text x="28" y="630" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">processing_failed;</text>
-<text x="28" y="649" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">iş üst sınırı aşılırsa</text>
+<text x="28" y="649" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">if the job limit is exceeded</text>
 <text x="28" y="668" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">processing_timed_out (U03).</text>
 <polyline points="129,588 110,456" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
 </g>

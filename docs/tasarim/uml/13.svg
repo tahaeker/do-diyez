@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-13 · İletişim · Kesit isteği hangi nesnelerden geçer?</title>
-<desc id="aciklama">ClipPlayer kesit kanıtını ve sesi ClipController'dan ister. Denetleyici önce SessionGuard ile oturumu çözer, OwnershipQuery ve AttemptRepository ile bulgu zincirini sahip ve silme koşuluyla yükler, ses isteğinde yetkiyi yeniden denetleyip ObjectStoreAdapter üzerinden Garage'dan bayt aralığı okur. Oturum yoksa 401, başka sahip, silinmiş veya olmayan kaynak aynı 404 gövdesini alır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-13 · Communication · Which objects does a clip request pass through?</title>
+<desc id="aciklama">ClipPlayer requests the clip evidence and audio from ClipController. The controller first resolves the session with SessionGuard, loads the finding chain with OwnershipQuery and AttemptRepository under the owner and deletion conditions, re-checks authorisation on the audio request, and reads a byte range from Garage through ObjectStoreAdapter. A missing session gets 401; another owner, a deleted or a missing resource gets the same 404 body.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,12 +14,12 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-13 · İLETİŞİM</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kesit isteği hangi nesnelerden geçer?</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-13 · COMMUNICATION</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Which objects does a clip request pass through?</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="18" y="92" width="1204" height="524" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="18,92 214,92 214,109 201,121 18,121" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="27" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Kesiti aç ve oynat</text>
+<text x="27" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Open and play a clip</text>
 <rect x="40" y="330" width="210" height="42" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="145" y="357" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">:ClipPlayer</text>
 <rect x="505" y="330" width="210" height="42" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
@@ -44,29 +44,29 @@
 <text x="262" y="299" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1 : GET /clip?analysisId=A2&amp;findingId=B1</text>
 <text x="262" y="318" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2 : GET /clip/audio?…&amp;source · Range</text>
 <polyline points="450,365 300,365" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<text x="48" y="396" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.1a [oturum yok] : 401 unauthenticated</text>
-<text x="48" y="415" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.2a [başka sahip ∨ yok ∨ silindi] : 404 not_found</text>
+<text x="48" y="396" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.1a [no session] : 401 unauthenticated</text>
+<text x="48" y="415" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.2a [other owner ∨ missing ∨ deleted] : 404 not_found</text>
 <text x="48" y="434" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.4 : 200 ClipEvidence</text>
-<text x="48" y="453" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.3 [Range geçerli] : 206 Partial Content · no-store</text>
-<text x="48" y="472" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.3a [Range karşılanamaz] : 416</text>
+<text x="48" y="453" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.3 [valid Range] : 206 Partial Content · no-store</text>
+<text x="48" y="472" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.3a [Range not satisfiable] : 416</text>
 <polyline points="624,298 624,214" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
 <text x="638" y="252" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.1 : resolveSession(cookie)</text>
 <text x="638" y="271" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">→ ownerId</text>
 <polyline points="760,338 910,338" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
-<text x="728" y="299" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.2 [oturum geçerli] : loadChain(B1, O)</text>
+<text x="728" y="299" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.2 [session valid] : loadChain(B1, O)</text>
 <text x="728" y="318" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.1 : recheck(O, deletedAt, tombstone)</text>
 <polyline points="1124,298 1124,214" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
 <text x="1100" y="214" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">1.2.1 : findChain(B1, O)</text>
 <text x="1100" y="233" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">SQL JOIN findings → … → attempts</text>
-<text x="1100" y="252" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">deleted_at IS NULL ∧ tombstone yok</text>
+<text x="1100" y="252" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">deleted_at IS NULL ∧ no tombstone</text>
 <polyline points="690,372 690,400 740,400 740,384 715,384" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
-<text x="752" y="404" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.3 [sahip ∧ ¬silindi] : buildClip()</text>
+<text x="752" y="404" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.3 [owner ∧ ¬deleted] : buildClip()</text>
 <polyline points="624,430 624,510" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
-<text x="638" y="466" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.2 [yetki geçerli] : rangedGet(key, bytes)</text>
+<text x="638" y="466" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.2 [authorised] : rangedGet(key, bytes)</text>
 <text x="638" y="485" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">key = attempt-audio/{D1}</text>
 <polyline points="760,550 910,550" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
 <text x="728" y="532" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.2.1 : GetObject · Range: bytes=a-b</text>
-<text x="40" y="643" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Sıra numarası iç içe çağrıyı gösterir: 1.2.1, 1.2'nin içindedir; a ekli numara aynı adımın seçeneğidir. Ses adresi API yoludur, depo konumu ve imzalı URL istemciye verilmez.</text>
-<text x="40" y="667" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Örnek: B1 → M1 → kanıt aralığı → A2 → D1. Başka hesap aynı bağlantıyı açarsa 1.2a döner ve D1'in varlığı açığa çıkmaz.</text>
+<text x="40" y="643" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Numbers show nesting: 1.2.1 is inside 1.2; suffix a marks an alternative of the same step. The audio address is an API path; no store location or signed URL reaches the client.</text>
+<text x="40" y="667" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Example: B1 → M1 → evidence window → A2 → D1. If another account opens the same link, 1.2a is returned and the existence of D1 is not revealed.</text>
 </g>
 </svg>

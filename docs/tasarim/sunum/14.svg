@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-14 aciklama-14">
-  <title id="baslik-14">Bir provadan gelişim özetine nasıl geçerim?</title>
-  <desc id="aciklama-14">Provanı kaydedip kendi kesitini dinleyerek başlayabilirsin. İstersen iki denemenin kesitini A ve B olarak arka arkaya dinlersin. Bir eğilim için aynı hedef ve karşılaştırılabilir bölümden en az üç farklı kayıt gerekir. Örnekte 600, 350 ve 100 ms geç girişler arasındaki değişim ölçüm belirsizliğini aşarsa hedefe yaklaşma görünür. Her ölçüm ayrı ayrı dinlenebilir.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-14 aciklama-14">
+  <title id="baslik-14">From rehearsal to progress summary?</title>
+  <desc id="aciklama-14">You can start by recording your rehearsal and listening to your own clip. Optionally, you play the clips of two attempts back to back as A and B. A trend needs at least three different recordings of the same target and a comparable passage. In the example, if the change across late entries of 600, 350 and 100 ms exceeds the measurement uncertainty, approach to the target is shown. Each measurement can be played separately.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,33 +26,33 @@
     <pattern id="p14" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="480" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Bir provadan gelişim özetine nasıl geçerim?</text>
+<text x="42" y="59" class="heading" text-anchor="start">From rehearsal to progress summary?</text>
 <g id="14-prova">
 <path transform="translate(43 120) scale(1.48)" d="M12 3a3.5 3.5 0 0 1 3.5 3.5v5a3.5 3.5 0 0 1-7 0v-5A3.5 3.5 0 0 1 12 3ZM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8" class="tealLine"/>
-<text x="83" y="147" class="label" text-anchor="start">Provanı kaydet</text>
+<text x="83" y="147" class="label" text-anchor="start">Record it</text>
 <path d="M253 139L285 139" class="line" marker-end="url(#a14)"/>
 <path transform="translate(298 122) scale(1.44)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="tealLine"/>
-<text x="342" y="147" class="label" text-anchor="start">Kendi kesitini dinle</text>
+<text x="342" y="147" class="label" text-anchor="start">Listen to your clip</text>
 </g>
 <g id="14-iki-kesit">
 <path d="M396 161v32H171v30" class="line" marker-end="url(#a14)"/>
 <rect x="43" y="229" width="259" height="218" rx="15" class="surface"/>
-<text x="61" y="264" class="label teal" text-anchor="start">İstersen A/B dinle</text>
+<text x="61" y="264" class="label teal" text-anchor="start">Optional A/B listening</text>
 <rect x="62" y="285" width="221" height="42" rx="9" class="tealWash"/>
 <path transform="translate(68 293) scale(1)" d="M9 5l11 7-11 7Z" class="tealLine"/>
-<text x="101" y="312" class="bold" text-anchor="start">A · 1. deneme</text>
+<text x="101" y="312" class="bold" text-anchor="start">A · attempt 1</text>
 <path class="wave" d="M246 302v6 M250 298v14 M254 301v8 M258 295v20 M262 298v14 M266 301v8 M270 303v4"/>
 <rect x="62" y="333" width="221" height="42" rx="9" class="plumWash"/>
 <path transform="translate(68 341) scale(1)" d="M9 5l11 7-11 7Z" class="plumLine"/>
-<text x="101" y="360" class="bold" text-anchor="start">B · 2. deneme</text>
+<text x="101" y="360" class="bold" text-anchor="start">B · attempt 2</text>
 <path class="waveAlt" d="M246 351v4 M250 348v10 M254 349v8 M258 346v14 M262 343v20 M266 346v14 M270 349v8"/>
-<text x="62" y="420" class="body" text-anchor="start">Arka arkaya dinle.</text>
+<text x="62" y="420" class="body" text-anchor="start">Play back to back.</text>
 </g>
 <g id="14-uc-deneme">
 <path d="M396 194H544v28" class="line" marker-end="url(#a14)"/>
 <rect x="325" y="229" width="432" height="218" rx="15" class="dark"/>
-<text x="343" y="261" class="label inverse" text-anchor="start">Gelişim özeti · En az 3 ayrı deneme</text>
-<text x="343" y="289" class="small inverse" text-anchor="start">Aynı hedef ve bölüm, karşılaştırılabilir ölçü</text>
+<text x="343" y="261" class="label inverse" text-anchor="start">Progress summary · 3+ attempts</text>
+<text x="343" y="289" class="small inverse" text-anchor="start">Same target and passage, comparable values</text>
 <rect x="343" y="306" width="112" height="38" rx="7" class="tealWash"/>
 <path transform="translate(347 315) scale(0.77)" d="M9 5l11 7-11 7Z" class="tealLine"/>
 <text x="407" y="331" class="bold teal" text-anchor="middle">+600 ms</text>
@@ -64,7 +64,7 @@
 <text x="689" y="331" class="bold teal" text-anchor="middle">+100 ms</text>
 <text x="469" y="331" class="label inverse" text-anchor="middle">›</text>
 <text x="610" y="331" class="label inverse" text-anchor="middle">›</text>
-<text x="343" y="377" class="small inverse" text-anchor="start">Örnek geç girişler · Her birini dinleyebilirsin.</text>
-<text x="343" y="404" class="small inverse" text-anchor="start"><tspan x="343" dy="0">Değişim ölçüm belirsizliğini aşarsa</tspan><tspan x="343" dy="23">özet “hedefe yaklaşıyor” der.</tspan></text>
+<text x="343" y="377" class="small inverse" text-anchor="start">Example late entries · Play each one.</text>
+<text x="343" y="404" class="small inverse" text-anchor="start"><tspan x="343" dy="0">If the change exceeds the uncertainty,</tspan><tspan x="343" dy="23">the summary says “approaching target”.</tspan></text>
 </g>
 </svg>

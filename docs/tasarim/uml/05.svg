@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-05 · Nesne · Üç deneme, bir sesin iki analiz sürümü</title>
-<desc id="aciklama">K1 hesabının D1, D2 ve D3 adlı üç ayrı denemesi vardır; D1'in tek sesi S1'e A1 ve A2 analiz sürümleri bağlıdır. A2, −2 yarım ses ve R1 ile çalışır; W1 deneme [24000, 24800) ms ile referans [40000, 40800) ms aralığını eşler, M1 +220 ms geçiş farkını ölçer, B1 bu ölçüme dayanır. Eğilim sayımında D1 iki sürüme rağmen bir kez sayılır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-05 · Object · Three attempts, two analysis versions of one audio</title>
+<desc id="aciklama">Account K1 has three separate attempts, D1, D2 and D3; analysis versions A1 and A2 are bound to the single audio S1 of D1. A2 runs with −2 semitones and R1; W1 aligns the attempt interval [24000, 24800) ms with the reference interval [40000, 40800) ms, M1 measures a +220 ms transition lag, and B1 rests on this measurement. In the trend count, D1 is counted once despite its two versions.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,8 +14,8 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-05 · NESNE</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Üç deneme, bir sesin iki analiz sürümü</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-05 · OBJECT</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Three attempts, two analysis versions of one audio</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="520" y="92" width="210" height="63" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="625.0" y="115" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">K1 : Account</text>
@@ -110,15 +110,15 @@
 <text x="935" y="572" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">finding</text>
 <polyline points="725,453 725,515 530,515 530,540" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="675" y="507" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">referenceBranch</text>
-<polygon points="20,470 239,470 254,485 254,562 20,562" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="239,470 239,485 254,485" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="32" y="493" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Eğilim ayrı denemeleri sayar:</text>
+<polygon points="20,470 288,470 303,485 303,562 20,562" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="288,470 288,485 303,485" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="32" y="493" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">The trend counts distinct attempts:</text>
 <text x="32" y="512" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">count(distinct attemptId) = 3</text>
-<text x="32" y="531" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{D1, D2, D3}; A1 ve A2 aynı S1</text>
-<text x="32" y="550" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">sesine ait, D1 bir kez sayılır.</text>
-<polygon points="20,600 227,600 242,615 242,654 20,654" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="227,600 227,615 242,615" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="32" y="623" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Yerel fark: (24220 − 23900) −</text>
+<text x="32" y="531" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{D1, D2, D3}; A1 and A2 belong to</text>
+<text x="32" y="550" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">the same audio S1, so D1 counts once.</text>
+<polygon points="20,600 223,600 238,615 238,654 20,654" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="223,600 223,615 238,615" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="32" y="623" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Local lag: (24220 − 23900) −</text>
 <text x="32" y="642" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">(40000 − 39900) = +220 ms</text>
 </g>
 </svg>

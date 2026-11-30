@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-10 · Profil · VocalScope profili ve uygulanması</title>
-<desc id="aciklama">VocalScope profili PrivateAudio, Evidence ve Versioned stereotipleriyle UML Class üstsınıfını, Sensitive stereotipiyle UML Property üstsınıfını genişletir. Veri Modeli paketi profili uygular: AttemptAudio özel ses, ReferenceVersion özel ve sürümlü ses, Analysis sürümlü, Finding kanıt olarak işaretlenir. Etiket değerleri 24 saatlik etkin ve 30 günlük yedek saklamayı, sahip kapsamını ve kanıtın aralık ile sürüm zorunluluğunu taşır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-10 · Profile · The VocalScope profile and its application</title>
+<desc id="aciklama">The VocalScope profile extends the UML Class metaclass with the stereotypes PrivateAudio, Evidence and Versioned, and the UML Property metaclass with the stereotype Sensitive. The Data Model package applies the profile: AttemptAudio is marked private audio, ReferenceVersion private and versioned audio, Analysis versioned, and Finding evidence. Tag values carry the 24-hour active and 30-day backup retention, the owner scope, and the requirement that evidence has an interval and a version.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,15 +14,15 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-10 · PROFİL</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">VocalScope profili ve uygulanması</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-10 · PROFILE</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">The VocalScope profile and its application</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <polygon points="20,122 20,96 216,96 216,122 740,122 740,686 20,686" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="20,122 216,122" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="32" y="115" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">«profile» VocalScope</text>
 <polygon points="800,122 800,96 915,96 915,122 1220,122 1220,686 800,686" fill="#f4faf8" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="800,122 915,122" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="812" y="115" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Veri Modeli</text>
+<text x="812" y="115" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Data Model</text>
 <polyline points="800,300 740,300" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
 <text x="770" y="292" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«apply»</text>
 <rect x="290" y="140" width="200" height="56" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
@@ -39,8 +39,8 @@
 <text x="46" y="363" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">retentionBackup: Duration = 30 d</text>
 <text x="46" y="382" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">accessScope: Scope = owner</text>
 <polyline points="36,391 276,391" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
-<text x="46" y="409" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ oynatma ⇒ sahip ∧ oturum }</text>
-<text x="46" y="428" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ silme ⇒ tombstone }</text>
+<text x="46" y="409" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ playback ⇒ owner ∧ session }</text>
+<text x="46" y="428" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ deletion ⇒ tombstone }</text>
 <rect x="290" y="270" width="230" height="148" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="405.0" y="291" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«stereotype»</text>
 <text x="405.0" y="315" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Evidence</text>
@@ -48,7 +48,7 @@
 <text x="300" y="344" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">requiresWindow: Boolean = true</text>
 <text x="300" y="363" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">requiresVersion: Boolean = true</text>
 <polyline points="290,372 520,372" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
-<text x="300" y="390" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ yayın ⇒ window, version, }</text>
+<text x="300" y="390" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ publish ⇒ window, version, }</text>
 <text x="300" y="409" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{   measurement ≠ null }</text>
 <rect x="534" y="270" width="192" height="129" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="630.0" y="291" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«stereotype»</text>
@@ -56,15 +56,15 @@
 <polyline points="534,326 726,326" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="544" y="344" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">versionField: String</text>
 <polyline points="534,353 726,353" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
-<text x="544" y="371" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ sürüm satırı değişmez }</text>
-<text x="544" y="390" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ yeni istek = yeni sürüm }</text>
+<text x="544" y="371" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ rows are immutable }</text>
+<text x="544" y="390" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ request ⇒ new version }</text>
 <rect x="36" y="540" width="240" height="110" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="156.0" y="561" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«stereotype»</text>
 <text x="156.0" y="585" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Sensitive</text>
 <polyline points="36,596 276,596" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="46" y="614" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">maskInEvidence: Boolean = true</text>
 <polyline points="36,623 276,623" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
-<text x="46" y="641" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ dış isteğe ve rapora girmez }</text>
+<text x="46" y="641" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ not sent out or reported }</text>
 <rect x="600" y="440" width="120" height="83" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="660" y="461" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«enumeration»</text>
 <text x="660" y="485" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Scope</text>

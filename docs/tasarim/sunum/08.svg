@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-08 aciklama-08">
-  <title id="baslik-08">Şarkıda vokal seçilemezse ne görürüm?</title>
-  <desc id="aciklama-08">Üst iz şarkının vokal melodisini gösterir. Vokalin ayırt edildiği soldaki kesitte kendi sesinin nota geçişi 220 ms sonra gelir. Bulgunun iki kesiti dinlenebilir. Vokalin ayırt edilemediği sağdaki bölüm taralıdır ve hedef çizgisi kesilir. Alttaki kendi ses kesitin dinlenebilir.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-08 aciklama-08">
+  <title id="baslik-08">What if the vocal can't be isolated?</title>
+  <desc id="aciklama-08">The top trace shows the song's vocal melody. In the left clip, where the vocal is distinguished, your note change comes 220 ms later. Both clips of the finding can be played. In the right passage, where the vocal cannot be distinguished, the area is hatched and the target line is cut. Your own voice clip below can be played.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,7 +26,7 @@
     <pattern id="p08" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Şarkıda vokal seçilemezse ne görürüm?</text>
+<text x="42" y="59" class="heading" text-anchor="start">What if the vocal can't be isolated?</text>
 <g id="08-iki-iz">
 <rect x="44" y="93" width="712" height="236" rx="13" class="surface"/>
 <path d="M229 106L229 315" class="guide"/>
@@ -34,15 +34,15 @@
 <rect x="555" y="102" width="190" height="105" rx="6" class="goldWash"/>
 <rect x="555" y="102" width="190" height="105" rx="6" fill="url(#p08)" />
 <rect x="567" y="112" width="166" height="61" rx="7" class="sheet"/>
-<text x="60" y="138" class="strong plum" text-anchor="start">Şarkının vokali</text>
+<text x="60" y="138" class="strong plum" text-anchor="start">Song vocal</text>
 <path d="M62 166L107 166" class="plumDash"/>
-<text x="119" y="173" class="small" text-anchor="start">Hedef</text>
-<text x="257" y="133" class="bold teal" text-anchor="start">Vokal seçilebiliyor</text>
-<text x="650" y="137" class="bold gold" text-anchor="middle"><tspan x="650" dy="0">Vokal ayırt</tspan><tspan x="650" dy="22">edilemiyor</tspan></text>
+<text x="119" y="173" class="small" text-anchor="start">Target</text>
+<text x="257" y="133" class="bold teal" text-anchor="start">Vocal isolated</text>
+<text x="650" y="137" class="bold gold" text-anchor="middle"><tspan x="650" dy="0">Vocal cannot</tspan><tspan x="650" dy="22">be isolated</tspan></text>
 <path d="M253 190h102v-25h175" class="plumDash"/>
-<text x="60" y="253" class="strong teal" text-anchor="start">Kendi sesim</text>
+<text x="60" y="253" class="strong teal" text-anchor="start">My voice</text>
 <path d="M62 281L107 281" class="tealLine"/>
-<text x="119" y="288" class="small" text-anchor="start">Söyleyişim</text>
+<text x="119" y="288" class="small" text-anchor="start">My singing</text>
 <path d="M253 292h165v-25h105q9 0 18 6t17 7h29q16 0 26-7t24-6h91" class="tealLine"/>
 <path d="M355 172L355 228" class="guide"/>
 <path d="M418 259L418 228" class="guide"/>
@@ -50,12 +50,12 @@
 <rect x="437" y="221" width="101" height="28" rx="7" class="tealWash"/>
 <text x="488" y="241" class="bold teal" text-anchor="middle">+220 ms</text>
 <path d="M250 309L664 309" class="guide" marker-end="url(#a08)"/>
-<text x="733" y="315" class="small muted" text-anchor="end">Zaman</text>
+<text x="733" y="315" class="small muted" text-anchor="end">Time</text>
 </g>
 <g id="08-dinleme-secenekleri">
 <path transform="translate(47 349) scale(1.1)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="tealLine"/>
-<text x="84" y="372" class="body" text-anchor="start">Kayıt sonrası geçişi iki kaynaktan ayrı ayrı dinle.</text>
+<text x="84" y="372" class="body" text-anchor="start">After recording, play the transition from each source.</text>
 <path transform="translate(47 393) scale(1.1)" d="M3 13V11a9 9 0 0 1 18 0v2M4 12h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2Zm16 0h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z" class="goldLine"/>
-<text x="84" y="416" class="body" text-anchor="start">Taralı aralıkta kendi sesinden seçtiğin bölümü dinle.</text>
+<text x="84" y="416" class="body" text-anchor="start">In the hatched interval, play your chosen passage.</text>
 </g>
 </svg>

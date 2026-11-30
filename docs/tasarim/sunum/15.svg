@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-15 aciklama-15">
-  <title id="baslik-15">Canlı iz ve dinleme hangi zamanlara bakar?</title>
-  <desc id="aciklama-15">Örnekte sesin alınması ile iz noktasının ekranda ilk görünmesi arasında yaklaşık 120 milisaniye vardır. Canlı iz hedefi, her masaüstü test profili ve çalışma biçiminde olayların en az yüzde 95’inin 300 milisaniye içinde görünmesidir. Dinleme örneğinde kayıttaki işaret 24,000 saniye, oynatılan an 24,080 saniye ve fark artı 80 milisaniyedir. Her masaüstü test profilinde dinleme hedefi, olayların en az yüzde 95’inde bu farkın ±150 milisaniye içinde kalmasıdır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-15 aciklama-15">
+  <title id="baslik-15">Which timings are checked?</title>
+  <desc id="aciklama-15">In the example, about 120 ms pass between audio capture and the first appearance of the trace point on screen. The live-trace goal is that at least 95 percent of events appear within 300 ms on every desktop test profile and operating mode. In the listening example, the marker in the recording is at 24.000 s, the played moment at 24.080 s, and the difference is plus 80 ms. The listening goal on every desktop test profile is that this difference stays within ±150 ms in at least 95 percent of events.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,40 +26,40 @@
     <pattern id="p15" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="490" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">Canlı iz ve dinleme hangi zamanlara bakar?</text>
+<text x="42" y="59" class="heading" text-anchor="start">Which timings are checked?</text>
 <g id="15-canli-iz">
 <rect x="43" y="96" width="714" height="150" rx="13" class="tealWash"/>
-<text x="61" y="127" class="label teal" text-anchor="start">Canlı iz · Ses ne zaman görünür?</text>
-<text x="61" y="159" class="bold" text-anchor="start">Örnek · ≈120 ms</text>
+<text x="61" y="127" class="label teal" text-anchor="start">Live trace · When does sound appear?</text>
+<text x="61" y="159" class="bold" text-anchor="start">Example · ≈120 ms</text>
 <path d="M154 203L491 203" class="tealLine" marker-end="url(#a15)"/>
 <circle cx="154" cy="203" r="5" class="tealFill"/>
 <circle cx="474" cy="203" r="5" class="tealFill"/>
-<text x="154" y="188" class="small" text-anchor="middle">Ses alındı</text>
-<text x="474" y="188" class="small" text-anchor="middle">İz ekranda</text>
+<text x="154" y="188" class="small" text-anchor="middle">Audio captured</text>
+<text x="474" y="188" class="small" text-anchor="middle">Trace on screen</text>
 <text x="154" y="230" class="small" text-anchor="middle">0 ms</text>
 <text x="474" y="230" class="bold teal" text-anchor="middle">≈120 ms</text>
 <path d="M536 147L536 229" class="guide"/>
-<text x="550" y="159" class="bold teal" text-anchor="start">Test hedefi · p95</text>
-<text x="550" y="188" class="small" text-anchor="start">Olayların en az %95’i</text>
-<text x="550" y="213" class="bold" text-anchor="start">300 ms içinde görünür.</text>
+<text x="550" y="159" class="bold teal" text-anchor="start">Test goal · p95</text>
+<text x="550" y="188" class="small" text-anchor="start">At least 95% of events</text>
+<text x="550" y="213" class="bold" text-anchor="start">appear within 300 ms.</text>
 </g>
 <g id="15-secili-ani-dinleme">
 <rect x="43" y="260" width="714" height="158" rx="13" class="plumWash"/>
-<text x="61" y="291" class="label plum" text-anchor="start">Dinleme · İşaretin açtığı an ne kadar yakın?</text>
-<text x="61" y="323" class="bold" text-anchor="start">Örnek · +80 ms</text>
+<text x="61" y="291" class="label plum" text-anchor="start">Listening · How close is the opened moment?</text>
+<text x="61" y="323" class="bold" text-anchor="start">Example · +80 ms</text>
 <path d="M106 379L507 379" class="guide"/>
 <path d="M137 370v18m320-18v18" class="plumLine"/>
 <path d="M297 355L297 390" class="plumLine"/>
 <circle cx="297" cy="379" r="5" class="plumFill"/>
 <path d="M382 379v-30h76" class="plumLine"/>
 <circle cx="382" cy="379" r="5" class="plumFill"/>
-<text x="482" y="341" class="small plum" text-anchor="end">Oynatılan an</text>
-<text x="499" y="407" class="small plum" text-anchor="end">24,080 sn</text>
-<text x="297" y="407" class="small" text-anchor="middle">İşaret · 24,000 sn</text>
+<text x="482" y="341" class="small plum" text-anchor="end">Played moment</text>
+<text x="499" y="407" class="small plum" text-anchor="end">24.080 s</text>
+<text x="297" y="407" class="small" text-anchor="middle">Marker · 24.000 s</text>
 <path d="M536 312L536 400" class="guide"/>
-<text x="558" y="323" class="bold plum" text-anchor="start">Test hedefi</text>
+<text x="558" y="323" class="bold plum" text-anchor="start">Test goal</text>
 <text x="558" y="355" class="value" text-anchor="start">±150 ms</text>
-<text x="558" y="385" class="small" text-anchor="start">Olayların en az %95’i</text>
+<text x="558" y="385" class="small" text-anchor="start">At least 95% of events</text>
 </g>
-<text x="400" y="458" class="body" text-anchor="middle">Canlı iz hedefi her masaüstü profili ve çalışma biçimi için geçerli.</text>
+<text x="400" y="458" class="body" text-anchor="middle">The live-trace goal applies to every desktop profile and mode.</text>
 </svg>

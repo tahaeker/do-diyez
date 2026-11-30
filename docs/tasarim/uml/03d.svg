@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-03d · Durum makinesi · Silme yaşam döngüsü</title>
-<desc id="aciklama">Onaylanan silme tombstone yazar, activeDueAt değerini requestedAt + 24 saat yapar, erişimi hemen kapatır ve özetleri geçersizleştirir; tekrar silme aynı durumda 204 döndürür. İşçinin saatlik bakım döngüsündeki temizlik, activeErasedAt değeri boş olan her tombstone’un aktif kopyalarını siler; activeDueAt yalnız uyarı eşiğidir. Yedek kopya en eski yedeğin süresi dolunca düşer: en eski yedek en çok 28 gün, sınır 30 gün. Yedekten dönüşte veri izole alana yüklenir, silme defteri yeniden uygulanır; defterde olan kaynak yeniden silinir, olmayanın erişimi açılır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-03d · State machine · Deletion lifecycle</title>
+<desc id="aciklama">A confirmed deletion writes a tombstone, sets activeDueAt to requestedAt + 24 hours, closes access immediately and invalidates summaries; repeating the deletion returns 204 in the same state. The purge in the worker's hourly maintenance loop deletes the active copies of every tombstone whose activeErasedAt is empty; activeDueAt is only a warning threshold. A backup copy drops when the oldest backup expires: the oldest backup is at most 28 days, the limit 30 days. On restore from backup, data is loaded into an isolated area and the deletion ledger is re-applied; a resource in the ledger is deleted again, one not in it regains access.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,84 +14,84 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-03d · DURUM MAKİNESİ</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Silme yaşam döngüsü</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-03d · STATE MACHINE</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Deletion lifecycle</text>
 <polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="16" y="92" width="1208" height="598" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="16,92 288,92 288,109 275,121 16,121" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="25" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">stm Deneme ya da özel referans</text>
+<text x="25" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">stm Attempt or own reference</text>
 <ellipse cx="40" cy="167" rx="8" ry="8" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="48,167 60,167" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="60" y="136" width="200" height="62" rx="14" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="160" y="160" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Etkin</text>
+<text x="160" y="160" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Active</text>
 <polyline points="60,172 260,172" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="70" y="188" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">GET → 200, oynatma açık</text>
+<text x="70" y="188" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">GET → 200, playback open</text>
 <polyline points="160,198 160,320" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="168" y="228" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">deleteAttempt ∨ deleteReference [onay]</text>
-<text x="168" y="246" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">/ tombstone yaz, activeDueAt :=</text>
-<text x="168" y="264" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">requestedAt + 24 h, erişimi kapat,</text>
-<text x="168" y="282" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">özetleri geçersizleştir</text>
+<text x="168" y="228" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">deleteAttempt ∨ deleteReference [confirmed]</text>
+<text x="168" y="246" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">/ write tombstone, activeDueAt :=</text>
+<text x="168" y="264" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">requestedAt + 24 h, close access,</text>
+<text x="168" y="282" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">invalidate summaries</text>
 <rect x="30" y="300" width="490" height="270" rx="14" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
-<rect x="48" y="274" width="82" height="26" rx="0" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="60" y="292" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Silinmiş</text>
+<rect x="48" y="274" width="78" height="26" rx="0" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="60" y="292" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Deleted</text>
 <rect x="60" y="320" width="210" height="98" rx="14" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
-<text x="165" y="344" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Erişim kapalı</text>
+<text x="165" y="344" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Access closed</text>
 <polyline points="60,356 270,356" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="70" y="372" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / akışları durdur</text>
+<text x="70" y="372" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / stop streams</text>
 <text x="70" y="390" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">GET → 404</text>
-<text x="70" y="408" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">at(activeDueAt) / uyarı üret</text>
+<text x="70" y="408" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">at(activeDueAt) / raise warning</text>
 <polyline points="270,338 300,338 300,372 270,372" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="308" y="352" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">delete tekrarı</text>
-<text x="308" y="370" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">/ 204, aynı sonuç</text>
+<text x="308" y="352" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">repeated delete</text>
+<text x="308" y="370" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">/ 204, same result</text>
 <polyline points="160,418 160,486" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="168" y="436" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">purge (saatlik) [activeErasedAt = null]</text>
-<text x="168" y="454" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">/ aktif kopyaları sil,</text>
+<text x="168" y="436" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">purge (hourly) [activeErasedAt = null]</text>
+<text x="168" y="454" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">/ delete active copies,</text>
 <text x="168" y="472" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">activeErasedAt := now</text>
 <rect x="50" y="486" width="230" height="62" rx="14" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="165" y="510" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Aktif kopyalar silindi</text>
+<text x="165" y="510" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Active copies deleted</text>
 <polyline points="50,522 280,522" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="60" y="538" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">yalnız yedekte kopya var</text>
+<text x="60" y="538" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">copies only in backup</text>
 <polyline points="160,548 160,636" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <text x="168" y="592" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">at(backupDueAt) / backupErasedAt := now</text>
-<text x="168" y="610" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{en eski yedek ≤ 28 gün (sınır 30 gün)}</text>
+<text x="168" y="610" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{oldest backup ≤ 28 days (limit 30 days)}</text>
 <rect x="60" y="636" width="210" height="36" rx="14" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="165" y="660" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Yedeklerden düştü</text>
+<text x="165" y="660" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Dropped from backups</text>
 <polyline points="270,654 288,654" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <ellipse cx="300" cy="654" rx="12" ry="12" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <ellipse cx="300" cy="654" rx="7" ry="7" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="640" y="300" width="570" height="250" rx="14" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
-<rect x="658" y="274" width="140" height="26" rx="0" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="670" y="292" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Yedekten dönüş</text>
+<rect x="658" y="274" width="174" height="26" rx="0" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="670" y="292" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Restore from backup</text>
 <ellipse cx="676" cy="411" rx="8" ry="8" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="684,411 700,411" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="700" y="380" width="210" height="62" rx="14" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="805" y="404" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">İzole alanda</text>
+<text x="805" y="404" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">In isolated area</text>
 <polyline points="700,416 910,416" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="710" y="432" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / yedeği izole yükle</text>
+<text x="710" y="432" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">entry / load backup isolated</text>
 <polyline points="910,398 960,398" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <rect x="960" y="330" width="236" height="80" rx="14" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="1078" y="354" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Defter uygulanıyor</text>
+<text x="1078" y="354" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Applying ledger</text>
 <polyline points="960,366 1196,366" fill="none" stroke="#344e6e" stroke-width="1.1" stroke-linecap="round"/>
-<text x="970" y="382" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">do / silme defterini uygula,</text>
-<text x="970" y="400" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">eski işleri ve nesneleri sil</text>
+<text x="970" y="382" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">do / apply deletion ledger,</text>
+<text x="970" y="400" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">delete old jobs and objects</text>
 <polyline points="1078,410 1078,486" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polygon points="1078,486 1092,500 1078,514 1064,500" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="1064,500 280,500" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="790" y="492" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[kaynak defterde] / kopyayı yeniden sil</text>
+<text x="790" y="492" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[source in ledger] / delete copy again</text>
 <polyline points="1092,500 1196,500 1196,160 260,160" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="720" y="152" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[defterde yok] / erişimi aç</text>
+<text x="720" y="152" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[not in ledger] / reopen access</text>
 <polyline points="260,184 600,184 600,345 640,345" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="430" y="176" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">restore(yedek)</text>
+<text x="430" y="176" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">restore(backup)</text>
 <polyline points="520,380 640,380" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="580" y="372" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">restore(yedek)</text>
+<text x="580" y="372" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">restore(backup)</text>
 <polygon points="640,204 1095,204 1110,219 1110,277 640,277" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="1095,204 1095,219 1110,219" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="652" y="227" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Geç analiz sonucu: publish [silindi] reddedilir (U03).</text>
-<text x="652" y="246" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Özel referans silinince bağlı karşılaştırma ve özet dayanakları</text>
-<text x="652" y="265" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">geri çekilir; denemenin kendi sesi açık kalır.</text>
+<text x="652" y="227" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Late analysis result: publish [deleted] is rejected (U03).</text>
+<text x="652" y="246" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">When an own reference is deleted, linked comparisons and summary</text>
+<text x="652" y="265" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">evidence are withdrawn; the attempt's own audio stays open.</text>
 <polygon points="640,588 1195,588 1210,603 1210,642 640,642" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="1195,588 1195,603 1210,603" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="652" y="611" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Silme defteri yedek kümesinin dışında, uzak hedefte yalnız ekleme yapılan</text>
-<text x="652" y="630" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">dosyadır. Erişim, defter uygulanmadan açılmaz.</text>
+<text x="652" y="611" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">The deletion ledger is an append-only file on a remote target,</text>
+<text x="652" y="630" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">outside the backup set. Access is not reopened before the ledger is applied.</text>
 </g>
 </svg>

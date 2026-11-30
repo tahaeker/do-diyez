@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1000" viewBox="0 0 940 1000" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">A15 · Test · Test piramidi ve kabul eşlemesi</title>
-<desc id="aciklama">Testler hızlı ve çok sayıdaki birim testlerinden insan gözlemine uzanan sekiz düzeyde kurulur. Her düzey kendi araçlarıyla çalışır ve KAB-01'den KAB-26'ya kadar her kabul ölçütü en az bir düzeye bağlanır; örneğin canlı gecikme KAB-03 başarım düzeneğinde, ses ölçüm doğruluğu KAB-11, 12 ve 13 işçi bileşen değerlendirmesinde sınanır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1000" viewBox="0 0 940 1000" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">A15 · Test · Test pyramid and acceptance mapping</title>
+<desc id="aciklama">Tests are built on eight levels, from fast and numerous unit tests up to human observation. Each level works with its own tools, and every acceptance criterion from KAB-01 to KAB-26 is tied to at least one level; for example, live latency is tested in the KAB-03 performance rig, and audio measurement accuracy (KAB-11, 12 and 13) in the worker component evaluation.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -15,59 +15,59 @@
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="940" height="1000" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
 <text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A15 · TEST</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Test piramidi ve kabul eşlemesi</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Test pyramid and acceptance mapping</text>
 <polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<text x="20" y="102" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">az, yavaş, pahalı ↑</text>
+<text x="20" y="102" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">few, slow, costly ↑</text>
 <polygon points="117.0,206 129.0,110 255.0,110 267.0,206" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="192" y="165.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Elle / insan</text>
+<text x="192" y="165.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Human</text>
 <rect x="390" y="110" width="530" height="96" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="406" y="140" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">KAB-07, 22, 23, 26</text>
-<text x="406" y="164" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">cihaz matrisi, 6 + 6 katılımcı, açıklama okuması, teslim kayıtları</text>
+<text x="406" y="164" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">device matrix, 6 + 6 participants, explanation reading, hand-over records</text>
 <polyline points="273,158.0 390,158.0" fill="none" stroke="#9aaabb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polygon points="104.0,312 116.0,216 268.0,216 280.0,312" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="192" y="271.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">İşletim</text>
+<text x="192" y="271.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Operations</text>
 <rect x="390" y="216" width="530" height="96" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="406" y="246" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">KAB-17, 24, 25</text>
-<text x="406" y="270" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">geri yükleme tatbikatı, şema karşılaştırması, alan adı duman testi</text>
+<text x="406" y="270" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">restore drill, schema comparison, domain-name smoke test</text>
 <polyline points="286,264.0 390,264.0" fill="none" stroke="#9aaabb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polygon points="91.0,418 103.0,322 281.0,322 293.0,418" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="192" y="377.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Başarım</text>
+<text x="192" y="377.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Performance</text>
 <rect x="390" y="322" width="530" height="96" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="406" y="352" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">KAB-03, 06</text>
-<text x="406" y="376" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">canlı gecikme düzeneği (ekran yakalama), oynatma kayması ölçümü</text>
+<text x="406" y="376" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">live latency rig (screen capture), playback drift measurement</text>
 <polyline points="299,370.0 390,370.0" fill="none" stroke="#9aaabb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polygon points="78.0,524 90.0,428 294.0,428 306.0,524" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="192" y="483.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Uçtan uca UI</text>
+<text x="192" y="483.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">End-to-end UI</text>
 <rect x="390" y="428" width="530" height="96" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="406" y="458" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">KAB-01, 02, 06, 08, 10, 21</text>
 <text x="406" y="482" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Playwright + axe-core; Chromium, WebKit</text>
 <polyline points="312,476.0 390,476.0" fill="none" stroke="#9aaabb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polygon points="65.0,630 77.0,534 307.0,534 319.0,630" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="192" y="589.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">İşçi bileşeni</text>
+<text x="192" y="589.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Worker component</text>
 <rect x="390" y="534" width="530" height="96" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="406" y="564" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">KAB-04, 05, 11, 12, 13</text>
-<text x="406" y="588" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">eval düzeneği, mir_eval, etiketli kapalı setler</text>
+<text x="406" y="588" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">eval harness, mir_eval, labelled closed sets</text>
 <polyline points="325,582.0 390,582.0" fill="none" stroke="#9aaabb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polygon points="52.0,736 64.0,640 320.0,640 332.0,736" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="192" y="695.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Sözleşme</text>
+<text x="192" y="695.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Contract</text>
 <rect x="390" y="640" width="530" height="96" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="406" y="670" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">KAB-16</text>
 <text x="406" y="694" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Spectral, oasdiff, Schemathesis</text>
 <polyline points="338,688.0 390,688.0" fill="none" stroke="#9aaabb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polygon points="39.0,842 51.0,746 333.0,746 345.0,842" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="192" y="801.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Bütünleşme</text>
+<text x="192" y="801.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Integration</text>
 <rect x="390" y="746" width="530" height="96" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="406" y="776" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">KAB-02, 09, 14, 15, 18, 19, 20</text>
-<text x="406" y="800" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">pytest + gerçek PostgreSQL 18; kuyruk kirası, Idempotency-Key, sahte</text>
+<text x="406" y="800" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">pytest + real PostgreSQL 18; queue lease, Idempotency-Key, fake</text>
 <text x="406" y="820" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Anthropic</text>
 <polyline points="351,794.0 390,794.0" fill="none" stroke="#9aaabb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="7 5"/>
 <polygon points="26.0,948 38.0,852 346.0,852 358.0,948" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="192" y="907.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Birim</text>
+<text x="192" y="907.0" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Unit</text>
 <rect x="390" y="852" width="530" height="96" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="406" y="882" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">kuralları besler</text>
-<text x="406" y="906" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">pytest + Hypothesis, vitest; aralık [startMs, endMs), sent, eğilim kuralları</text>
+<text x="406" y="882" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">feeds the rules</text>
+<text x="406" y="906" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">pytest + Hypothesis, vitest; interval [startMs, endMs), semitone, trend rules</text>
 <polyline points="364,900.0 390,900.0" fill="none" stroke="#9aaabb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="7 5"/>
-<text x="20" y="974" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">çok, hızlı, ucuz ↓</text>
-<text x="390" y="974" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Her KAB en az bir düzeyde; ayrıntılı eşleme iş planındaki KAB tablosundadır.</text>
+<text x="20" y="974" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">many, fast, cheap ↓</text>
+<text x="390" y="974" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Each KAB is covered at least once; see the KAB table in the work plan.</text>
 </g>
 </svg>

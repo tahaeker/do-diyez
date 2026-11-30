@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1180" viewBox="0 0 900 1180" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-04 · Sınıf · Kanıt çekirdeği: sahipten bulguya</title>
-<desc id="aciklama">Bir hesabın sıfır veya daha çok denemesi vardır; her deneme bir özgün sesi ve sıfır veya daha çok analiz sürümünü bileşim olarak taşır. Analiz sürümü kanıt aralıklarını, aralık ölçümleri, ölçüm en çok bir bulguyu taşır. Kısıtlar yarı açık aralığı, zincir boyunca aynı sahibi, kira ile işleniyor durumunun birlikteliğini ve birimin ölçü koduna bağlılığını yazar.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1180" viewBox="0 0 900 1180" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">UML-04 · Class · Evidence core: from owner to finding</title>
+<desc id="aciklama">An account has zero or more attempts; each attempt owns one original audio and zero or more analysis versions by composition. An analysis version owns evidence windows, windows own measurements, and a measurement has at most one finding. Constraints state the half-open interval, the same owner along the chain, the coupling of lease and processing state, and the unit's dependence on the metric code.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -17,8 +17,8 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="900" height="1180" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-04 · SINIF</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kanıt çekirdeği: sahipten bulguya</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-04 · CLASS</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Evidence core: from owner to finding</text>
 <polyline points="25,77 875,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
 <rect x="20" y="100" width="250" height="152" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="145" y="126" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Account</text>
@@ -41,7 +41,7 @@
 <text x="390" y="258" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ isActive(now: Instant): Boolean</text>
 <polyline points="380,267 650,267" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
 <text x="390" y="285" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ expiresAt ≤ createdAt + 30 d }</text>
-<text x="390" y="304" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ boşta sınır: lastSeenAt + 7 d }</text>
+<text x="390" y="304" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ idle limit: lastSeenAt + 7 d }</text>
 <rect x="720" y="100" width="160" height="140" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="800" y="121" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«enumeration»</text>
 <text x="800" y="145" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">GapReason</text>
@@ -50,7 +50,7 @@
 <text x="730" y="193" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">instrumental</text>
 <text x="730" y="212" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">vocal_uncertain</text>
 <text x="730" y="231" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">unaligned</text>
-<text x="800.0" y="262" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">iz parçalarında · 04b</text>
+<text x="800.0" y="262" font-size="14" font-weight="400" text-anchor="middle" fill="#4a5f76">in track segments · 04b</text>
 <rect x="720" y="320" width="160" height="95" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="800" y="346" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">Goal</text>
 <polyline points="720,357 880,357" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
@@ -99,7 +99,7 @@
 <text x="360" y="736" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ 0 ≤ startMs &lt; endMs ≤ attemptDurationMs }</text>
 <text x="360" y="755" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ state = processing ⇔ leaseToken ≠ null }</text>
 <text x="360" y="774" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ state = failed ⇔ errorCode ≠ null }</text>
-<text x="360" y="793" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ (attempt, version) benzersiz }</text>
+<text x="360" y="793" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ (attempt, version) unique }</text>
 <rect x="20" y="860" width="240" height="232" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="140" y="886" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">EvidenceWindow</text>
 <polyline points="20,897 260,897" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
@@ -137,7 +137,7 @@
 <polyline points="690,962 880,962" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
 <text x="700" y="980" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">+ render(): Text</text>
 <polyline points="690,989 880,989" fill="none" stroke="#344e6e" stroke-width="1" stroke-linecap="round"/>
-<text x="700" y="1007" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ measurement benzersiz }</text>
+<text x="700" y="1007" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{ measurement unique }</text>
 <rect x="720" y="475" width="160" height="159" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <text x="800" y="496" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">«enumeration»</text>
 <text x="800" y="520" font-size="18" font-weight="700" text-anchor="middle" fill="#192c42">WorkState</text>
@@ -195,8 +195,8 @@
 <text x="682" y="937.64" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">finding</text>
 <polygon points="20,1100 865,1100 880,1115 880,1173 20,1173" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
 <polyline points="865,1100 865,1115 880,1115" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="32" y="1123" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Aralıklar [startMs, endMs) yarı açıktır: contains(ms) ⇔ startMs ≤ ms &lt; endMs.</text>
-<text x="32" y="1142" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Analysis.attemptDurationMs = attempt.audio.durationMs; zincirdeki her ownerId aynı hesaptır.</text>
+<text x="32" y="1123" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Intervals [startMs, endMs) are half-open: contains(ms) ⇔ startMs ≤ ms &lt; endMs.</text>
+<text x="32" y="1142" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Analysis.attemptDurationMs = attempt.audio.durationMs; every ownerId in the chain is the same account.</text>
 <text x="32" y="1161" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">unitOf: pitch_hz → Hz · pitch_deviation → cent · transition_delay, pause_duration → ms · speech_rate → syllables/s</text>
 </g>
 </svg>

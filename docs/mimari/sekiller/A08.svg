@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1100" viewBox="0 0 940 1100" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">A08 · Dağıtım · Docker Compose topolojisi: tek VPS</title>
-<desc id="aciklama">Tek Hetzner VPS üzerinde Docker Compose üç ağ kurar: edge ağında Caddy, API ve Grafana; dışa kapalı internal ağında API, işçi, PostgreSQL, Garage, yedek işi ve izleme yığını; dış bağlantı için egress ağında API (yalnız Anthropic), Grafana ve yedek işi bulunur. Dışarıya yalnız Caddy'nin 80 ve 443 portları açıktır; staging aynı makinede ayrı compose projesi, ağ ve birimlerle çalışır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1100" viewBox="0 0 940 1100" role="img" aria-labelledby="baslik aciklama" xml:lang="en">
+<title id="baslik">A08 · Deployment · Docker Compose topology: single VPS</title>
+<desc id="aciklama">On a single Hetzner VPS, Docker Compose sets up three networks: the edge network holds Caddy, the API and Grafana; the internal network, closed to the outside, holds the API, worker, PostgreSQL, Garage, backup job and monitoring stack; the egress network for external connections holds the API (Anthropic only), Grafana and the backup job. Only Caddy's ports 80 and 443 are open to the outside; staging runs on the same machine as a separate compose project with its own network and volumes.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -14,109 +14,109 @@
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
 <rect x="0" y="0" width="940" height="1100" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
-<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A08 · DAĞITIM</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Docker Compose topolojisi: tek VPS</text>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A08 · DEPLOYMENT</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Docker Compose topology: single VPS</text>
 <polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<text x="918" y="106" font-size="15" font-weight="700" text-anchor="end" fill="#192c42">İnternet: HTTPS 443, HTTP 80 → 443</text>
+<text x="918" y="106" font-size="15" font-weight="700" text-anchor="end" fill="#192c42">Internet: HTTPS 443, HTTP 80 → 443</text>
 <polygon points="20,134 34,120 919,120 905,134" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <polygon points="905,134 919,120 919,1072 905,1086" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <rect x="20" y="134" width="885" height="952" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="32" y="156" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">«device»</text>
-<text x="32" y="178" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Hetzner Cloud CPX42 · 8 vCPU (paylaşımlı) / 16 GB · Ubuntu 26.04 LTS · Finlandiya</text>
-<text x="32" y="200" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">UFW: 22/tcp yalnız anahtar · 80/tcp · 443/tcp+udp · diğerleri kapalı · Docker Engine 29, Compose v5</text>
-<text x="32" y="228" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Compose projesi: vocalscope</text>
+<text x="32" y="178" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Hetzner Cloud CPX42 · 8 vCPU (shared) / 16 GB · Ubuntu 26.04 LTS · Finland</text>
+<text x="32" y="200" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">UFW: 22/tcp key only · 80/tcp · 443/tcp+udp · others closed · Docker Engine 29, Compose v5</text>
+<text x="32" y="228" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">Compose project: vocalscope</text>
 <rect x="620" y="244" width="260" height="126" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="750" y="266.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">caddy</text>
 <text x="750" y="290.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[caddy:2.11 + ratelimit]</text>
-<text x="632" y="314.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• yayımlı: 80, 443/tcp, 443/udp</text>
-<text x="632" y="334.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• birim: caddy_data, web_dist (ro)</text>
-<text x="632" y="354.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• &lt;alan-adı&gt;, ops.&lt;alan-adı&gt;</text>
+<text x="632" y="314.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• published: 80, 443/tcp, 443/udp</text>
+<text x="632" y="334.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• vol: caddy_data, web_dist (ro)</text>
+<text x="632" y="354.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• &lt;domain&gt;, ops.&lt;domain&gt;</text>
 <polyline points="820,114 820,244" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
 <polyline points="40,404 880,404" fill="none" stroke="#344e6e" stroke-width="4" stroke-linecap="round"/>
-<text x="48" y="394" font-size="15" font-weight="700" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">ağ: edge</text>
+<text x="48" y="394" font-size="15" font-weight="700" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">network: edge</text>
 <polyline points="40,640 880,640" fill="none" stroke="#344e6e" stroke-width="4" stroke-linecap="round"/>
-<text x="48" y="630" font-size="15" font-weight="700" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">ağ: internal (internal: true)</text>
+<text x="48" y="630" font-size="15" font-weight="700" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">network: internal (internal: true)</text>
 <polyline points="30,852 900,852" fill="none" stroke="#9b3a2f" stroke-width="4" stroke-linecap="round"/>
-<text x="48" y="842" font-size="15" font-weight="700" text-anchor="start" fill="#9b3a2f" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">ağ: egress (dışa HTTPS, SFTP)</text>
+<text x="48" y="842" font-size="15" font-weight="700" text-anchor="start" fill="#9b3a2f" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">network: egress (outbound HTTPS, SFTP)</text>
 <polyline points="750,370 750,404" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
 <rect x="40" y="436" width="250" height="172" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="165" y="458.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">api</text>
 <text x="165" y="482.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[ghcr.io/…/api@sha256]</text>
-<text x="52" y="506.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• iç port 8000, yayımlanmaz</text>
-<text x="52" y="526.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• sağlık: GET /healthz</text>
-<text x="52" y="546.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• birim: ledger (yalnız ekleme)</text>
-<text x="52" y="566.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• egress: yalnız Anthropic HTTPS</text>
-<text x="52" y="586.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• depends_on: migrate tamam</text>
+<text x="52" y="506.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• internal port 8000, not</text>
+<text x="52" y="526.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   published</text>
+<text x="52" y="546.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• health: GET /healthz</text>
+<text x="52" y="566.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• volume: ledger (append-only)</text>
+<text x="52" y="586.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• egress: Anthropic HTTPS only</text>
+<text x="52" y="606.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• depends_on: migrate done</text>
 <polyline points="165,404 165,436" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
 <polyline points="165,608 165,640" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
 <polyline points="40,590 30,590 30,852" fill="none" stroke="#9b3a2f" stroke-width="2" stroke-linecap="round"/>
 <rect x="310" y="436" width="200" height="172" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
 <text x="410" y="458.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">migrate</text>
-<text x="410" y="482.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[api imajı, tek sefer]</text>
+<text x="410" y="482.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[api image, one-shot]</text>
 <text x="322" y="506.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• alembic upgrade head</text>
 <text x="322" y="526.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• restart: "no"</text>
-<text x="322" y="546.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• dağıtımda önce çalışır</text>
+<text x="322" y="546.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• runs first on deploy</text>
 <polyline points="410,608 410,640" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
 <rect x="525" y="418" width="365" height="214" rx="10" fill="none" stroke="#4a5f76" stroke-width="1.6" stroke-dasharray="8 6"/>
-<text x="539" y="442" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">profil: ops</text>
+<text x="539" y="442" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">profile: ops</text>
 <rect x="538" y="450" width="160" height="84" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="618" y="472.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">prometheus</text>
 <text x="618" y="496.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[prometheus v3]</text>
-<text x="550" y="520.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• prom_data, 15 g</text>
+<text x="550" y="520.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• prom_data, 15 d</text>
 <rect x="715" y="450" width="160" height="84" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="795" y="472.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">grafana</text>
 <text x="795" y="496.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[grafana]</text>
-<text x="727" y="520.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• giriş zorunlu</text>
+<text x="727" y="520.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• login required</text>
 <rect x="538" y="542" width="160" height="84" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="618" y="564.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">loki</text>
 <text x="618" y="588.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[loki 3.x]</text>
-<text x="550" y="612.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• loki_data, 14 g</text>
+<text x="550" y="612.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• loki_data, 14 d</text>
 <rect x="715" y="542" width="160" height="84" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
 <text x="795" y="564.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">alloy</text>
 <text x="795" y="588.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[grafana/alloy]</text>
-<text x="727" y="612.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• günlük + OTLP</text>
+<text x="727" y="612.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• logs + OTLP</text>
 <polyline points="745,404 745,450" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
 <polyline points="707,632 707,640" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
 <polyline points="875,480 900,480 900,852" fill="none" stroke="#9b3a2f" stroke-width="2" stroke-linecap="round"/>
 <rect x="46" y="676" width="196" height="150" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="144" y="698.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">worker</text>
 <text x="144" y="722.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[ghcr.io/…/worker@sha256]</text>
-<text x="58" y="746.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• port yok</text>
-<text x="58" y="766.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• sınır: 4 CPU, 6 GB</text>
-<text x="58" y="786.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• sağlık: heartbeat &lt; 60 s</text>
+<text x="58" y="746.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• no ports</text>
+<text x="58" y="766.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• limit: 4 CPU, 6 GB</text>
+<text x="58" y="786.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• health: heartbeat &lt; 60 s</text>
 <polyline points="144,640 144,676" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
 <rect x="257" y="676" width="196" height="150" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="355" y="698.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">postgres</text>
 <text x="355" y="722.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[postgres:18]</text>
-<text x="269" y="746.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• 5432 yalnız internal</text>
-<text x="269" y="766.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• birim: pg_data</text>
-<text x="269" y="786.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• sağlık: pg_isready</text>
+<text x="269" y="746.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• 5432 internal only</text>
+<text x="269" y="766.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• volume: pg_data</text>
+<text x="269" y="786.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• health: pg_isready</text>
 <polyline points="355,640 355,676" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
 <rect x="468" y="676" width="196" height="150" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="566" y="698.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">garage</text>
 <text x="566" y="722.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[dxflrs/garage:v2]</text>
-<text x="480" y="746.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• S3 3900 yalnız internal</text>
-<text x="480" y="766.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• birim: garage_meta,</text>
+<text x="480" y="746.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• S3 3900 internal only</text>
+<text x="480" y="766.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• volume: garage_meta,</text>
 <text x="480" y="786.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   garage_data</text>
-<text x="480" y="806.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• sağlık: :3903/health</text>
+<text x="480" y="806.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• health: :3903/health</text>
 <polyline points="566,640 566,676" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
 <rect x="679" y="676" width="196" height="150" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
 <text x="777" y="698.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">backup</text>
 <text x="777" y="722.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[pgBackRest + restic]</text>
-<text x="691" y="746.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• supercronic</text>
-<text x="691" y="766.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   zamanlayıcı</text>
-<text x="691" y="786.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• birim: ledger (ro)</text>
-<text x="691" y="806.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• egress: SFTP :23</text>
+<text x="691" y="746.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• supercronic scheduler</text>
+<text x="691" y="766.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• volume: ledger (ro)</text>
+<text x="691" y="786.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• egress: SFTP :23</text>
 <polyline points="777,640 777,676" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
 <polyline points="777,826 777,852" fill="none" stroke="#9b3a2f" stroke-width="2" stroke-linecap="round"/>
-<text x="40" y="884" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">worker: saatlik bakım döngüsü (temizlik + zaman aşımı süpürücüsü); ops profili ayrıca node- ve postgres-exporter içerir.</text>
-<text x="40" y="906" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">api silme defterine (deletion-ledger.jsonl) ekler; backup aynı birimi salt okunur bağlar ve uzak depoya gönderir.</text>
-<text x="40" y="928" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Konteynerler root olmayan kullanıcıyla ve salt okunur kök dosya sistemiyle çalışır; birimler adlandırılmış Docker birimleridir.</text>
+<text x="40" y="884" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">worker: hourly maintenance loop (cleanup + timeout sweeper); the ops profile also includes node- and postgres-exporter.</text>
+<text x="40" y="906" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">api appends to the deletion ledger (deletion-ledger.jsonl); backup mounts it read-only and uploads it.</text>
+<text x="40" y="928" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Containers run as a non-root user with a read-only root filesystem; volumes are named Docker volumes.</text>
 <rect x="40" y="950" width="850" height="124" rx="8" fill="#f4f8fd" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
-<text x="465" y="974.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Compose projesi: vocalscope-staging</text>
-<text x="465" y="998.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[staging.&lt;alan-adı&gt;]</text>
-<text x="52" y="1022.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• aynı imaj özetleri; ağlar stg_edge, stg_internal, stg_egress; birimler stg_pg_data, stg_garage_data</text>
-<text x="52" y="1042.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Caddy stg_edge ağına da bağlıdır ve staging.&lt;alan-adı&gt; isteklerini staging API'sine iletir</text>
-<text x="52" y="1062.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• ops profili yok; işçi sınırı 1 CPU, 2 GB; yalnız sentetik veri</text>
+<text x="465" y="974.16" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Compose project: vocalscope-staging</text>
+<text x="465" y="998.16" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[staging.&lt;domain&gt;]</text>
+<text x="52" y="1022.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• same image digests; networks stg_edge, stg_internal, stg_egress; volumes stg_pg_data, stg_garage_data</text>
+<text x="52" y="1042.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• Caddy is also attached to the stg_edge network and forwards staging.&lt;domain&gt; requests to the staging API</text>
+<text x="52" y="1062.16" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• no ops profile; worker limit 1 CPU, 2 GB; synthetic data only</text>
 </g>
 </svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-03 aciklama-03">
-  <title id="baslik-03">İncelemem hangi durumda?</title>
-  <desc id="aciklama-03">İnceleme istediğinde kaydın sıraya girer ve hazırlanır. Üç olası sonuç vardır. Hazırsa bulgu açılır, ölçüm yetersizse bu durum belirtilir, başarısızsa da yeniden inceleme istenebilir. Saklanmış denemenin sesi üç durumda da dinlenebilir.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="en" xml:lang="en" aria-labelledby="baslik-03 aciklama-03">
+  <title id="baslik-03">What is the state of my review?</title>
+  <desc id="aciklama-03">When you request a review, your recording is queued and prepared. There are three possible outcomes. If ready, the finding opens; if the measurement is insufficient, this is stated; if it failed, you can request a new review. The stored attempt's audio can be played in all three states.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}
@@ -26,15 +26,15 @@
     <pattern id="p03" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V9" stroke="#a68257" stroke-width="2" opacity=".62"/></pattern>
   </defs>
 <rect x="0" y="0" width="800" height="460" rx="21" class="base"/>
-<text x="42" y="59" class="heading" text-anchor="start">İncelemem hangi durumda?</text>
+<text x="42" y="59" class="heading" text-anchor="start">What is the state of my review?</text>
 <g id="03-hazirlik">
 <rect x="148" y="100" width="214" height="60" rx="30" class="surface"/>
 <path transform="translate(165 115) scale(1.1)" d="M6 3h12M6 21h12M7 3c0 5 1 6 5 9-4 3-5 4-5 9M17 3c0 5-1 6-5 9 4 3 5 4 5 9" class="tealLine"/>
-<text x="199" y="138" class="label" text-anchor="start">Sırada bekliyor</text>
+<text x="199" y="138" class="label" text-anchor="start">Queued</text>
 <path d="M374 130L410 130" class="line" marker-end="url(#a03)"/>
 <rect x="422" y="100" width="214" height="60" rx="30" class="tealWash"/>
 <path transform="translate(442 115) scale(1.1)" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm0 4v5l3 2" class="tealLine"/>
-<text x="479" y="138" class="label" text-anchor="start">Hazırlanıyor</text>
+<text x="479" y="138" class="label" text-anchor="start">Preparing</text>
 </g>
 <g id="03-sonuclar">
 <path d="M528 160v35H146v27" class="line" marker-end="url(#a03)"/>
@@ -43,22 +43,22 @@
 <rect x="42" y="233" width="208" height="111" rx="13" class="surface"/>
 <circle cx="76" cy="266" r="18" class="tealWash"/>
 <path transform="translate(66 255) scale(0.85)" d="M5 12l4 4 10-10" class="tealLine"/>
-<text x="105" y="274" class="label teal" text-anchor="start">Hazır</text>
-<text x="63" y="319" class="body" text-anchor="start">Bulguyu aç</text>
+<text x="105" y="274" class="label teal" text-anchor="start">Ready</text>
+<text x="63" y="319" class="body" text-anchor="start">Open finding</text>
 <rect x="296" y="233" width="208" height="111" rx="13" class="surface"/>
 <circle cx="329" cy="266" r="18" class="goldWash"/>
 <path transform="translate(320 257) scale(0.75)" d="M12 7v6m0 4v.2M3.5 19 11 4.2a1.1 1.1 0 0 1 2 0L20.5 19a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z" class="goldLine"/>
-<text x="353" y="273" class="strong gold" text-anchor="start">Ölçüm yetersiz</text>
-<text x="315" y="319" class="body" text-anchor="start">Aralığı dinle</text>
+<text x="353" y="273" class="strong gold" text-anchor="start">Insufficient</text>
+<text x="315" y="319" class="body" text-anchor="start">Listen to interval</text>
 <rect x="550" y="233" width="208" height="111" rx="13" class="surface"/>
 <circle cx="584" cy="266" r="18" class="plumWash"/>
 <path transform="translate(574 256) scale(0.86)" d="M6 6l12 12M18 6 6 18" class="plumLine"/>
-<text x="613" y="274" class="label plum" text-anchor="start">Başarısız</text>
-<text x="571" y="319" class="body" text-anchor="start">Yeniden incele</text>
+<text x="613" y="274" class="label plum" text-anchor="start">Failed</text>
+<text x="571" y="319" class="body" text-anchor="start">Review again</text>
 </g>
 <g id="03-her-durumda">
 <rect x="42" y="365" width="716" height="59" rx="12" class="dark"/>
 <path class="waveWhite" d="M59 393.6v2.8 M63.1 391.6v6.8 M67.3 392.8v4.4 M71.4 389.7v10.6 M75.6 385.9v18.2 M79.7 389.8v10.4 M83.9 383.9v22.2 M88 382.4v25.2 M92.2 389v12 M96.3 390.7v8.6 M100.5 388v14 M104.6 383.4v23.2 M108.8 381v28 M112.9 385.9v18.2 M117.1 390.9v8.2 M121.2 389.5v11 M125.4 386.6v16.8 M129.5 383.5v23 M133.7 389.5v11 M137.8 393.2v3.6 M142 390v10 M146.1 387.2v15.6 M150.3 384.5v21 M154.4 389.4v11.2 M158.6 392.5v5 M162.7 391.6v6.8 M166.9 392.6v4.8 M171 393.3v3.4"/>
-<text x="195" y="402" class="label inverse" text-anchor="start">Sakladığın ses üç durumda da dinlenebilir.</text>
+<text x="195" y="402" class="label inverse" text-anchor="start">Your stored audio plays in all three states.</text>
 </g>
 </svg>
