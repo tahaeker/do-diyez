@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="576" viewBox="0 0 880 576" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-15 · Zamanlama · Canlı sunum ve kayıt oynatma süreleri</title>
-<desc id="aciklama">Canlı ölçüm aynı monoton saatte ses olayının ilk örneğinden ilk görünür kareye kadar geçen süreyi izler. Çizimde 240 ms temsili tek olaydır. Kabulde her profil ve çalışma biçiminde p95 en fazla 300 ms’dir. Oynatma ayrı dosya saatinde etiket ile açılan ilk örneği karşılaştırır. Örnek hata 80 ms, geçiş farkı +220 ms’dir.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-15 · Zamanlama · Canlı iz gecikmesi ve oynatma isabeti</title>
+<desc id="aciklama">Üst çerçevede tek bir ses olayının ilk örneğinden ekranda görünen iz noktasına kadar giriş tamponu, 42,7 ms perde penceresi, hesap, rAF ve sunum sürelerinin toplamı yaklaşık 120 ms'dir; kabul ölçütü bu tek örnek değil, her profilde en az 100 olayda p95 ≤ 300 ms'dir. Alt çerçevede D1 dosya saatinde 24000 ms etiketi 24080 ms'de açılır; 80 ms sapma 150 ms sınırının içindedir ve +220 ms nota geçişi farkından ayrıdır.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -11,45 +11,129 @@
   <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
   </marker>
+  <marker id="ok_bas" viewBox="0 0 12 12" refX="1" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 11 1 L 1 6 L 11 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
-<rect x="0" y="0" width="880" height="576" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
 <text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-15 · ZAMANLAMA</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Canlı sunum ve kayıt oynatma süreleri</text>
-<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<rect x="24" y="96" width="831" height="290" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
-<polygon points="24,96 248,96 248,113 235,125 24,125" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="33" y="117" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Canlı iz · tek olay örneği</text>
-<text x="43" y="152" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Aynı monoton saat (ms)</text>
-<polyline points="238,163 238,320" fill="none" stroke="#8494a8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="7 5"/>
-<text x="238" y="336" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42">0</text>
-<polyline points="410,163 410,320" fill="none" stroke="#8494a8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="7 5"/>
-<text x="410" y="336" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42">90</text>
-<polyline points="697,163 697,320" fill="none" stroke="#8494a8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="7 5"/>
-<text x="697" y="336" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42">240</text>
-<polyline points="812,163 812,320" fill="none" stroke="#8494a8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="7 5"/>
-<text x="812" y="336" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42">300</text>
-<text x="42" y="200" font-size="18" font-weight="700" text-anchor="start" fill="#192c42">Mikrofon</text>
-<polyline points="182,202 238,202 238,181 812,181" fill="none" stroke="#166b68" stroke-width="2.6" stroke-linecap="round"/>
-<ellipse cx="238" cy="181" rx="4" ry="4" fill="#166b68" stroke="#344e6e" stroke-width="1.7"/>
-<text x="248" y="174" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">İlk örnek alındı</text>
-<text x="42" y="249" font-size="18" font-weight="700" text-anchor="start" fill="#192c42">Yerel ölçüm</text>
-<polyline points="182,251 410,251 410,230 812,230" fill="none" stroke="#166b68" stroke-width="2.6" stroke-linecap="round"/>
-<ellipse cx="410" cy="230" rx="4" ry="4" fill="#166b68" stroke="#344e6e" stroke-width="1.7"/>
-<text x="420" y="223" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">Ölçüm geçerli</text>
-<text x="42" y="298" font-size="18" font-weight="700" text-anchor="start" fill="#192c42">Ekran</text>
-<polyline points="182,300 697,300 697,279 812,279" fill="none" stroke="#166b68" stroke-width="2.6" stroke-linecap="round"/>
-<ellipse cx="697" cy="279" rx="4" ry="4" fill="#166b68" stroke="#344e6e" stroke-width="1.7"/>
-<text x="707" y="272" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">İlk kare görünür</text>
-<polyline points="182,317 823,317" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<polyline points="238,357 238,349 697,349 697,357" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="468" y="371" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">240 ms · tek örnek gecikmesi</text>
-<text x="32" y="414" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">KAB-03 · Her masaüstü profili ve çalışma biçiminde en az 100 olay, p95 ≤ 300 ms.</text>
-<text x="32" y="437" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">Görünmeyen elverişli olayın gecikmesi sonsuz sayılır.</text>
-<polygon points="25,453 840,453 855,468 855,537 25,537" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="840,453 840,468 855,468" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="37" y="478" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">KAB-06 · Dosya saati örneği: D1 etiketi 24000 ms, ilk oynatılan örnek 24080 ms.</text>
-<text x="37" y="501" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">|24080 − 24000| = 80 ms. Olayların en az %95’inde mutlak hata ≤ 150 ms.</text>
-<text x="37" y="524" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">Örnekteki +220 ms, iki kaynak arasındaki yerel nota geçiş farkıdır.</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Canlı iz gecikmesi ve oynatma isabeti</text>
+<polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="18" y="90" width="1204" height="408" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="18,90 278,90 278,107 265,119 18,119" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="27" y="111" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Canlı iz · tek olay örneği</text>
+<text x="36" y="144" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Mikrofon</text>
+<text x="36" y="162" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">ses girişi</text>
+<text x="350" y="145" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">ses olayı</text>
+<text x="350" y="163" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">sessiz</text>
+<polyline points="360,158 400,158 400,140 1195,140" fill="none" stroke="#166b68" stroke-width="2.6" stroke-linecap="round"/>
+<text x="36" y="202" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">AudioWorklet</text>
+<text x="36" y="220" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">128 kare kuantum</text>
+<text x="350" y="203" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">tamponlar</text>
+<text x="350" y="221" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">boşta</text>
+<polyline points="360,216 400,216 400,198 453,198 453,216 1195,216" fill="none" stroke="#166b68" stroke-width="2.6" stroke-linecap="round"/>
+<polyline points="30,168 1210,168" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<text x="36" y="260" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">PitchWorker</text>
+<text x="36" y="278" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">2048 örnek · 48 kHz</text>
+<text x="350" y="261" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">hesaplar</text>
+<text x="350" y="279" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">pencere dolar</text>
+<text x="350" y="297" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">boşta</text>
+<polyline points="360,292 453,292 453,274 566.15,274 566.15,256 579.4,256 579.4,292 1195,292" fill="none" stroke="#166b68" stroke-width="2.6" stroke-linecap="round"/>
+<polyline points="30,226 1210,226" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<text x="36" y="336" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">TraceRenderer</text>
+<text x="36" y="354" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">rAF ile çizer</text>
+<text x="350" y="337" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">çizer</text>
+<text x="350" y="355" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">kareyi bekler</text>
+<polyline points="360,350 623.66,350 623.66,332 634.26,332 634.26,350 1195,350" fill="none" stroke="#166b68" stroke-width="2.6" stroke-linecap="round"/>
+<polyline points="30,302 1210,302" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<text x="36" y="394" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Ekran</text>
+<text x="36" y="412" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">compositor</text>
+<text x="350" y="395" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">iz görünür</text>
+<text x="350" y="413" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">sunum bekler</text>
+<text x="350" y="431" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">eski kare</text>
+<polyline points="360,426 623.66,426 623.66,408 711.11,408 711.11,390 1195,390" fill="none" stroke="#166b68" stroke-width="2.6" stroke-linecap="round"/>
+<polyline points="30,360 1210,360" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<polyline points="400,128 400,448" fill="none" stroke="#8494a8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="711.11,128 711.11,448" fill="none" stroke="#8494a8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="1195,128 1195,448" fill="none" stroke="#9b3a2f" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="453,216 453,270" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="579.4,292 579.4,346" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="634.26,350 634.26,404" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="400,179 400,189" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="453,179 453,189" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="400,184 453,184" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-start="url(#ok_bas)" marker-end="url(#ok)"/>
+<text x="461" y="189" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{≈ 20 ms giriş tamponu}</text>
+<polyline points="453,237 453,247" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="566.15,237 566.15,247" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="453,242 566.15,242" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-start="url(#ok_bas)" marker-end="url(#ok)"/>
+<text x="445" y="247" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{42,7 ms}</text>
+<polyline points="566.15,237 566.15,247" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="579.4,237 579.4,247" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="566.15,242 579.4,242" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round"/>
+<text x="587.4" y="247" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{&lt; 5 ms hesap}</text>
+<polyline points="579.4,309 579.4,319" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="623.66,309 623.66,319" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="579.4,314 623.66,314" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-start="url(#ok_bas)" marker-end="url(#ok)"/>
+<text x="631.66" y="319" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{≤ 16,7 ms rAF bekleme}</text>
+<polyline points="623.66,371 623.66,381" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="711.11,371 711.11,381" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="623.66,376 711.11,376" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-start="url(#ok_bas)" marker-end="url(#ok)"/>
+<text x="719.11" y="381" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{≈ 33 ms sunum}</text>
+<text x="1188" y="314" font-size="14" font-weight="400" text-anchor="end" fill="#9b3a2f" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{p95 ≤ 300 ms · her profilde ≥ 100 olay}</text>
+<text x="1188" y="332" font-size="14" font-weight="400" text-anchor="end" fill="#9b3a2f" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">KAB-03 · NFR-01 · ölçüt bu tek örnek değil</text>
+<polyline points="360,448 1205,448" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="400,444 400,452" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="400" y="468" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">0</text>
+<polyline points="453,444 453,452" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="453" y="468" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">20</text>
+<polyline points="566.15,444 566.15,452" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="566.15" y="468" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">62,7</text>
+<polyline points="623.66,444 623.66,452" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="623.66" y="468" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">84,4</text>
+<polyline points="711.11,444 711.11,452" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="711.11" y="468" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">117,4</text>
+<polyline points="930,444 930,452" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="930" y="468" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">200</text>
+<polyline points="1195,444 1195,452" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1195" y="468" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">300 ms</text>
+<polyline points="400,481 400,491" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="711.11,481 711.11,491" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="400,486 711.11,486" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-start="url(#ok_bas)" marker-end="url(#ok)"/>
+<text x="719.11" y="491" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{≈ 120 ms · tek olay örneği: 20 + 42,7 + 5 + 16,7 + 33 ≈ 117}</text>
+<rect x="18" y="506" width="1204" height="190" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="18,506 268,506 268,523 255,535 18,535" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="27" y="527" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Oynatma · D1 dosya saati</text>
+<text x="36" y="568" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">D1 etiketi</text>
+<text x="36" y="604" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">ClipPlayer çıkışı</text>
+<polygon points="360,550 712,550 718,563.0 712,576 360,576" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="718,563.0 724,550 1195,550 1195,576 724,576" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="370" y="568" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">etiket öncesi</text>
+<text x="732" y="568" font-size="14" font-weight="700" text-anchor="start" fill="#192c42">etiket: 24000 ms</text>
+<polygon points="360,586 839.2,586 845.2,599.0 839.2,612 360,612" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="845.2,599.0 851.2,586 1195,586 1195,612 851.2,612" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="370" y="604" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">sessiz</text>
+<text x="859.2" y="604" font-size="14" font-weight="700" text-anchor="start" fill="#192c42">çalıyor · ilk örnek 24080 ms</text>
+<polyline points="1067.8,544 1067.8,622" fill="none" stroke="#8494a8" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="7 5"/>
+<text x="1195" y="540" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">24220 ms: +220 ms nota geçişi farkı · ayrı ölçüm, oynatma hatası değil</text>
+<polyline points="360,626 1205,626" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="479.5,622 479.5,630" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="479.5" y="645" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">23850</text>
+<polyline points="718,622 718,630" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="715" y="645" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">24000</text>
+<polyline points="845.2,622 845.2,630" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="848.2" y="645" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">24080</text>
+<polyline points="956.5,622 956.5,630" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="956.5" y="645" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">24150</text>
+<polyline points="1067.8,622 1067.8,630" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1067.8" y="645" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">24220</text>
+<polyline points="718,659 718,669" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="845.2,659 845.2,669" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="718,664 845.2,664" fill="none" stroke="#344e6e" stroke-width="1.3" stroke-linecap="round" marker-start="url(#ok_bas)" marker-end="url(#ok)"/>
+<text x="710" y="669" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{|Δ| = 80 ms}</text>
+<polyline points="479.5,679 479.5,689" fill="none" stroke="#9b3a2f" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="956.5,679 956.5,689" fill="none" stroke="#9b3a2f" stroke-width="1.2" stroke-linecap="round"/>
+<polyline points="479.5,684 956.5,684" fill="none" stroke="#9b3a2f" stroke-width="1.3" stroke-linecap="round" marker-start="url(#ok_bas)" marker-end="url(#ok)"/>
+<text x="471.5" y="689" font-size="14" font-weight="400" text-anchor="end" fill="#9b3a2f" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">{|Δ| ≤ 150 ms, olayların ≥ %95'i} · KAB-06 · NFR-02</text>
 </g>
 </svg>

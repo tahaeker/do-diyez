@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="566" viewBox="0 0 880 566" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-01 · Kullanım durumu · Deneme sahibinin gerçekleştirdiği işler</title>
-<desc id="aciklama">Kayıt sahibi, masaüstünde kayıt ve canlı iz kullanır. Masaüstünde ve telefonda geçmişi, sonuçları ve kayıt kesitlerini açar. Geçerli eşlemede ayrı şarkı kesitini, geçerli ölçümde olgusal açıklamayı açabilir. İsteğe bağlı dış hizmet yalnız açıklamaya katılır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1166" viewBox="0 0 960 1166" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-01 · Kullanım durumu · Kim hangi cihazda ne yapar?</title>
+<desc id="aciklama">Ziyaretçi hesap açar ve oturum açar. Kayıt sahibi masaüstünde referans seçer, kayıt yapar ve denemeyi kaydeder; masaüstünde ve telefonda geçmişi, analizi, kesiti, A/B karşılaştırmayı, gelişim özetini ve silmeyi kullanır. Referans kesiti geçerli eşlemede, olgusal açıklama geçerli ölçümde «extend» ile Kesiti dinle durumuna eklenir. Dış açıklama hizmeti yalnız Açıklama üret durumuna, zamanlayıcı yalnız temizlik ve yedek işlerine katılır. Bütün özel işlemler Oturumu doğrula durumunu içerir.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -13,51 +13,132 @@
   </marker>
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
-<rect x="0" y="0" width="880" height="566" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="0" width="960" height="1166" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
 <text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-01 · KULLANIM DURUMU</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Deneme sahibinin gerçekleştirdiği işler</text>
-<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<rect x="155" y="95" width="563" height="402" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<text x="173" y="124" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">VocalScope</text>
-<polyline points="102,254 188,176" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="102,268 188,258" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="102,281 188,343" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="100,295 147,413 448,413 473,362" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="65,298 65,457 194,457" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="776,364 691,343" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="470,264 415,264" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<polyline points="552,317 537,303 415,282" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
-<ellipse cx="80" cy="231" rx="10" ry="10" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="80,241 80,273" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="60,254 100,254" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="63,295 80,273 97,295" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="80" y="319" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kayıt</text>
-<text x="80" y="340" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">sahibi</text>
-<ellipse cx="797" cy="339" rx="10" ry="10" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="797,349 797,381" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="777,362 817,362" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="780,403 797,381 814,403" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="797" y="427" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Dış açıklama</text>
-<text x="797" y="448" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">hizmeti</text>
-<ellipse cx="308" cy="176" rx="120" ry="27" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="308" y="182" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kayıt ve canlı iz</text>
-<ellipse cx="303" cy="258" rx="115" ry="30" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="303" y="264" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kendi sesini dinle</text>
-<ellipse cx="303" cy="343" rx="115" ry="29" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="303" y="349" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Geçmişi aç</text>
-<ellipse cx="310" cy="457" rx="116" ry="27" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="310" y="463" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Denemeleri karşılaştır</text>
-<ellipse cx="579" cy="264" rx="109" ry="29" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="579" y="270" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Şarkı kesitini dinle</text>
-<ellipse cx="579" cy="343" rx="112" ry="29" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="579" y="349" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Açıklamayı gör</text>
-<text x="440" y="239" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">«extend»</text>
-<text x="485" y="310" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42">«extend»</text>
-<polygon points="449,137 683,137 698,152 698,215 449,215" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<polyline points="683,137 683,152 698,152" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="461" y="162" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Kayıt ve canlı iz: masaüstü.</text>
-<text x="461" y="185" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Dinleme ve geçmiş: masaüstü</text>
-<text x="461" y="208" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">ve telefon.</text>
-<text x="171" y="525" font-size="18" font-weight="400" text-anchor="start" fill="#192c42">Şarkı kesiti için geçerli eşleme, açıklama için geçerli ölçüm gerekir.</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kim hangi cihazda ne yapar?</text>
+<polyline points="25,77 935,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="150" y="92" width="672" height="1018" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="166" y="118" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">VocalScope</text>
+<rect x="162" y="132" width="648" height="694" rx="12" fill="#f6f9fd" stroke="#8aa0b8" stroke-width="1.4" stroke-dasharray="8 6"/>
+<text x="176" y="154" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">Masaüstü ve mobil</text>
+<rect x="162" y="838" width="340" height="260" rx="12" fill="#f6f9fd" stroke="#8aa0b8" stroke-width="1.4" stroke-dasharray="8 6"/>
+<text x="488" y="860" font-size="15" font-weight="700" text-anchor="end" fill="#4a5f76">Yalnız masaüstü</text>
+<text x="560" y="862" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">Sunucuda, zamanlı</text>
+<ellipse cx="243" cy="192" rx="65" ry="37" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="243" y="188" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Hesap aç</text>
+<text x="243" y="208" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">VER-03</text>
+<ellipse cx="276" cy="268" rx="98" ry="37" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="276" y="264" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Oturum aç / kapat</text>
+<text x="276" y="284" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">VER-03</text>
+<ellipse cx="250" cy="344" rx="72" ry="37" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="250" y="340" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Geçmişi aç</text>
+<text x="250" y="360" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">FR-10</text>
+<ellipse cx="316" cy="420" rx="138" ry="37" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="316" y="416" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Analiz iste ve durumunu izle</text>
+<text x="316" y="436" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">FR-05 · SRV-01 · VER-02</text>
+<ellipse cx="328" cy="528" rx="150" ry="58" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="328" y="506" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Kesiti dinle</text>
+<text x="328" y="525" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">FR-06</text>
+<polyline points="178.8,534 477.2,534" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="328" y="553" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">extension points</text>
+<text x="328" y="572" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">referans kesiti, açıklama</text>
+<ellipse cx="307" cy="632" rx="129" ry="37" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="307" y="628" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Denemeleri A/B karşılaştır</text>
+<text x="307" y="648" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">FR-08</text>
+<ellipse cx="276" cy="708" rx="98" ry="37" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="276" y="704" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Gelişim özetini aç</text>
+<text x="276" y="724" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">FR-09</text>
+<ellipse cx="315" cy="784" rx="137" ry="37" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="315" y="780" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Denemeyi / özel referansı sil</text>
+<text x="315" y="800" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">VER-04</text>
+<ellipse cx="285" cy="902" rx="107" ry="37" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="285" y="898" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Referans seç / yükle</text>
+<text x="285" y="918" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">FR-04</text>
+<ellipse cx="301" cy="978" rx="123" ry="37" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="301" y="974" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Kayıt yap ve canlı izi izle</text>
+<text x="301" y="994" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">FR-01 · FR-03</text>
+<ellipse cx="273" cy="1054" rx="95" ry="37" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="273" y="1050" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Denemeyi kaydet</text>
+<text x="273" y="1070" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">FR-02 · VER-02</text>
+<ellipse cx="690" cy="300" rx="95" ry="37" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="690" y="296" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Oturumu doğrula</text>
+<text x="690" y="316" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">VER-03</text>
+<ellipse cx="690" cy="446" rx="115" ry="37" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="690" y="442" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Referans kesitini dinle</text>
+<text x="690" y="462" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">FR-06</text>
+<ellipse cx="690" cy="606" rx="118" ry="37" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="690" y="602" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Olgusal açıklamayı oku</text>
+<text x="690" y="622" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">FR-07</text>
+<ellipse cx="690" cy="724" rx="89" ry="37" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="690" y="720" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Açıklama üret</text>
+<text x="690" y="740" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">SRV-02 · SRV-03</text>
+<ellipse cx="690" cy="920" rx="114" ry="37" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
+<text x="690" y="916" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Aktif kopyaları temizle</text>
+<text x="690" y="936" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">VER-04 · ≤ 24 sa</text>
+<ellipse cx="690" cy="1018" rx="88" ry="47" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
+<text x="690" y="1004" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Yedekle, süresi</text>
+<text x="690" y="1024" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">dolanı düşür</text>
+<text x="690" y="1044" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">VER-04 · ≤ 30 g</text>
+<polyline points="320.24,335.87 599.18,310.86" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<polyline points="395.26,389.71 632.23,329.37" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="452" y="314" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«include»</text>
+<text x="528" y="372" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«include»</text>
+<polygon points="560,142 793,142 808,157 808,238 560,238" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="793,142 793,157 808,157" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="572" y="166" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Tüm özel işlemler (kaydet,</text>
+<text x="572" y="186" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">referans, analiz, dinle, A/B,</text>
+<text x="572" y="206" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">özet, sil) Oturumu doğrula</text>
+<text x="572" y="226" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">durumunu «include» ile içerir.</text>
+<polyline points="684,238 690,263" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5"/>
+<polyline points="575,446 441.81,490.22" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="540" y="478" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«extend»</text>
+<text x="540" y="497" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[geçerli eşleme]</text>
+<polyline points="572,606 443.61,564.96" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="545" y="570" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«extend»</text>
+<text x="545" y="589" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[geçerli ölçüm]</text>
+<polyline points="690,643 690,687" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="698" y="672" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">«include»</text>
+<ellipse cx="70" cy="186" rx="10" ry="10" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="70,196 70,228" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="50,209 90,209" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="53,250 70,228 87,250" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="70" y="274" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Ziyaretçi</text>
+<ellipse cx="70" cy="520" rx="10" ry="10" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="70,530 70,562" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="50,543 90,543" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="53,584 70,562 87,584" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="70" y="608" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kayıt</text>
+<text x="70" y="629" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">sahibi</text>
+<ellipse cx="893" cy="674" rx="10" ry="10" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="893,684 893,716" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="873,697 913,697" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="876,738 893,716 910,738" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="893" y="762" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Dış açıklama</text>
+<text x="893" y="783" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">hizmeti</text>
+<ellipse cx="893" cy="924" rx="10" ry="10" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="893,934 893,966" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="873,947 913,947" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="876,988 893,966 910,988" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="893" y="1012" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Zamanlayıcı</text>
+<text x="893" y="1033" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">(bakım işi)</text>
+<polyline points="92,214 178,192" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="92,214 178,268" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="92,548 178,268" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="92,548 178,344" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="92,548 178,420" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="92,548 178,528" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="92,548 178,632" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="92,548 178,708" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="92,548 178,784" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="92,548 178,902" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="92,548 178,978" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="92,548 178,1054" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="870,700 779,724" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="852" y="694" font-size="15" font-weight="400" text-anchor="end" fill="#192c42">0..1</text>
+<polyline points="870,950 804,920" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="870,950 778,1018" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="150,1120 849,1120 864,1135 864,1156 150,1156" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="849,1120 849,1135 864,1135" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="162" y="1144" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Elipsteki kimlikler 02 Sistem Gereksinimleri Raporu’ndandır: FR-01…FR-10 işlev, VER ve SRV servis.</text>
 </g>
 </svg>

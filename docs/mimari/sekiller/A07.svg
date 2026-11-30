@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1090" viewBox="0 0 940 1090" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">A07 · Yedek ve silme · Yedek, geri yükleme ve silme defteri</title>
+<desc id="aciklama">PostgreSQL pgBackRest ile, Garage nesneleri restic ile şifreli olarak uzak Storage Box'a yedeklenir ve en eski yedek ≤ 28 gündür (sınır 30 gün). Silme onayı yalnız ekleme yapılan silme defterine eşzamanlı yazılır ve yedek kümesinin dışında saklanır. Geri yükleme tatbikatı yalıtılmış ortamda veriyi geri yükler, defteri yeniden oynatır, doğrular ve ancak sonra erişimi açar.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="940" height="1090" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A07 · YEDEK VE SİLME</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Yedek, geri yükleme ve silme defteri</text>
+<polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<text x="20" y="112" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Yedek akışı</text>
+<path d="M 20 142 A 100 12 0 0 1 220 142 L 220 218 A 100 12 0 0 1 20 218 Z" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<path d="M 20 142 A 100 12 0 0 0 220 142" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<text x="120" y="186.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">PostgreSQL 18</text>
+<text x="120" y="210.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">pg_data, WAL</text>
+<polygon points="20,274 20,262 90,262 102,274 220,274 220,352 20,352" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="120" y="297.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Garage</text>
+<text x="120" y="321.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">garage_meta,</text>
+<text x="120" y="341.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">garage_data</text>
+<rect x="20" y="384" width="200" height="96" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="120" y="414.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">DeletionService</text>
+<text x="120" y="438.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[API]</text>
+<text x="120" y="462.12" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">silme onayı (COMMIT)</text>
+<rect x="270" y="120" width="330" height="152" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="435" y="150.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">pgBackRest 2.60</text>
+<text x="282" y="174.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• WAL arşivi sürekli, archive_timeout 60 s</text>
+<text x="282" y="194.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• tam: Pazar 02:30; fark: diğer günler 02:30</text>
+<text x="282" y="214.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• retention-full-type=time, 21 gün → en eski</text>
+<text x="282" y="234.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">   kopya ≤ 28 gün</text>
+<text x="282" y="254.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• repo AES-256 şifreli</text>
+<rect x="270" y="290" width="330" height="104" rx="8" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="435" y="316.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">restic</text>
+<text x="282" y="340.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• her gün 03:30 anlık görüntü (salt okunur)</text>
+<text x="282" y="360.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• forget --keep-within 28d --prune</text>
+<text x="282" y="380.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• repo şifreli</text>
+<rect x="270" y="412" width="330" height="124" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<text x="435" y="436.12" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Silme defteri</text>
+<text x="435" y="460.12" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[deletion-ledger.jsonl, yalnız ekleme]</text>
+<text x="282" y="484.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• COMMIT'ten önce satır eklenir, fsync</text>
+<text x="282" y="504.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• yalnız kimlik ve zaman; içerik yok</text>
+<text x="282" y="524.12" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">• hemen uzak kopyaya eklenir</text>
+<rect x="685" y="125" width="240" height="416" rx="8" fill="#cfdae7" stroke="none" stroke-width="1.7"/>
+<rect x="680" y="120" width="240" height="416" rx="8" fill="#fff3dc" stroke="#344e6e" stroke-width="2"/>
+<text x="800" y="144.92" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Uzak yedek deposu</text>
+<text x="800" y="168.92" font-size="15" font-weight="400" text-anchor="middle" fill="#4a5f76">[Hetzner Storage Box, SFTP :23]</text>
+<rect x="700" y="200" width="200" height="72" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="800" y="229.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">/pgbackrest</text>
+<text x="800" y="253.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">repo1</text>
+<rect x="700" y="310" width="200" height="72" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="800" y="339.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">/restic</text>
+<text x="800" y="363.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">nesne deposu</text>
+<rect x="700" y="420" width="200" height="72" rx="8" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="800" y="449.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">/ledger</text>
+<text x="800" y="473.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">yedek kümesinin dışında</text>
+<polyline points="220,170 270,170" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="220,320 270,320" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="220,450 270,450" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="600,236 700,236" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="650" y="228" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">SFTP</text>
+<polyline points="600,346 700,346" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="650" y="338" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">SFTP</text>
+<polyline points="600,456 700,456" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="650" y="448" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">SFTP</text>
+<polyline points="20,565 920,565" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<text x="20" y="593" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Silme saatleri (onaydan itibaren)</text>
+<polyline points="170,725 914,725" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="170,720 170,730" fill="none" stroke="#344e6e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="170" y="749" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">t0</text>
+<polyline points="194,720 194,730" fill="none" stroke="#344e6e" stroke-width="1.4" stroke-linecap="round"/>
+<polyline points="338,720 338,730" fill="none" stroke="#344e6e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="338" y="749" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">7 g</text>
+<polyline points="506,720 506,730" fill="none" stroke="#344e6e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="506" y="749" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">14 g</text>
+<polyline points="674,720 674,730" fill="none" stroke="#344e6e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="674" y="749" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">21 g</text>
+<polyline points="842,720 842,730" fill="none" stroke="#344e6e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="842" y="749" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">28 g</text>
+<polyline points="890,720 890,730" fill="none" stroke="#344e6e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="890" y="749" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">30 g</text>
+<text x="20" y="643" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Aktif depo</text>
+<rect x="170" y="629" width="24" height="20" rx="0" fill="#fff0ee" stroke="#344e6e" stroke-width="1.2"/>
+<polyline points="194,621 194,657" fill="none" stroke="#9b3a2f" stroke-width="2.2" stroke-linecap="round"/>
+<text x="204" y="644" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">active_due_at = requested_at + 24 saat (uyarı eşiği); saatlik temizlik</text>
+<text x="20" y="689" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Yedekler</text>
+<rect x="170" y="675" width="672" height="20" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.2"/>
+<rect x="842" y="675" width="48" height="20" rx="0" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-dasharray="8 6"/>
+<text x="180" y="690" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">yedekte kalır; erişilemez, geri yüklemede defter yeniden uygular</text>
+<text x="20" y="775" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">t0 = requested_at: erişim hemen kesilir; deletion_tombstones ve defter satırı yazılır.</text>
+<text x="20" y="797" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Saatlik temizlik bekleyen bütün tombstone'ların nesne ve satırlarını siler (active_erased_at); active_due_at geçerse uyarı.</text>
+<text x="20" y="819" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">En eski yedek ≤ 28 gün (sınır 30 gün): son kopyanın süresi dolunca backup_erased_at yazılır.</text>
+<polyline points="20,842 920,842" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<text x="20" y="870" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Geri yükleme tatbikatı (ayda bir ve U24'te)</text>
+<rect x="20" y="892" width="164" height="150" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="102" y="940.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">1 Yalıtılmış ortam</text>
+<text x="102" y="964.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">ayrı compose</text>
+<text x="102" y="984.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">projesi; dış trafik ve</text>
+<text x="102" y="1004.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Anthropic kapalı</text>
+<rect x="202" y="892" width="164" height="150" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="284" y="940.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">2 Geri yükle</text>
+<text x="284" y="964.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">pgbackrest restore;</text>
+<text x="284" y="984.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">restic restore →</text>
+<text x="284" y="1004.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Garage</text>
+<rect x="384" y="892" width="164" height="150" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="466" y="930.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">3 Defteri oynat</text>
+<text x="466" y="954.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">yedek anından</text>
+<text x="466" y="974.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">sonraki silmeler ve</text>
+<text x="466" y="994.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">özet</text>
+<text x="466" y="1014.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">geçersizleştirmeleri</text>
+<rect x="566" y="892" width="164" height="150" rx="8" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="648" y="940.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">4 Doğrula</text>
+<text x="648" y="964.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">sayımlar; silinen</text>
+<text x="648" y="984.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">kimlikler 404; örnek</text>
+<text x="648" y="1004.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">kesit (KAB-17)</text>
+<rect x="748" y="892" width="164" height="150" rx="8" fill="#e3f4e1" stroke="#344e6e" stroke-width="1.7"/>
+<text x="830" y="930.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">5 Erişimi aç</text>
+<text x="830" y="954.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">Caddy</text>
+<text x="830" y="974.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">yönlendirmesi;</text>
+<text x="830" y="994.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">sonuç runbook'a</text>
+<text x="830" y="1014.76" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42">yazılır</text>
+<polyline points="184,967 202,967" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="366,967 384,967" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="548,967 566,967" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="730,967 748,967" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="20" y="1076" font-size="15" font-weight="400" text-anchor="start" fill="#4a5f76">Defter yedek kümesinin dışında tutulduğu için, eski bir yedekten dönen kayıt erişime açılmadan önce yeniden silinir.</text>
+</g>
+</svg>

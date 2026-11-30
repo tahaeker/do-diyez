@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" lang="tr" xml:lang="tr" aria-labelledby="baslik-03 aciklama-03">
   <title id="baslik-03">İncelemem hangi durumda?</title>
-  <desc id="aciklama-03">Kaydın inceleme için sıraya girer ve hazırlanır. Üç olası sonuç vardır. Hazırsa bulgu açılır, ölçüm yetersizse bu durum belirtilir, başarısızsa da yeniden inceleme istenebilir. Saklanmış denemenin sesi üç durumda da dinlenebilir.</desc>
+  <desc id="aciklama-03">İnceleme istediğinde kaydın sıraya girer ve hazırlanır. Üç olası sonuç vardır. Hazırsa bulgu açılır, ölçüm yetersizse bu durum belirtilir, başarısızsa da yeniden inceleme istenebilir. Saklanmış denemenin sesi üç durumda da dinlenebilir.</desc>
   <defs>
     <style>
     text{font-family:"Segoe UI",Arial,sans-serif;fill:#172e2c}

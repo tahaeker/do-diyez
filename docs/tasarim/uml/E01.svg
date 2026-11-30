@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="581" viewBox="0 0 880 581" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">E01 · Fiziksel varlık–ilişki · Sahipten bulguya PostgreSQL anahtarları</title>
-<desc id="aciklama">Fiziksel şemanın izin ve kanıt zinciri. accounts denemelere, attempts bire bir attempt_audio satırına bağlanır. analyses sesin sahibini ve süresini bileşik yabancı anahtarda taşır. evidence_windows, measurements ve findings aynı kanıt zincirindedir. Referans girişi analiz başına isteğe bağlıdır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">E01 · Fiziksel varlık–ilişki · Kanıt zinciri</title>
+<desc id="aciklama">PostgreSQL şemasında bir bulgudan hesaba giden kanıt zinciri; tablo, sütun, tür ve anahtarlar veri-modeli.sql dosyasından üretilir. findings, measurements ve evidence_windows sahip, deneme ve analiz kimliğini birlikte taşıyan bileşik yabancı anahtarlarla bağlanır, analyses özgün sesin süresini attempt_audio üzerinden sabitler ve attempts ile attempt_audio ertelenmiş ters FK ile bire birdir. Turuncu yol KAB-24 sorgusunun bulgu, ölçüm, aralık, analiz, ses, deneme ve hesap birleşimidir; analiz başına en çok bir referans girdisi reference_versions sürümüne bağlanır.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -11,84 +11,329 @@
   <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
   </marker>
+  <marker id="kaz_0n_bas" viewBox="0 0 24 16" refX="1" refY="8" markerWidth="24" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 10 8 L 0 1 M 10 8 L 0 15" fill="none" stroke="#344e6e" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="17" cy="8" r="4" fill="#ffffff" stroke="#344e6e" stroke-width="1.6"/>
+  </marker>
+  <marker id="kaz_1_son" viewBox="0 0 24 16" refX="23" refY="8" markerWidth="24" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 13 2 L 13 14 M 18 2 L 18 14" fill="none" stroke="#344e6e" stroke-width="1.6" stroke-linecap="round"/>
+  </marker>
+  <marker id="kaz_01_bas" viewBox="0 0 24 16" refX="1" refY="8" markerWidth="24" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 6 2 L 6 14" fill="none" stroke="#344e6e" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="15" cy="8" r="4" fill="#ffffff" stroke="#344e6e" stroke-width="1.6"/>
+  </marker>
+  <marker id="kaz_01_son" viewBox="0 0 24 16" refX="23" refY="8" markerWidth="24" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 18 2 L 18 14" fill="none" stroke="#344e6e" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="9" cy="8" r="4" fill="#ffffff" stroke="#344e6e" stroke-width="1.6"/>
+  </marker>
+  <marker id="kaz_1_bas" viewBox="0 0 24 16" refX="1" refY="8" markerWidth="24" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 11 2 L 11 14 M 6 2 L 6 14" fill="none" stroke="#344e6e" stroke-width="1.6" stroke-linecap="round"/>
+  </marker>
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
-<rect x="0" y="0" width="880" height="581" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
 <text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">E01 · FİZİKSEL VARLIK–İLİŞKİ</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Sahipten bulguya PostgreSQL anahtarları</text>
-<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<rect x="30" y="101" width="217" height="97" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="138.5" y="127" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">accounts</text>
-<polyline points="30,138 247,138" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="41" y="163" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
-<text x="41" y="187" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">sahip hesabı</text>
-<rect x="326" y="101" width="220" height="97" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="436.0" y="127" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">attempts</text>
-<polyline points="326,138 546,138" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="337" y="163" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
-<text x="337" y="187" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK owner_id</text>
-<rect x="622" y="101" width="226" height="97" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="735.0" y="127" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">attempt_audio</text>
-<polyline points="622,138 848,138" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="633" y="163" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK attempt_id</text>
-<text x="633" y="187" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK attempt_id, owner_id</text>
-<rect x="622" y="258" width="226" height="97" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="735.0" y="284" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">analyses</text>
-<polyline points="622,295 848,295" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="633" y="320" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
-<text x="633" y="344" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK deneme, sahip, süre</text>
-<rect x="326" y="258" width="220" height="97" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="436.0" y="284" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">evidence_windows</text>
-<polyline points="326,295 546,295" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="337" y="320" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
-<text x="337" y="344" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK analiz ve analiz aralığı</text>
-<rect x="30" y="258" width="217" height="97" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="138.5" y="284" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">measurements</text>
-<polyline points="30,295 247,295" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="41" y="320" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
-<text x="41" y="344" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK kanıt penceresi</text>
-<rect x="30" y="427" width="217" height="97" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="138.5" y="453" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">findings</text>
-<polyline points="30,464 247,464" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="41" y="489" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
-<text x="41" y="513" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK ölçüm ve kanıt zinciri</text>
-<rect x="311" y="427" width="251" height="97" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="436.5" y="453" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">analysis_reference_inputs</text>
-<polyline points="311,464 562,464" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="322" y="489" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK/FK analysis_id</text>
-<text x="322" y="513" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK referans sürümü, süre</text>
-<rect x="622" y="427" width="226" height="97" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="735.0" y="453" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">reference_versions</text>
-<polyline points="622,464 848,464" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="633" y="489" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK id</text>
-<text x="633" y="513" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">FK reference_id</text>
-<polyline points="247,149 326,149" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="256" y="139" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
-<text x="285" y="139" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
-<polyline points="546,149 622,149" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="557" y="139" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
-<text x="605" y="139" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
-<polyline points="735,198 735,258" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="744" y="219" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
-<text x="744" y="246" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
-<polyline points="546,300 622,300" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="554" y="291" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
-<text x="603" y="291" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
-<polyline points="247,300 326,300" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="256" y="291" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
-<text x="308" y="291" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
-<polyline points="135,355 135,427" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="145" y="382" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
-<text x="145" y="417" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..1</text>
-<polyline points="735,355 735,391 526,391 526,427" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="745" y="377" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
-<text x="535" y="419" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..1</text>
-<polyline points="562,471 622,471" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="568" y="461" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
-<text x="602" y="461" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">1</text>
-<polyline points="418,355 418,427" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<text x="379" y="378" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..*</text>
-<text x="374" y="419" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">0..1</text>
-<text x="30" y="556" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">PK birincil, FK yabancı anahtardır. Şemadaki 18 tablodan kanıt yolunun çekirdeği gösterilir.</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kanıt zinciri</text>
+<polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="72" y="88" width="339" height="62" rx="0" fill="#ffffff" stroke="#e0662f" stroke-width="2.6"/>
+<rect x="72" y="88" width="339" height="26" rx="0" fill="#dde4ee" stroke="#e0662f" stroke-width="2.6"/>
+<text x="241.5" y="106.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">accounts</text>
+<polyline points="104,116 104,148" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<polyline points="379,116 379,148" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="129.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">PK</text>
+<text x="112" y="129.0" font-size="14" font-weight="700" text-anchor="start" fill="#192c42" text-decoration="underline">id</text>
+<text x="371" y="129.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="395.0" y="129.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="78" y="145.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">UK</text>
+<text x="112" y="145.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">email</text>
+<text x="371" y="145.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">text</text>
+<text x="395.0" y="145.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<rect x="72" y="198" width="339" height="94" rx="0" fill="#ffffff" stroke="#e0662f" stroke-width="2.6"/>
+<rect x="72" y="198" width="339" height="26" rx="0" fill="#d3e6f8" stroke="#e0662f" stroke-width="2.6"/>
+<text x="241.5" y="216.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">attempts</text>
+<polyline points="134,226 134,290" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<polyline points="379,226 379,290" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="239.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">PK FK4</text>
+<text x="142" y="239.0" font-size="14" font-weight="700" text-anchor="start" fill="#192c42" text-decoration="underline">id</text>
+<text x="371" y="239.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="395.0" y="239.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="78" y="255.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK1,4</text>
+<text x="142" y="255.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">owner_id</text>
+<text x="371" y="255.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="395.0" y="255.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="78" y="271.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK3</text>
+<text x="142" y="271.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">selected_reference_version_id</text>
+<text x="371" y="271.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="142" y="287.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">deleted_at</text>
+<text x="371" y="287.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">timestamptz</text>
+<rect x="72" y="322" width="339" height="94" rx="0" fill="#ffffff" stroke="#e0662f" stroke-width="2.6"/>
+<rect x="72" y="322" width="339" height="26" rx="0" fill="#d3e6f8" stroke="#e0662f" stroke-width="2.6"/>
+<text x="241.5" y="340.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">attempt_audio</text>
+<polyline points="126,350 126,414" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<polyline points="379,350 379,414" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="363.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">PK FK</text>
+<text x="134" y="363.0" font-size="14" font-weight="700" text-anchor="start" fill="#192c42" text-decoration="underline">attempt_id</text>
+<text x="371" y="363.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="395.0" y="363.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="78" y="379.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK</text>
+<text x="134" y="379.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">owner_id</text>
+<text x="371" y="379.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="395.0" y="379.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="78" y="395.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">UK</text>
+<text x="134" y="395.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">object_key</text>
+<text x="371" y="395.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">text</text>
+<text x="395.0" y="395.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="134" y="411.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">duration_ms</text>
+<text x="371" y="411.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="395.0" y="411.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<rect x="511" y="88" width="308" height="174" rx="0" fill="#ffffff" stroke="#e0662f" stroke-width="2.6"/>
+<rect x="511" y="88" width="308" height="26" rx="0" fill="#d3e6f8" stroke="#e0662f" stroke-width="2.6"/>
+<text x="665.0" y="106.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">analyses</text>
+<polyline points="574,116 574,260" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<polyline points="787,116 787,260" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<text x="517" y="129.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">PK</text>
+<text x="582" y="129.0" font-size="14" font-weight="700" text-anchor="start" fill="#192c42" text-decoration="underline">id</text>
+<text x="779" y="129.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="803.0" y="129.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="517" y="145.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK2</text>
+<text x="582" y="145.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">owner_id</text>
+<text x="779" y="145.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="803.0" y="145.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="517" y="161.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK2 UK</text>
+<text x="582" y="161.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">attempt_id</text>
+<text x="779" y="161.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="803.0" y="161.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="517" y="177.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK2</text>
+<text x="582" y="177.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">attempt_duration_ms</text>
+<text x="779" y="177.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="803.0" y="177.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="517" y="193.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">UK</text>
+<text x="582" y="193.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">version</text>
+<text x="779" y="193.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="803.0" y="193.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="582" y="209.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">start_ms</text>
+<text x="779" y="209.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="803.0" y="209.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="582" y="225.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">end_ms</text>
+<text x="779" y="225.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="803.0" y="225.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="582" y="241.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">semitones</text>
+<text x="779" y="241.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="803.0" y="241.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="582" y="257.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">state</text>
+<text x="779" y="257.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">work_state</text>
+<text x="803.0" y="257.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<rect x="511" y="310" width="308" height="174" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="511" y="310" width="308" height="26" rx="0" fill="#d3e6f8" stroke="#344e6e" stroke-width="1.2"/>
+<text x="665.0" y="328.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">analysis_reference_inputs</text>
+<polyline points="573,338 573,482" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<polyline points="787,338 787,482" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<text x="517" y="351.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">PK FK1</text>
+<text x="581" y="351.0" font-size="14" font-weight="700" text-anchor="start" fill="#192c42" text-decoration="underline">analysis_id</text>
+<text x="779" y="351.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="803.0" y="351.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="517" y="367.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK1</text>
+<text x="581" y="367.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">owner_id</text>
+<text x="779" y="367.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="803.0" y="367.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="517" y="383.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK1</text>
+<text x="581" y="383.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">attempt_id</text>
+<text x="779" y="383.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="803.0" y="383.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="517" y="399.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK1</text>
+<text x="581" y="399.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">attempt_duration_ms</text>
+<text x="779" y="399.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="803.0" y="399.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="517" y="415.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK2</text>
+<text x="581" y="415.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">reference_version_id</text>
+<text x="779" y="415.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="803.0" y="415.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="517" y="431.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK2</text>
+<text x="581" y="431.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">reference_duration_ms</text>
+<text x="779" y="431.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="803.0" y="431.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="581" y="447.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">attempt_anchor_ms</text>
+<text x="779" y="447.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="803.0" y="447.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="581" y="463.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">reference_anchor_ms</text>
+<text x="779" y="463.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="803.0" y="463.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="581" y="479.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">state</text>
+<text x="779" y="479.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">work_state</text>
+<text x="803.0" y="479.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<rect x="511" y="508" width="308" height="94" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="511" y="508" width="308" height="26" rx="0" fill="#fbe5bd" stroke="#344e6e" stroke-width="1.2"/>
+<text x="665.0" y="526.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">reference_versions</text>
+<polyline points="574,536 574,600" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<polyline points="787,536 787,600" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<text x="517" y="549.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">PK</text>
+<text x="582" y="549.0" font-size="14" font-weight="700" text-anchor="start" fill="#192c42" text-decoration="underline">id</text>
+<text x="779" y="549.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="803.0" y="549.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="517" y="565.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">UK2</text>
+<text x="582" y="565.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">version</text>
+<text x="779" y="565.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="803.0" y="565.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="582" y="581.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">duration_ms</text>
+<text x="779" y="581.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="517" y="597.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK UK2</text>
+<text x="582" y="597.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">reference_id</text>
+<text x="779" y="597.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="803.0" y="597.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<rect x="899" y="88" width="296" height="222" rx="0" fill="#ffffff" stroke="#e0662f" stroke-width="2.6"/>
+<rect x="899" y="88" width="296" height="26" rx="0" fill="#cdebe0" stroke="#e0662f" stroke-width="2.6"/>
+<text x="1047.0" y="106.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">evidence_windows</text>
+<polyline points="949,116 949,308" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<polyline points="1163,116 1163,308" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<text x="905" y="129.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">PK</text>
+<text x="957" y="129.0" font-size="14" font-weight="700" text-anchor="start" fill="#192c42" text-decoration="underline">id</text>
+<text x="1155" y="129.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="129.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="145.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK1,2</text>
+<text x="957" y="145.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">owner_id</text>
+<text x="1155" y="145.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="145.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="161.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK1,2</text>
+<text x="957" y="161.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">attempt_id</text>
+<text x="1155" y="161.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="161.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="177.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK1,2</text>
+<text x="957" y="177.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">analysis_id</text>
+<text x="1155" y="177.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="177.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="193.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK1</text>
+<text x="957" y="193.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">analysis_start_ms</text>
+<text x="1155" y="193.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="1179.0" y="193.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="209.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK1</text>
+<text x="957" y="209.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">analysis_end_ms</text>
+<text x="1155" y="209.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="1179.0" y="209.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="957" y="225.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">start_ms</text>
+<text x="1155" y="225.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="1179.0" y="225.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="957" y="241.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">end_ms</text>
+<text x="1155" y="241.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="1179.0" y="241.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="257.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK2</text>
+<text x="957" y="257.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">reference_version_id</text>
+<text x="1155" y="257.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="905" y="273.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK2</text>
+<text x="957" y="273.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">reference_duration_ms</text>
+<text x="1155" y="273.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="957" y="289.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">reference_start_ms</text>
+<text x="1155" y="289.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<text x="957" y="305.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">reference_end_ms</text>
+<text x="1155" y="305.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">integer</text>
+<rect x="899" y="332" width="296" height="174" rx="0" fill="#ffffff" stroke="#e0662f" stroke-width="2.6"/>
+<rect x="899" y="332" width="296" height="26" rx="0" fill="#cdebe0" stroke="#e0662f" stroke-width="2.6"/>
+<text x="1047.0" y="350.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">measurements</text>
+<polyline points="954,360 954,504" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<polyline points="1163,360 1163,504" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<text x="905" y="373.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">PK</text>
+<text x="962" y="373.0" font-size="14" font-weight="700" text-anchor="start" fill="#192c42" text-decoration="underline">id</text>
+<text x="1155" y="373.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="373.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="389.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK</text>
+<text x="962" y="389.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">owner_id</text>
+<text x="1155" y="389.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="389.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="405.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK</text>
+<text x="962" y="405.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">attempt_id</text>
+<text x="1155" y="405.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="405.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="421.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK</text>
+<text x="962" y="421.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">analysis_id</text>
+<text x="1155" y="421.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="421.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="437.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK UK</text>
+<text x="962" y="437.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">window_id</text>
+<text x="1155" y="437.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="437.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="453.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">UK</text>
+<text x="962" y="453.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">code</text>
+<text x="1155" y="453.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">metric_code</text>
+<text x="1179.0" y="453.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="962" y="469.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">value</text>
+<text x="1155" y="469.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">numeric</text>
+<text x="1179.0" y="469.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="962" y="485.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">unit</text>
+<text x="1155" y="485.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">text</text>
+<text x="1179.0" y="485.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="962" y="501.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">uncertainty_p95</text>
+<text x="1155" y="501.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">numeric</text>
+<rect x="899" y="528" width="296" height="142" rx="0" fill="#ffffff" stroke="#e0662f" stroke-width="2.6"/>
+<rect x="899" y="528" width="296" height="26" rx="0" fill="#cdebe0" stroke="#e0662f" stroke-width="2.6"/>
+<text x="1047.0" y="546.5" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">findings</text>
+<polyline points="954,556 954,668" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<polyline points="1163,556 1163,668" fill="none" stroke="#b7c4d3" stroke-width="1" stroke-linecap="round"/>
+<text x="905" y="569.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">PK</text>
+<text x="962" y="569.0" font-size="14" font-weight="700" text-anchor="start" fill="#192c42" text-decoration="underline">id</text>
+<text x="1155" y="569.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="569.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="585.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK</text>
+<text x="962" y="585.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">owner_id</text>
+<text x="1155" y="585.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="585.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="601.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK</text>
+<text x="962" y="601.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">attempt_id</text>
+<text x="1155" y="601.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="601.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="617.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK</text>
+<text x="962" y="617.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">analysis_id</text>
+<text x="1155" y="617.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="617.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="633.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK</text>
+<text x="962" y="633.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">window_id</text>
+<text x="1155" y="633.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="633.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="905" y="649.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76">FK UK</text>
+<text x="962" y="649.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">measurement_id</text>
+<text x="1155" y="649.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">uuid</text>
+<text x="1179.0" y="649.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<text x="962" y="665.0" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">created_at</text>
+<text x="1155" y="665.0" font-size="14" font-weight="400" text-anchor="end" fill="#4a5f76">timestamptz</text>
+<text x="1179.0" y="665.0" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">NN</text>
+<polyline points="1195,432.0 1223,432.0 1223,124.0 1195,124.0" fill="none" stroke="#e0662f" stroke-width="8" stroke-opacity="0.38" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1195,432 1223,432 1223,124 1195,124" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_0n_bas)" marker-end="url(#kaz_1_son)"/>
+<polyline points="899,644.0 871,644.0 871,368.0 899,368.0" fill="none" stroke="#e0662f" stroke-width="8" stroke-opacity="0.38" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="899,644 871,644 871,368 899,368" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_01_bas)" marker-end="url(#kaz_1_son)"/>
+<polyline points="899,172.0 845,172.0 845,124.0 819,124.0" fill="none" stroke="#e0662f" stroke-width="8" stroke-opacity="0.38" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="899,172 845,172 845,124 819,124" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_0n_bas)" marker-end="url(#kaz_1_son)"/>
+<text x="891" y="165.0" font-size="14" font-weight="700" text-anchor="end" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">FK1</text>
+<polyline points="899,252 845,252 845,346 819,346" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_0n_bas)" marker-end="url(#kaz_01_son)"/>
+<text x="891" y="245.0" font-size="14" font-weight="700" text-anchor="end" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">FK2</text>
+<polyline points="621,310 621,262" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_01_bas)" marker-end="url(#kaz_1_son)"/>
+<text x="629" y="296" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">FK1</text>
+<polyline points="819,410 845,410 845,544 819,544" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_0n_bas)" marker-end="url(#kaz_1_son)"/>
+<text x="849" y="427.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">FK2</text>
+<polyline points="511,156.0 465,156.0 465,358.0 411,358.0" fill="none" stroke="#e0662f" stroke-width="8" stroke-opacity="0.38" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="511,156 465,156 465,358 411,358" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_0n_bas)" marker-end="url(#kaz_1_son)"/>
+<text x="503" y="149.0" font-size="14" font-weight="700" text-anchor="end" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">FK2</text>
+<polyline points="411,266 443,266 443,544 511,544" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_0n_bas)" marker-end="url(#kaz_01_son)"/>
+<text x="415" y="259.0" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">FK3</text>
+<polyline points="152,198 152,150" fill="none" stroke="#e0662f" stroke-width="8" stroke-opacity="0.38" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="152,198 152,150" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_0n_bas)" marker-end="url(#kaz_1_son)"/>
+<text x="160" y="184" font-size="14" font-weight="700" text-anchor="start" fill="#4a5f76" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">FK1</text>
+<polyline points="72,358.0 42,358.0 42,234.0 72,234.0" fill="none" stroke="#e0662f" stroke-width="8" stroke-opacity="0.38" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="72,358 42,358 42,234 72,234" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_1_bas)" marker-end="url(#kaz_1_son)"/>
+<polyline points="551,602 551,636" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-start="url(#kaz_0n_bas)" marker-end="url(#kaz_1_son)"/>
+<text x="563" y="632" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">reference_id → reference_sources (E03)</text>
+<text x="520" y="36" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">PK birincil · FKn aynı numaralı sütunlar tek bileşik FK · UK benzersiz · NN boş olamaz</text>
+<line x1="524" y1="56" x2="560" y2="56" stroke="#e0662f" stroke-width="8" stroke-opacity="0.38" stroke-linecap="round"/>
+<text x="570" y="61" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">KAB-24 sorgu yolu: bulgu → ölçüm → aralık → analiz → ses → deneme → hesap</text>
+<polygon points="16,440 422,440 437,455 437,665 16,665" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="422,440 422,455 437,455" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="28" y="463" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">CHECK kısıtları (veri-modeli.sql)</text>
+<text x="28" y="482" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">analyses: 0 ≤ start_ms &lt; end_ms ≤ attempt_duration_ms</text>
+<text x="28" y="501" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">evidence_windows:</text>
+<text x="28" y="520" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   analysis_start_ms ≤ start_ms &lt; end_ms ≤ analysis_end_ms</text>
+<text x="28" y="539" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   dört reference_* alanı ya hep boş ya hep dolu</text>
+<text x="28" y="558" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   0 ≤ reference_start_ms &lt; reference_end_ms</text>
+<text x="28" y="577" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   reference_end_ms ≤ reference_duration_ms</text>
+<text x="28" y="596" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">analysis_reference_inputs:</text>
+<text x="28" y="615" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   0 ≤ attempt_anchor_ms &lt; attempt_duration_ms</text>
+<text x="28" y="634" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">   0 ≤ reference_anchor_ms &lt; reference_duration_ms</text>
+<text x="28" y="653" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">measurements: code ile unit eşleşir (transition_delay → ms)</text>
 </g>
 </svg>

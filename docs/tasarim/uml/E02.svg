@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="570" viewBox="0 0 880 570" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">E02 · Veri akışı · Dış açıklamanın veri sınırı</title>
-<desc id="aciklama">Yerel ölçüm ve dayanak açıklamayı besler. İzin listesi dış hizmete yalnız gerekli sayısal değerleri, sabit birimleri ve kimliksiz hedef kodunu aktarır. Dış yanıt doğrulanır. Yanıt doğrulanmazsa veya hizmet yoksa geçerli yerel ölçümden açıklama sunulur. Özel ses, yetkili oynatmada sistem içinde kullanılır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">E02 · Veri akışı · Dış açıklama sınırı</title>
+<desc id="aciklama">Gane–Sarson düzey 1 veri akışı: sunucu ölçümü ve kesiti PostgreSQL'den seçer, izin listesi kataloğuyla yeni bir yük kurar ve dış açıklama hizmetine yalnız goalCode ve transitionDelay{value, unit} alanlarını gönderir, örneğin {"goalCode":"note_transition","transitionDelay":{"value":220,"unit":"ms"}}. Veri depoları DS1–DS4 olarak adlandırılır. Dönen önerilen metin JSON olarak gelir ve gönderilen ölçüyle doğrulanır; aykırı değer veya yön atılır, 4 saniyelik süre aşımı ya da kapalı hizmet yerel şablona düşer. Özel ses Garage'dan yalnız yetkili kesit olarak aynı kökenden sunulur, denetim günlüğü içerik değil anonim sayaç tutar.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -13,47 +13,138 @@
   </marker>
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
-<rect x="0" y="0" width="880" height="570" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
 <text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">E02 · VERİ AKIŞI</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Dış açıklamanın veri sınırı</text>
-<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<rect x="26" y="96" width="559" height="431" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-dasharray="8 6"/>
-<text x="44" y="123" font-size="19" font-weight="700" text-anchor="start" fill="#192c42">VocalScope özel işlem alanı</text>
-<rect x="44" y="150" width="185" height="69" rx="10" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="136.5" y="178.5" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Yerel ölçüm</text>
-<text x="136.5" y="202.5" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">ve dayanak</text>
-<rect x="345" y="150" width="214" height="69" rx="10" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="452.0" y="178.5" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">İzin listesi</text>
-<text x="452.0" y="202.5" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">denetimi</text>
-<rect x="668" y="147" width="186" height="75" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
-<text x="761" y="177" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Dış açıklama</text>
-<text x="761" y="199" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">hizmeti</text>
-<rect x="345" y="295" width="214" height="66" rx="10" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="452.0" y="322.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Ölçüyü ve yönü</text>
-<text x="452.0" y="346.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">doğrula</text>
-<rect x="345" y="435" width="214" height="64" rx="10" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="452.0" y="461.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Açıklama ve</text>
-<text x="452.0" y="485.0" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">yetkili oynatma</text>
-<polyline points="46,452 220,452" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
-<polyline points="46,491 220,491" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
-<polyline points="46,452 46,491" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
-<text x="132" y="478" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42">Özel ses deposu</text>
-<polyline points="229,184 345,184" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="287" y="174" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42">ölçüm</text>
-<polyline points="559,184 668,184" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="607" y="115" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">Gerekli sayı, sabit birim</text>
-<text x="607" y="138" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">ve kimliksiz hedef kodu</text>
-<polyline points="761,222 761,326 559,326" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="654" y="314" font-size="17" font-weight="400" text-anchor="middle" fill="#192c42">önerilen açıklama</text>
-<polyline points="452,361 452,435" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="471" y="388" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Doğrulandıysa</text>
-<text x="471" y="409" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">dış açıklama</text>
-<polyline points="138,219 138,336 318,336 318,446 345,446" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="153" y="263" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">Yanıt yoksa veya geçersizse</text>
-<text x="153" y="284" font-size="16" font-weight="400" text-anchor="start" fill="#192c42">geçerli yerel ölçümden açıklama</text>
-<polyline points="220,472 345,472" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="278" y="491" font-size="16" font-weight="400" text-anchor="middle" fill="#192c42">yetkili kesit</text>
-<text x="592" y="394" font-size="17" font-weight="700" text-anchor="start" fill="#192c42">Sınırdan yalnız izinli yük geçer.</text>
-<text x="32" y="551" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">Ölçüm yetersizse durum gösterilir. Geçerli kayıt aralığı ses deposundan dinlenebilir.</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Dış açıklama sınırı</text>
+<polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<text x="470" y="36" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">Gane–Sarson: yuvarlak kutu süreç · açık uçlu kutu veri deposu · gölgeli kutu dış varlık</text>
+<text x="470" y="58" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">Kesik kırmızı çerçeve: VocalScope güven sınırı. Dış hizmete giden tek akış izinli yüktür.</text>
+<rect x="212" y="86" width="806" height="606" rx="14" fill="none" stroke="#9b3a2f" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="226" y="108" font-size="15" font-weight="700" text-anchor="start" fill="#9b3a2f">VocalScope güven sınırı (sunucu ve özel depolar)</text>
+<rect x="250" y="214" width="190" height="92" rx="12" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="250,240 440,240" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="345" y="232" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">1.0</text>
+<text x="345" y="267.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Kesit ve</text>
+<text x="345" y="289.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">ölçüm seç</text>
+<rect x="540" y="214" width="190" height="92" rx="12" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="540,240 730,240" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="635" y="232" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">2.0</text>
+<text x="635" y="267.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">İzin listesiyle</text>
+<text x="635" y="289.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">yük kur</text>
+<rect x="800" y="214" width="190" height="92" rx="12" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="800,240 990,240" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="895" y="232" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">3.0</text>
+<text x="895" y="267.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Dış çağrı</text>
+<text x="895" y="289.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">(süre sınırı 4 s)</text>
+<rect x="540" y="364" width="190" height="92" rx="12" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="540,390 730,390" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="635" y="382" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">5.0</text>
+<text x="635" y="417.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Yerel</text>
+<text x="635" y="439.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">şablon</text>
+<rect x="250" y="512" width="190" height="92" rx="12" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="250,538 440,538" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="345" y="530" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">6.0</text>
+<text x="345" y="565.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Açıklamayı ve kanıt</text>
+<text x="345" y="587.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">bağlantısını sun</text>
+<rect x="800" y="512" width="190" height="92" rx="12" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="800,538 990,538" fill="none" stroke="#344e6e" stroke-width="1.2" stroke-linecap="round"/>
+<text x="895" y="530" font-size="14" font-weight="700" text-anchor="middle" fill="#4a5f76">4.0</text>
+<text x="895" y="565.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Yanıtı</text>
+<text x="895" y="587.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">doğrula</text>
+<rect x="250" y="120" width="250" height="52" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<polyline points="500,120 250,120 250,172 500,172" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
+<polyline points="294,120 294,172" fill="none" stroke="#344e6e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="272" y="151.0" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">DS1</text>
+<text x="304" y="142" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">PostgreSQL</text>
+<text x="304" y="162" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">ölçümler, bulgular, aralıklar</text>
+<rect x="540" y="120" width="250" height="52" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<polyline points="790,120 540,120 540,172 790,172" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
+<polyline points="584,120 584,172" fill="none" stroke="#344e6e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="562" y="151.0" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">DS3</text>
+<text x="594" y="142" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">İzin listesi kataloğu</text>
+<text x="594" y="162" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">hedef kodu, ölçü adı, birim</text>
+<rect x="250" y="636" width="230" height="52" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<polyline points="480,636 250,636 250,688 480,688" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
+<polyline points="294,636 294,688" fill="none" stroke="#344e6e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="272" y="667.0" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">DS2</text>
+<text x="304" y="658" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Garage</text>
+<text x="304" y="678" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">özel ses (attempt-audio)</text>
+<rect x="760" y="636" width="230" height="52" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<polyline points="990,636 760,636 760,688 990,688" fill="none" stroke="#344e6e" stroke-width="2" stroke-linecap="round"/>
+<polyline points="804,636 804,688" fill="none" stroke="#344e6e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="782" y="667.0" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">DS4</text>
+<text x="814" y="658" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Denetim günlüğü</text>
+<text x="814" y="678" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">anonim sayaçlar, içerik yok</text>
+<rect x="27" y="335" width="168" height="80" rx="0" fill="#cfdae7" stroke="none" stroke-width="1.7"/>
+<rect x="22" y="330" width="168" height="80" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="2.2"/>
+<text x="106" y="364.62" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Kayıt sahibi</text>
+<text x="106" y="387.62" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">(tarayıcı)</text>
+<rect x="1063" y="219" width="160" height="92" rx="0" fill="#cfdae7" stroke="none" stroke-width="1.7"/>
+<rect x="1058" y="214" width="160" height="92" rx="0" fill="#fff3dc" stroke="#344e6e" stroke-width="2.2"/>
+<text x="1138" y="254.62" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">Dış açıklama</text>
+<text x="1138" y="277.62" font-size="17" font-weight="700" text-anchor="middle" fill="#192c42">hizmeti</text>
+<polyline points="150,330 150,252 250,252" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="142" y="228" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">açıklama isteği</text>
+<text x="142" y="245" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">(findingId)</text>
+<polyline points="250,576 62,576 62,415" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="70" y="470" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">açıklama metni,</text>
+<text x="70" y="487" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kesit bağlantısı</text>
+<text x="70" y="504" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">(/api/v1 yolu)</text>
+<polyline points="345,172 345,214" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="353" y="199" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">yetkili ölçüm</text>
+<polyline points="665,172 665,214" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="673" y="199" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">izinli alanlar</text>
+<polyline points="440,252 540,252" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="490" y="244" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">seçili ölçüm</text>
+<polyline points="730,252 800,252" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="765" y="244" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">izinli yük</text>
+<polyline points="990,240 1058,240" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="1138" y="166" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">goalCode,</text>
+<text x="1138" y="186" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">transitionDelay{value, unit}</text>
+<text x="1138" y="204" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">(yalnız dışa)</text>
+<polyline points="1058,284 990,284" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="1138" y="330" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">önerilen metin</text>
+<text x="1138" y="349" font-size="15" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">(JSON)</text>
+<polyline points="830,306 830,396 730,396" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="838" y="334" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">süre aşımı (4 s)</text>
+<text x="838" y="351" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">veya hata</text>
+<polyline points="960,306 960,512" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="952" y="420" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">önerilen metin,</text>
+<text x="952" y="437" font-size="14" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">gönderilen ölçü</text>
+<polyline points="800,534 764,534 764,428 730,428" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="772" y="484" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">aykırı değer/yön → at</text>
+<polyline points="635,306 635,364" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="643" y="340" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">hizmet kapalı</text>
+<polyline points="410,306 410,382 540,382" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="475" y="374" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">geçerli yerel ölçüm</text>
+<polyline points="540,436 380,436 380,512" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="460" y="456" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">yerel açıklama</text>
+<polyline points="290,306 290,512" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="298" y="404" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kesit</text>
+<text x="298" y="421" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">aralığı</text>
+<polyline points="800,572 440,572" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="620" y="564" font-size="14" font-weight="400" text-anchor="middle" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">doğrulanmış metin</text>
+<polyline points="345,636 345,604" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="355" y="626" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">yetkili kesit (aynı köken)</text>
+<polyline points="895,604 895,636" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="903" y="626" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">kabul/ret sayacı</text>
+<polyline points="700,456 700,662 760,662" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="708" y="604" font-size="14" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">düşüş sayacı</text>
+<polygon points="1026,392 1207,392 1222,407 1222,522 1026,522" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="1207,392 1207,407 1222,407" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="1038" y="415" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Sınırı geçmez:</text>
+<text x="1038" y="434" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">ham ses, döküm,</text>
+<text x="1038" y="453" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">serbest hedef metni,</text>
+<text x="1038" y="472" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">dosya adı, zaman</text>
+<text x="1038" y="491" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">aralığı, kimlikler,</text>
+<text x="1038" y="510" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">bağlantılar</text>
+<polygon points="1026,540 1207,540 1222,555 1222,670 1026,670" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="1207,540 1207,555 1222,555" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="1038" y="563" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">Örnek yük (tam biçim):</text>
+<text x="1038" y="582" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{"goalCode":</text>
+<text x="1038" y="601" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">"note_transition",</text>
+<text x="1038" y="620" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">"transitionDelay":</text>
+<text x="1038" y="639" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">{"value":220,</text>
+<text x="1038" y="658" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">"unit":"ms"}}</text>
 </g>
 </svg>

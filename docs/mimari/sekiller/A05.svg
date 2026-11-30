@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1060" viewBox="0 0 940 1060" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">A05 · Etkinlik · Sözleşme önce gelen API iş akışı</title>
+<desc id="aciklama">Değişiklik önce contracts/openapi.yaml dosyasında yapılır ve Spectral ile denetlenir. Web istemcisinin tipleri sözleşmeden üretilir; FastAPI uygulamasının dışa aktardığı şema oasdiff ile sözleşmeye karşı denetlenir ve Schemathesis çalışan API'yi sözleşmeye göre sınar. Bütün kapılar yeşil olmadan PR birleştirilemez.</desc>
+<defs>
+  <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="dolu" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 13 7 L 1 13 Z" fill="#344e6e"/>
+  </marker>
+  <marker id="genel" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffffff" stroke="#344e6e" stroke-width="1.6" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
+<rect x="0" y="0" width="940" height="1060" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">A05 · ETKİNLİK</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Sözleşme önce gelen API iş akışı</text>
+<polyline points="25,77 915,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="20" y="96" width="225" height="950" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="20" y="96" width="225" height="34" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="132.5" y="118.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Sözleşme</text>
+<rect x="245" y="96" width="225" height="950" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="245" y="96" width="225" height="34" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="357.5" y="118.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">Web (apps/web)</text>
+<rect x="470" y="96" width="225" height="950" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="470" y="96" width="225" height="34" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="582.5" y="118.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">API (services/api)</text>
+<rect x="695" y="96" width="225" height="950" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="695" y="96" width="225" height="34" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="807.5" y="118.76" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42">CI kapısı</text>
+<ellipse cx="132.5" cy="150" rx="8" ry="8" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
+<rect x="30" y="176" width="205" height="62" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="132.5" y="202.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">contracts/openapi.yaml</text>
+<text x="132.5" y="222.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">değişikliği (PR)</text>
+<rect x="30" y="270" width="205" height="82" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="132.5" y="296.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Spectral lint:</text>
+<text x="132.5" y="316.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">operationId, örnek,</text>
+<text x="132.5" y="336.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Problem gövdesi</text>
+<polyline points="132.5,158 132.5,176" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="132.5,238 132.5,270" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="92.5" y="377" width="755.0" height="6" rx="0" fill="#192c42" stroke="none" stroke-width="1.7"/>
+<polyline points="132.5,352 132.5,377" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="255" y="420" width="205" height="62" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="357.5" y="446.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">openapi-typescript:</text>
+<text x="357.5" y="466.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">schema.d.ts üretir</text>
+<rect x="480" y="420" width="205" height="62" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="582.5" y="446.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">FastAPI uygulaması,</text>
+<text x="582.5" y="466.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Pydantic modelleri</text>
+<rect x="705" y="420" width="205" height="62" rx="14" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="807.5" y="446.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">oasdiff breaking:</text>
+<text x="807.5" y="466.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">main ↔ PR sözleşmesi</text>
+<polyline points="357.5,383 357.5,420" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="582.5,383 582.5,420" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="807.5,383 807.5,420" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="255" y="524" width="205" height="82" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="357.5" y="550.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">ApiClient</text>
+<text x="357.5" y="570.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">(openapi-fetch),</text>
+<text x="357.5" y="590.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">tsc tip denetimi</text>
+<rect x="480" y="524" width="205" height="82" rx="14" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="582.5" y="550.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Şemayı dışa aktar:</text>
+<text x="582.5" y="570.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">app.openapi() →</text>
+<text x="582.5" y="590.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">openapi.json</text>
+<rect x="705" y="524" width="205" height="82" rx="14" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="807.5" y="550.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">oasdiff diff:</text>
+<text x="807.5" y="570.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">sözleşme ↔ dışa</text>
+<text x="807.5" y="590.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">aktarılan şema</text>
+<polyline points="357.5,482 357.5,524" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="582.5,482 582.5,524" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="807.5,482 807.5,524" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="685,565 705,565" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="317.5" y="665" width="530.0" height="6" rx="0" fill="#192c42" stroke="none" stroke-width="1.7"/>
+<polyline points="357.5,606 357.5,665" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polyline points="807.5,606 807.5,665" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polygon points="807.5,703 826.5,716 807.5,729 788.5,716" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="807.5,671 807.5,703" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="705" y="770" width="205" height="82" rx="14" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="807.5" y="796.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Schemathesis:</text>
+<text x="807.5" y="816.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">çalışan API'ye karşı</text>
+<text x="807.5" y="836.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">(Postgres hizmeti)</text>
+<polyline points="807.5,729 807.5,770" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="817.5" y="752" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[yeşil]</text>
+<polygon points="807.5,887 826.5,900 807.5,913 788.5,900" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="807.5,852 807.5,887" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="705" y="950" width="205" height="42" rx="14" fill="#e3f4e1" stroke="#344e6e" stroke-width="1.7"/>
+<text x="807.5" y="976.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">Birleştir (squash)</text>
+<polyline points="807.5,913 807.5,950" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="817.5" y="936" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[uyumlu]</text>
+<ellipse cx="807.5" cy="1022" rx="12" ry="12" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<ellipse cx="807.5" cy="1022" rx="7" ry="7" fill="#192c42" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="807.5,992 807.5,1009" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<rect x="480" y="840" width="205" height="82" rx="14" fill="#fff0ee" stroke="#344e6e" stroke-width="1.7"/>
+<text x="582.5" y="866.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">PR kırmızı:</text>
+<text x="582.5" y="886.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">sözleşmeyi veya</text>
+<text x="582.5" y="906.4" font-size="15" font-weight="700" text-anchor="middle" fill="#192c42">uygulamayı düzelt</text>
+<polyline points="788.5,716 582.5,716 582.5,840" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="590.5" y="750" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[kırıcı fark,</text>
+<text x="590.5" y="770" font-size="15" font-weight="400" text-anchor="start" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">tip hatası]</text>
+<polyline points="788.5,900 685,900" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<text x="781.5" y="872" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">[şema dışı</text>
+<text x="781.5" y="892" font-size="15" font-weight="400" text-anchor="end" fill="#192c42" stroke="#fcfdff" stroke-width="5" paint-order="stroke fill">yanıt]</text>
+<ellipse cx="582.5" cy="956" rx="11" ry="11" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="578.5,952 586.5,960" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="586.5,952 578.5,960" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="582.5,922 582.5,944" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
+<polygon points="30,470 220,470 235,485 235,634 30,634" fill="#fff3dc" stroke="#344e6e" stroke-width="1.7"/>
+<polyline points="220,470 220,485 235,485" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<text x="42" y="494" font-size="15" font-weight="700" text-anchor="start" fill="#192c42">Sürüm kuralı</text>
+<text x="42" y="514" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Kırıcı fark yalnız yeni</text>
+<text x="42" y="534" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">sürüm yoluyla (/api/v2)</text>
+<text x="42" y="554" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">kabul edilir. /api/v1 içinde</text>
+<text x="42" y="574" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">alan silinmez ve isteğe</text>
+<text x="42" y="594" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">bağlı alan zorunlu</text>
+<text x="42" y="614" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">yapılmaz.</text>
+</g>
+</svg>

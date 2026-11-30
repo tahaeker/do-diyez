@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="556" viewBox="0 0 880 556" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
-<title id="baslik">UML-13 · İletişim · Kesit isteği hangi denetimlerden geçer?</title>
-<desc id="aciklama">Tarayıcı doğrulanan oturumla kesiti ister. Uygulama modelden sahiplik, sürüm ve aralığı doğrular. Yetkili istekte seçili kaynağın aralığını özel depodan okur. Uygulamanın döndürdüğü oynatma bilgisi aynı kaynak zincirine dayanır.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="baslik aciklama" xml:lang="tr">
+<title id="baslik">UML-13 · İletişim · Kesit isteği hangi nesnelerden geçer?</title>
+<desc id="aciklama">ClipPlayer kesit kanıtını ve sesi ClipController'dan ister. Denetleyici önce SessionGuard ile oturumu çözer, OwnershipQuery ve AttemptRepository ile bulgu zincirini sahip ve silme koşuluyla yükler, ses isteğinde yetkiyi yeniden denetleyip ObjectStoreAdapter üzerinden Garage'dan bayt aralığı okur. Oturum yoksa 401, başka sahip, silinmiş veya olmayan kaynak aynı 404 gövdesini alır.</desc>
 <defs>
   <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#344e6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -13,39 +13,60 @@
   </marker>
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" fill="#192c42" stroke-linejoin="round">
-<rect x="0" y="0" width="880" height="556" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="0" width="1240" height="700" rx="0" fill="#fcfdff" stroke="none" stroke-width="1.7"/>
 <text x="25" y="29" font-size="15" font-weight="700" text-anchor="start" fill="#4a5f76">UML-13 · İLETİŞİM</text>
-<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kesit isteği hangi denetimlerden geçer?</text>
-<polyline points="25,77 855,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
-<rect x="24" y="96" width="832" height="419" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
-<polygon points="24,96 212,96 212,113 199,125 24,125" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="33" y="117" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Kesiti aç ve oynat</text>
-<rect x="42" y="135" width="225" height="37" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="154.5" y="161" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">istemci : Tarayıcı</text>
-<rect x="42" y="350" width="225" height="37" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
-<text x="154.5" y="376" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">kesit : Uygulama</text>
-<rect x="634" y="167" width="203" height="37" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="735.5" y="193" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">kanıt : Kaynak Modeli</text>
-<rect x="620" y="425" width="217" height="37" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
-<text x="728.5" y="451" font-size="19" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">ses : Özel Ses Deposu</text>
-<polyline points="152,172 152,350" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="267,366 557,366 557,186 634,186" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="267,382 553,382 553,443 620,443" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
-<polyline points="136,195 136,235" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="123" y="203" font-size="17" font-weight="400" text-anchor="end" fill="#192c42">1 Kesiti</text>
-<text x="123" y="224" font-size="17" font-weight="400" text-anchor="end" fill="#192c42">iste</text>
-<polyline points="168,302 168,257" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="182" y="269" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">2 Erişim varsa oynatma bilgisi</text>
-<text x="182" y="291" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">ve ses, yoksa hata</text>
-<polyline points="286,354 529,354" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="289" y="344" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">1.1 Sahibi, sürümü ve aralığı doğrula</text>
-<polyline points="574,247 574,213" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="590" y="223" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">1.2 Doğrulanan kaynak</text>
-<text x="590" y="245" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">ve kanıt bilgisi</text>
-<polyline points="377,396 529,396" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="288" y="426" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">1.3 [yetkili] Ses aralığını oku</text>
-<polyline points="609,455 569,455" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#ok)"/>
-<text x="608" y="479" font-size="17" font-weight="400" text-anchor="end" fill="#192c42">1.4 Aralığın sesini ilet</text>
-<text x="28" y="536" font-size="17" font-weight="400" text-anchor="start" fill="#192c42">B1 üzerinden açıldığında kanıt A2’ye, ses dosyası D1’e bağlı kalır.</text>
+<text x="25" y="60" font-size="29" font-weight="700" text-anchor="start" fill="#192c42">Kesit isteği hangi nesnelerden geçer?</text>
+<polyline points="25,77 1215,77" fill="none" stroke="#cfdae7" stroke-width="1" stroke-linecap="round"/>
+<rect x="18" y="92" width="1204" height="524" rx="0" fill="none" stroke="#344e6e" stroke-width="1.7"/>
+<polygon points="18,92 214,92 214,109 201,121 18,121" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="27" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#192c42">sd Kesiti aç ve oynat</text>
+<rect x="40" y="330" width="210" height="42" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="145" y="357" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">:ClipPlayer</text>
+<rect x="505" y="330" width="210" height="42" rx="0" fill="#e8f6f2" stroke="#344e6e" stroke-width="1.7"/>
+<text x="610" y="357" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">:ClipController</text>
+<rect x="505" y="140" width="210" height="42" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="610" y="167" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">:SessionGuard</text>
+<rect x="955" y="330" width="230" height="42" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="1070" y="357" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">:OwnershipQuery</text>
+<rect x="955" y="140" width="230" height="42" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="1070" y="167" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">:AttemptRepository</text>
+<rect x="505" y="540" width="210" height="42" rx="0" fill="#eaf3fd" stroke="#344e6e" stroke-width="1.7"/>
+<text x="610" y="567" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">:ObjectStoreAdapter</text>
+<rect x="955" y="540" width="230" height="42" rx="0" fill="#ffffff" stroke="#344e6e" stroke-width="1.7"/>
+<text x="1070" y="567" font-size="16" font-weight="700" text-anchor="middle" fill="#192c42" text-decoration="underline">:Garage</text>
+<polyline points="250,351 505,351" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="610,330 610,182" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="715,351 955,351" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="1110,330 1110,182" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="610,372 610,540" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="715,561 955,561" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round"/>
+<polyline points="300,338 450,338" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="262" y="299" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1 : GET /clip?analysisId=A2&amp;findingId=B1</text>
+<text x="262" y="318" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2 : GET /clip/audio?…&amp;source · Range</text>
+<polyline points="450,365 300,365" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ok)"/>
+<text x="48" y="396" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.1a [oturum yok] : 401 unauthenticated</text>
+<text x="48" y="415" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.2a [başka sahip ∨ yok ∨ silindi] : 404 not_found</text>
+<text x="48" y="434" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.4 : 200 ClipEvidence</text>
+<text x="48" y="453" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.3 [Range geçerli] : 206 Partial Content · no-store</text>
+<text x="48" y="472" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.3a [Range karşılanamaz] : 416</text>
+<polyline points="624,298 624,214" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="638" y="252" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.1 : resolveSession(cookie)</text>
+<text x="638" y="271" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">→ ownerId</text>
+<polyline points="760,338 910,338" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="728" y="299" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.2 [oturum geçerli] : loadChain(B1, O)</text>
+<text x="728" y="318" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.1 : recheck(O, deletedAt, tombstone)</text>
+<polyline points="1124,298 1124,214" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="1100" y="214" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">1.2.1 : findChain(B1, O)</text>
+<text x="1100" y="233" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">SQL JOIN findings → … → attempts</text>
+<text x="1100" y="252" font-size="14" font-weight="400" text-anchor="end" fill="#192c42">deleted_at IS NULL ∧ tombstone yok</text>
+<polyline points="690,372 690,400 740,400 740,384 715,384" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="752" y="404" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">1.3 [sahip ∧ ¬silindi] : buildClip()</text>
+<polyline points="624,430 624,510" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="638" y="466" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.2 [yetki geçerli] : rangedGet(key, bytes)</text>
+<text x="638" y="485" font-size="14" font-weight="400" text-anchor="start" fill="#4a5f76">key = attempt-audio/{D1}</text>
+<polyline points="760,550 910,550" fill="none" stroke="#344e6e" stroke-width="1.7" stroke-linecap="round" marker-end="url(#dolu)"/>
+<text x="728" y="532" font-size="14" font-weight="400" text-anchor="start" fill="#192c42">2.2.1 : GetObject · Range: bytes=a-b</text>
+<text x="40" y="643" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Sıra numarası iç içe çağrıyı gösterir: 1.2.1, 1.2'nin içindedir; a ekli numara aynı adımın seçeneğidir. Ses adresi API yoludur, depo konumu ve imzalı URL istemciye verilmez.</text>
+<text x="40" y="667" font-size="15" font-weight="400" text-anchor="start" fill="#192c42">Örnek: B1 → M1 → kanıt aralığı → A2 → D1. Başka hesap aynı bağlantıyı açarsa 1.2a döner ve D1'in varlığı açığa çıkmaz.</text>
 </g>
 </svg>
